@@ -68,8 +68,9 @@ steady rotation of a loop and the smooth change into and out of it.
 
 **Effect on scores.** Averaged over 228 F3A flights the line track downgrades are unchanged.
 Flights with smooth lines gain and flights with many visible corrections lose, by about
-3.4 points per flight either way (robust standard deviation). Higher-ranked pilots tend to
-gain. Corrections made in gusty conditions count like any other, so windier flights lose a
-little on average. Of two P27 flights, the smoother one gained 3.7 points and the other 0.5.
+4 points per flight either way (robust standard deviation). The smoothest fifth of flights gain
+about 2.4 points on average and the busiest fifth lose about 5. Higher-ranked pilots tend to
+gain. Corrections forced by gusts count like any other, so windier flights lose about a point
+on average. Of two P27 flights, the smoother one gained 4.8 points and the other 0.8.
 Stored schedules keep the definitions they were saved with until they are built again,
 which the release does.
