@@ -28,10 +28,12 @@ Click the title of a competition, a stage or a round to open its menu. With a si
 | Menu | Items |
 |------|-------|
 | Competition | **Edit** (**Info** for pilots), **Add New Stage**, **Attributes**, **Delete** |
-| Stage | **Edit**, **Add New Round**, **Running Order**, **Attributes**, **Delete** |
+| Stage | **Edit**, **Add New Round**, **Running Order**, **Finalise** or **Unfinalise**, **Attributes**, **Delete** |
 | Round | **Edit**, **Open** or **Close**, **Attributes**, **Delete** |
 
 A round with no schedule accepts a flight of any schedule. When you choose **Open** for such a round, FC Score asks first. Choose **Open anyway**, or cancel and use **Edit** to choose a schedule.
+
+**Finalise** stops any more flights being added to the stage, and the stage cannot be changed until you choose **Unfinalise**. It is not offered while one of the stage's rounds is open. A class's printed results say **Final results** once every stage is finalised.
 
 ## Stage Options
 

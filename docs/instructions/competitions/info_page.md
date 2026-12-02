@@ -88,6 +88,6 @@ The **PDF** button on **Results** and **Running Order** opens your browser's pri
 
 - The sheet is black on white, with one class to a page.
 - It shows the competition's name, location and dates, the class's organisation, number of pilots and directors, and the table.
-- The heading of a results sheet says **Provisional results**, or **Final results** once every stage of the class is finalised. You finalise a stage with **All classes**, **Finalise a stage**. See [Competitions with Several Classes](classes.md).
+- The heading of a results sheet says **Provisional results**, or **Final results** once every stage of the class is finalised. To finalise a stage, close its rounds, then choose **Finalise** on the stage's menu. In a competition with several classes, **All classes**, **Finalise a stage** does it in every class at once. See [Competitions with Several Classes](classes.md).
 - A results sheet ends with two signature lines, **Contest director** and **Posted at**.
 - The running order sheet is headed Running order and has no signature lines.

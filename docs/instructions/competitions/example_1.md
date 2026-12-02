@@ -164,6 +164,8 @@ Once you have added flights for the competitors, you should close the round.
 
 Once all of the flights are flown and uploaded, your competition is complete. FCScore automatically applies the competition rules you have configured, such as normalisation and dropping rounds.
 
+When the results are settled, click the competition's title and, under the stage heading, choose **Finalise**. No more flights can then be added, and the printed results say **Final results** instead of **Provisional results**.
+
 ![Figure 29](figure29.png)
 
 Click **PDF** to print the results, or save them as a PDF, for the contest notice board. See [The Information Page and Public Results](info_page.md). If you want people outside FC Score to see the results, tick **Public results** in the competition's settings.
