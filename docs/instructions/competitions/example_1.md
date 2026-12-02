@@ -12,57 +12,44 @@ In FCScore, the competition will look like this:
 
 ## Create the Competition
 
-- On the menu ribbon, click on the trophy icon to bring up the competition menu.
-- Select **Create Competition**.
-
-![Figure 2](figure2.png)
-
-- A new pop-up will appear to create the competition.
-- Enter the competition name and select the category from the pulldown.
-- For this example, we do not want competitors to register themselves, and we only need normalisation for the rounds.
-- Optionally add a description, and enter the planned start and end dates.
-
-![Figure 3](figure3.png)
-
+- On the menu ribbon, open the **Database** menu and choose **Competitions**.
+- Click **Create competition**. This button is shown to competition directors.
+- A pop-up appears to create the competition.
+- Enter the competition **Name**.
+- Optionally add a **Description**, and enter the planned **Start Date** and **End Date**. You can also enter the **Location** and **Web page** of the contest.
+- Choose the **Organisation** from the pulldown (for example F3A) and the **Schedule** for the first round.
+- For this example, we do not want competitors to enter themselves, so leave **Allow pilots to enter** and **Allow pilots to link their own flights** unticked. We only need normalisation for the rounds, so leave the competition's **Normalisation** as **Raw Score**.
 - Click the **Create** button.
 
-Your new competition is shown:
+Your new competition is shown. It already has a stage, Stage 1, and a round, Round 1, so you can start flying without more set-up. Because it has only one stage, the table shows no row for the stage, and the stage's menu is on the competition's title.
 
-![Figure 4](figure4.png)
+## Set Up the Stage
 
-## Add a Stage
-
-- Click on the bar containing the name of your competition to bring up the competition pop-up.
-- Select **Add New Stage**
-
-![Figure 5](figure5.png)
-
+- Click the competition's title to open its menu. It has a heading for the competition and one for **Stage: Stage 1**.
+- Under the stage heading, select **Edit**.
 - This brings up the stage pop-up.
 - Only the best two-from-three rounds count, so we add the **Use top n** rule with a value of 2.
+- Stage 1 starts with its result normalised to the best score. Here we want the stage total to be the sum of the two best rounds, so change **Normalisation** to **Raw Score**.
 
 ![Figure 6](figure6.png)
 
-- Click the **Create** button.
+- Click the **Save** button.
 
-Your competition now has the stage:
+## Set Up the Rounds
 
-![Figure 7](figure7.png)
-
-## Add Three Rounds
-
-- Click on Stage 1 to bring up the stage options pop-up.
-- Select **Add New Round**
+- Click the title of the competition and, under the stage heading, select **Add New Round**.
 
 ![Figure 8](figure8.png)
 
-- This will bring up the New Round pop-up.
-- Select the schedule for the round.
-- For this example, we want the best raw-score normalised to 1000. Select **Best Score** in the normalisation pull-down, and enter 1000 in the **Normalise to** box.
+- This brings up the New Round pop-up.
+- Choose the **Schedule** for the round.
+- For this example, we want the best raw-score normalised to 1000. This is the default: **Best Score** in the **Normalisation** pull-down, with 1000 in the **Normalise to** box.
 
 ![Figure 9](figure9.png)
 
-- Click the **Create** button.
-- Repeat the above to add rounds 2 and 3.
+- Click the **Create** button. This adds Round 2.
+- Repeat the above to add Round 3.
+- Round 1 was added for you. If you left its schedule to be chosen later, click its heading and select **Edit** to choose it.
 
 Your competition now has three rounds:
 
@@ -70,7 +57,7 @@ Your competition now has three rounds:
 
 ## Add the Competitors
 
-- At the bottom left of your competition, click the + button. This will bring up the User Search pop-up.
+- At the bottom left of your competition, click the **Add pilot** button. This will bring up the User Search pop-up.
 
 ![Figure 11](figure11.png)
 
@@ -98,16 +85,15 @@ Your competition now has competitors. In this example, I have added ten competit
 
 ## Changing the Running Order
 
-- In the menu ribbon, you will see that Results is highlighted.
-- To change the running order, click instead on **Running Order**. To begin, each competitor has the same default running order in each round:
+- In the top navigation bar, click **Running Order** to see the order in which the competitors fly. To begin, each competitor has the same default running order in each round:
 
 ![Figure 16](figure16.png)
 
-- Click on Stage 1 and select **Running Order** in the pop-up.
+- Click the competition's title and, under the stage heading, select **Running Order**.
 
 ![Figure 17](figure17.png)
 
-- Since there are ten competitors, we rotate the running order by three competitors each round.
+- Since there are ten competitors, we rotate the running order by three competitors each round. Set **Rotate by** to 3.
 - Click **Apply**.
 
 ![Figure 18](figure18.png)
@@ -116,11 +102,13 @@ The running order is updated:
 
 ![Figure 19](figure19.png)
 
+Click **Results** in the top navigation bar to go back to the results.
+
 ## Run the Competition
 
 ### Start Round 1
 
-- Click on Round 1 to bring up the Round pop-up.
+- Click on Round 1 to bring up the Round menu.
 - Select **Open**.
 
 ![Figure 20](figure20.png)
@@ -129,10 +117,12 @@ The colouring will change to show that the round is open:
 
 ![Figure 21](figure21.png)
 
+If the round has no schedule, FC Score first tells you that a flight of any schedule can be added to it. Click **Open anyway**, or cancel and choose a schedule with **Edit**.
+
 ### Upload a Flight
 
 - Create and score the flight as you would normally.
-- Before uploading, select the **Link to competition after upload** checkbox.
+- Before uploading, select the **Link to competition** checkbox.
 
 ![Figure 22](figure22.png)
 
@@ -140,11 +130,11 @@ The colouring will change to show that the round is open:
 
 ![Figure 23](figure23.png)
 
-- You can now select the round and competitor for the flight, and click **Upload**.
+- You can now select the **Round** and the **Pilot** for the flight, and click **Upload**.
 
 ![Figure 24](figure24.png)
 
-- The flight is uploaded and the updated competition is shown:
+- The flight is uploaded. Click **Competition** in the message that appears to see the competition's results, updated with the flight:
 
 ![Figure 25](figure25.png)
 
@@ -152,7 +142,7 @@ The colouring will change to show that the round is open:
 
 If you or a competitor has already uploaded a flight to the database, you can directly add it to the competition for that competitor for a round.
 
-- Click on the **…** for competitor and round you want to assign a flight for. Select **Link Flight from DB**.
+- Click on the **...** for the competitor and round you want to assign a flight for. Select **Link Flight from DB**.
 
 ![Figure 26](figure26.png)
 
@@ -175,3 +165,5 @@ Once you have added flights for the competitors, you should close the round.
 Once all of the flights are flown and uploaded, your competition is complete. FCScore automatically applies the competition rules you have configured, such as normalisation and dropping rounds.
 
 ![Figure 29](figure29.png)
+
+Click **PDF** to print the results, or save them as a PDF, for the contest notice board. See [The Information Page and Public Results](info_page.md). If you want people outside FC Score to see the results, tick **Public results** in the competition's settings.

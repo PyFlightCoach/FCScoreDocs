@@ -55,6 +55,10 @@ nav:
     - Flight Database: instructions/database/index.md
     - Competitions:
       - instructions/competitions/index.md
+      - Several Classes: instructions/competitions/classes.md
+      - Information Page and Public Results: instructions/competitions/info_page.md
+      - Entries: instructions/competitions/entries.md
+      - Payments: instructions/competitions/payments.md
       - Cheat Sheet: instructions/competitions/cheat_sheet.md
       - Example 1: instructions/competitions/example_1.md
       - Example 2: instructions/competitions/example_2.md
