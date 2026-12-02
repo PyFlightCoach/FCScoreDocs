@@ -18,6 +18,9 @@ HELP_FILE_TS = Path("src/routes/help-file.ts")
 EXPECTED_ALIASES = {
     "flight_box": "flight_create_box",
     "flight_segmentation": "flight_create_manoeuvres",
+    "competition": "competition_view",
+    "competition_results": "competition_view",
+    "competition_running-order": "competition_view",
 }
 # Routes that deliberately have no help file, with the reason. The panel shows
 # "No help for this page" there. Review when the client's routes change.
@@ -36,6 +39,7 @@ EXCLUDED = {
     "flight_old_results_manoeuvre_intra": "legacy results view",
     "flight_old_results_manoeuvre_positioning": "legacy results view",
     "flight_old_results_manoeuvre_segmentation": "legacy results view",
+    "competition_event": "redirects to /competition/view",
     "news": "administrator tool",
     "telemetry": "administrator tool",
     "user_manage": "administrator tool",
@@ -44,7 +48,7 @@ EXCLUDED = {
     "user": "empty page",
 }
 GROUP_OR_PARAM = re.compile(r"^[\[(].*[\])]$")
-ALIAS_PAIR = re.compile(r"""['"]?(\w+)['"]?\s*:\s*['"](\w+)['"]""")
+ALIAS_PAIR = re.compile(r"""['"]?([\w-]+)['"]?\s*:\s*['"](\w+)['"]""")
 
 
 def route_id(page: Path, routes_dir: Path) -> str:
