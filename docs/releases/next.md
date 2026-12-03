@@ -74,3 +74,26 @@ gain. Corrections forced by gusts count like any other, so windier flights lose 
 on average. Of two P27 flights, the smoother one gained 4.8 points and the other 0.8.
 Stored schedules keep the definitions they were saved with until they are built again,
 which the release does.
+
+## Snaps must break in the required direction
+
+**For IMAC, IAC, IAC Glider, CIVA and CIVA Glider.**
+
+[Positive Snap Pitch Break](../downgrades/IMAC.md#pos_break_pr) and
+[Negative Snap Pitch Break](../downgrades/IMAC.md#neg_break_pr) check that a snap starts with a
+clear pitch break, at least 30° per second in the first 15° of rotation. Until now they took the
+size of the pitch rate whichever way the nose moved, so a snap broken the wrong way passed. They
+now look only at the required direction: nose up (toward the canopy) for a positive snap, nose
+down (toward the wheels) for a negative one, as the rules say (IMAC 8.9.3 b, IAC 28.22.2). A
+break the wrong way is charged at least as much as no break at all. CIVA rules make it a hard
+zero; FCScore charges it as a missing break instead. F3A is unchanged.
+
+**Negative snaps in stored schedules.** Until the 1.0.0.post release that fixed it, a negative
+snap read from OLAN (`if`) was built as a positive one, so a correctly flown negative snap
+would now be charged as a wrong-way positive one. Stored schedules with negative snaps,
+including the IMAC 2026 knowns, are corrected before this release.
+
+**Effect on scores.** A snap broken in the required direction scores as before. A snap broken
+the wrong way loses about a figure's worth: in one recorded IMAC Advanced negative snap flown
+where a positive one was called, this downgrade went from 0.07 to 12.1. Not yet measured across
+stored flights.
