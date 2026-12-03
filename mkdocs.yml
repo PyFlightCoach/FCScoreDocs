@@ -80,6 +80,9 @@ nav:
     - CIVA: downgrades/CIVA.md
     - CIVA Glider: downgrades/CIVAGlider.md
   - Proposed API: api/index.md
+  - Legal:
+    - "Privacy Notice (draft)": legal/privacy.md
+    - "Organiser Terms (draft)": legal/organiser-terms.md
   - Release Notes:
     - releases/index.md
     - "Next (draft)": releases/next.md

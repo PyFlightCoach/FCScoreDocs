@@ -70,7 +70,7 @@ The rules are:
 - The pilot pays nothing extra. It comes out of the entry fee.
 - The choice is public. The competitions list shows a badge such as **FC Score 5%**, the entry form and the **Info** view say what the organiser has chosen, and once FC Score has received something, the **Info** view adds how much so far.
 
-The contribution goes to flightcoach.org, which runs FC Score.
+The contribution goes to the operator of FC Score. The [Organiser Terms](../../legal/organiser-terms.md) set out these rules, and what organisers agree to when they take entries.
 
 ## Refunds, Withdrawals and Disputes
 
