@@ -23,15 +23,13 @@ A definition can hold several options (for example alternative ways of flying a 
 
 ## Creating Sequences
 
-Schedules can be browsed in the client and new ones can be created in the schedule editor. The editor offers four input modes:
+Schedules are created and edited in the client; see [Schedules](../instructions/schedules/index.md). Figures come from four sources:
 
-- **Open Aero.** Paste an [OLAN](https://openaero.net/doc/language.html) string, choose the rules and options, and press **Create**. The string is parsed by the analysis server using PyOlan, the Python OLAN parser.
-- **Database.** Load a schedule that is already in the database.
-- **Manual.** Start from an empty schedule for the chosen rules and build it manoeuvre by manoeuvre.
-- **JSON.** Load a saved schedule file.
+- **OLAN.** An [OLAN](https://openaero.net/doc/language.html) string from OpenAero is read on the analysis server by PyOlan, the Python OLAN parser. PyOlan interprets each figure as loops, lines, spins, stall turns and tail slides, plus snaps and rolls, and it is checked against OpenAero's own figure catalogue. It links the sizes the rules say must match as comparison parameters and the roll directions the pilot may choose as combinations. Figures without an Aresti number (OpenAero's Family 0) are refused. A small set of OpenAero's renderer-only inverted variants is deliberately not parsed.
+- **The F3A unknown catalogue.** Each catalogue figure is stored with its definition, its possible entry and exit heights and its drawings.
+- **Aresti JSON.** A schedule exported from FC Score.
+- **By hand.** Elements and parameters are added one at a time in the editor.
 
-Once a schedule is loaded you can edit its manoeuvres and elements, and save it with **Post** (new) or **Patch** (existing). **Clear** discards it. You can only save a schedule you are allowed to edit.
+In each case the rule set's builder turns the figure into a manoeuvre definition, using the rule set's default sizes and speeds. [How a Manoeuvre is Defined](../instructions/schedules/definitions.md) explains the settings, and [Figure Heights and Sequence Layout](../instructions/schedules/layout.md) explains how a sequence is fitted into the box.
 
-PyOlan interprets an OLAN string as loops, lines, spins, stall turns and tail slides, plus snaps and rolls, and it is checked against OpenAero's own figure catalogue. It is still work in progress. A small set of OpenAero's renderer-only inverted variants is deliberately not parsed.
-
-See [Creating a Schedule](../instructions/schedules/create.md) for step by step instructions.
+When a schedule is saved, the definitions are stored with the alignment models built from them. A stored schedule keeps the definitions it was saved with until it is built again, so its flights score the same when the builders change.

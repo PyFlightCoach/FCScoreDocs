@@ -50,7 +50,9 @@ nav:
     - Schedules:
       - instructions/schedules/index.md
       - Creating a Schedule: instructions/schedules/create.md
-      - Managing Schedules: instructions/schedules/manage.md
+      - How a Manoeuvre is Defined: instructions/schedules/definitions.md
+      - Editing a Schedule: instructions/schedules/manage.md
+      - Figure Heights and Sequence Layout: instructions/schedules/layout.md
     - User Management: instructions/users/index.md
     - Flight Database: instructions/database/index.md
     - Competitions:

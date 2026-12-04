@@ -2,9 +2,23 @@
 
 # Schedules
 
-Browse the schedules FCScore can analyse, and edit them if you have permission.
+A schedule is a sequence written so that FC Score can analyse it: the manoeuvres in order, the elements each is made of, the sizes that must match and the choices the pilot may make.
 
-- Filter the table by category, type and owner. The table shows how many flights use each schedule and its validity dates.
-- Select a schedule to open its editor with its properties and manoeuvres.
-- **Create schedule** makes a new schedule. Optionally start from an Aresti JSON file, set the properties (rules, categories, name, visibility, type, validity) and press Create.
-- In the editor choose the input mode (Open Aero, Database or Manual) to define manoeuvres.
+## The list
+
+- Filter by organisation, type and owner. **Public** lists every schedule you can see, your private ones included; **Me** only yours. The filters are remembered.
+- **Flights** is the number of flights scored against the schedule. Leaderboards list the schedules valid today first.
+- Click a row for its properties, and **Edit manoeuvres** to open it.
+- **Create schedule** starts a new, private schedule. Optionally start from an Aresti JSON file.
+
+## A schedule
+
+- **Properties**: the schedule's settings. **Patch** saves the figures and rebuilds the scoring models; **Save** saves changed properties.
+- **Edit**: the manoeuvres. Click one to edit it. **Read OLAN** adds figures from an OpenAero sequence, **F3A unknown catalogue** adds F3A figures, **Add Manoeuvre** adds an empty one. A yellow triangle means a figure's heights do not connect.
+- In a manoeuvre, **Update** rebuilds it from your changes; nothing is stored until you **Patch** the schedule.
+- **Layout**: fit the whole sequence into the box, then **Accept layout**.
+- **Aresti**: the drawing of the sequence, as an image or PDF. **Figures**: the catalogue drawing of each figure.
+
+The default sizes only set how a figure is drawn. A flight is judged against the template redrawn at the sizes the pilot flew; only sizes that should match, and are linked, are compared.
+
+<a href="/fcsdocsbase/instructions/schedules/definitions/" target="_blank" rel="noopener noreferrer">How a manoeuvre is defined</a> · <a href="/fcsdocsbase/instructions/schedules/layout/" target="_blank" rel="noopener noreferrer">Figure heights and layout</a>
