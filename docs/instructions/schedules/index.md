@@ -69,7 +69,7 @@ The table remembers the filters you chose last, in this browser. The same filter
 
 Click a row to open the schedule's properties under it. From there **Edit manoeuvres** opens the schedule's own page. The properties can be changed here too (see [Editing a Schedule](manage.md#properties)).
 
-**Create schedule** at the top right starts a new schedule; see [Creating a Schedule](create.md). You need to be logged in to save one.
+**Create schedule** at the top right starts a new schedule; see [Creating a Schedule](create.md). It is shown when you are logged in. Creating a schedule needs a contest director, an admin of the organisation or an administrator; anyone else is told so when they click **Create**.
 
 ## A schedule's page
 
@@ -97,9 +97,9 @@ Click a manoeuvre in the table, or in the 3D view, to open it. The left menu bec
 | --- | --- | --- | --- | --- |
 | See public schedules | yes | yes | yes | yes |
 | See private schedules | no | their own | yes | all |
-| Create schedules | no | yes | yes | yes |
+| Create schedules | no | contest directors and the organisation's admins | – | yes |
 | Edit manoeuvres and save the schedule | no | no | yes | yes |
-| Save changed properties (name, type, visibility, dates) | no | no | only a contest director | yes |
+| Save changed properties (name, type, visibility, dates) | no | no | yes | yes |
 | Delete the schedule | no | no | yes | yes |
 
-Contest directors can also save or delete a single manoeuvre from the manoeuvre editor. Everyone who can see a schedule can open its figures and look at the settings; for anyone who may not edit, the fields are read only.
+The owner can also save or delete a single manoeuvre from the manoeuvre editor. Everyone who can see a schedule can open its figures and look at the settings; for anyone who may not edit, the fields are read only.

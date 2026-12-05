@@ -15,7 +15,7 @@ Before you start, check that the schedule is not already in the database: on the
 
 ## Create the schedule
 
-On the **Schedules** page click **Create schedule**. The **Create schedule** window asks for the schedule's properties. [Schedules](index.md#properties) explains what each one means.
+On the **Schedules** page click **Create schedule** (shown when you are logged in). Creating a schedule needs a contest director, an admin of the organisation or an administrator. The **Create schedule** window asks for the schedule's properties. [Schedules](index.md#properties) explains what each one means.
 
 - **Rules**: the rule set that judges the schedule. It cannot be changed later.
 - **Organisation**: choose one, or **New organisation...** and type its name. An organisation belongs to one rule set; a name already used under other rules is refused.
@@ -106,4 +106,4 @@ A drawing is stored as soon as you add it; it does not wait for **Patch**. **Rep
 
 ## Try it and make it public
 
-Before others use the schedule, score a flight of it, if you have one (see [Scoring a Flight](../scoring/index.md)). Check that each figure is found, that the elements are split where you expect, and that no downgrade appears for something the rules allow, such as a roll flown in a permitted direction. Then make it public: open **Properties**, set **Visibility** to **Public** and click **Save**. **Save** is shown to administrators and contest directors; if you do not have it, ask an administrator to make the schedule public.
+Before others use the schedule, score a flight of it, if you have one (see [Scoring a Flight](../scoring/index.md)). Check that each figure is found, that the elements are split where you expect, and that no downgrade appears for something the rules allow, such as a roll flown in a permitted direction. Then make it public: open **Properties**, set **Visibility** to **Public** and click **Save**.
