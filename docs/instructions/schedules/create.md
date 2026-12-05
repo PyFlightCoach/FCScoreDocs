@@ -26,7 +26,7 @@ On the **Schedules** page click **Create schedule**. The **Create schedule** win
 - **Presentation K**, **Positioning K** or **Airspace Control K** for IAC, CIVA and IMAC. It is filled in with the default for the class when the class can be told from the options or the name. Change it if your rules differ, or empty it if the schedule should have no presentation score. Free types have none.
 - **Validity**: **From** and **To** dates, optionally.
 
-**Select Aresti JSON** lets you start from a file instead of an empty schedule. An Aresti JSON file is the format FC Score exports a schedule's figures in, so you can use it to copy a schedule from another FC Score server, or one an administrator exported for you. The window shows how many manoeuvres it read, fills in the rules, name and organisation from the file, and **Remove** drops it again.
+**Select Aresti JSON** lets you start from a file instead of an empty schedule. An Aresti JSON file holds a schedule's figures in FC Score's own format, for example a schedule copied from another FC Score server. The window shows how many manoeuvres it read, fills in the rules, name and organisation from the file, and **Remove** drops it again.
 
 Click **Create**. The new schedule opens on its own page, on the **Edit** tab. If you started from a file it is already saved with its figures; otherwise it is empty.
 
@@ -106,4 +106,4 @@ A drawing is stored as soon as you add it; it does not wait for **Patch**. **Rep
 
 ## Try it and make it public
 
-Before others use the schedule, score a flight of it, if you have one (see [Scoring a Flight](../scoring/index.md)). Check that each figure is found, that the elements are split where you expect, and that no downgrade appears for something the rules allow, such as a roll flown in a permitted direction. Then make it public: open **Properties**, set **Visibility** to **Public** and click **Save**. **Save** is shown to administrators and contest directors; if you do not have it, ask an administrator to make the schedule public.
+Before others use the schedule, score a flight of it, if you have one (see [Scoring a Flight](../scoring/index.md)). Check that each figure is found, that the elements are split where you expect, and that no downgrade appears for something the rules allow, such as a roll flown in a permitted direction. Then make it public: open **Properties**, set **Visibility** to **Public** and click **Save**. **Save** is shown to contest directors; if you do not have it, ask an administrator to make the schedule public.
