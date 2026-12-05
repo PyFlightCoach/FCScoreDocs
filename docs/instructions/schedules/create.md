@@ -1,6 +1,6 @@
 # Creating a Schedule
 
-You need to be logged in to create a schedule. A new schedule is private until you make it public, so you can build and check it before anyone else sees it.
+Contest directors and the admins of an organisation can create schedules in it. A new schedule is private until you make it public, so you can build and check it before anyone else sees it.
 
 Creating a schedule has these steps:
 
@@ -15,7 +15,7 @@ Before you start, check that the schedule is not already in the database: on the
 
 ## Create the schedule
 
-On the **Schedules** page click **Create schedule** (shown when you are logged in). Creating a schedule needs a contest director, an admin of the organisation or an administrator. The **Create schedule** window asks for the schedule's properties. [Schedules](index.md#properties) explains what each one means.
+On the **Schedules** page click **Create schedule** (shown when you are logged in). Creating a schedule needs a contest director or an admin of the organisation. The **Create schedule** window asks for the schedule's properties. [Schedules](index.md#properties) explains what each one means.
 
 - **Rules**: the rule set that judges the schedule. It cannot be changed later.
 - **Organisation**: choose one, or **New organisation...** and type its name. An organisation belongs to one rule set; a name already used under other rules is refused.
@@ -26,7 +26,7 @@ On the **Schedules** page click **Create schedule** (shown when you are logged i
 - **Presentation K**, **Positioning K** or **Airspace Control K** for IAC, CIVA and IMAC. It is filled in with the default for the class when the class can be told from the options or the name. Change it if your rules differ, or empty it if the schedule should have no presentation score. Free types have none.
 - **Validity**: **From** and **To** dates, optionally.
 
-**Select Aresti JSON** lets you start from a file instead of an empty schedule. An Aresti JSON file is the format FC Score exports a schedule's figures in, so you can use it to copy a schedule from another FC Score server, or one an administrator exported for you. The window shows how many manoeuvres it read, fills in the rules, name and organisation from the file, and **Remove** drops it again.
+**Select Aresti JSON** lets you start from a file instead of an empty schedule. An Aresti JSON file holds a schedule's figures in FC Score's own format, for example a schedule copied from another FC Score server. The window shows how many manoeuvres it read, fills in the rules, name and organisation from the file, and **Remove** drops it again.
 
 Click **Create**. The new schedule opens on its own page, on the **Edit** tab. If you started from a file it is already saved with its figures; otherwise it is empty.
 

@@ -23,8 +23,8 @@ Every schedule has a few properties that say what it is and who may use it.
 | **Type** | **known**, **unknown**, **free_known** or **free_unknown** (older schedules may say **free**). For IMAC, IAC and CIVA the free types have no presentation score (below). |
 | **Options** | Settings of the rule set. For IAC and IMAC this is the class (Basic or Primary up to Unlimited), which sets the size of the box the class flies in and the default presentation K. |
 | **Presentation K** | Only for IAC (**Presentation K**), CIVA (**Positioning K**) and IMAC (**Airspace Control K**). The box deductions of all the figures make one sequence score from 0 to 10, which is added to the flight total with this K factor, as if it were one more figure. Empty or 0 means the schedule has no such score, and the box deductions are then taken off each figure instead. A new schedule gets the default K for its class, for example 15 for IMAC Unlimited. |
-| **Visibility** | **Private** or **Public**. A private schedule can be seen only by its owner and administrators. New schedules start private, so you can finish them before anyone flies them. |
-| **Validity** | **From** and **To** dates. They do not stop a schedule being used. Leaderboards list the schedules valid today first, so set them for a sequence that is only flown in some years. |
+| **Visibility** | **Private** or **Public**. A private schedule can be seen only by its owner. New schedules start private, so you can finish them before anyone flies them. |
+| **Validity** | **From** and **To** dates. They do not stop a schedule being used, but schedule tables show only the schedules valid today unless you choose **All**, and leaderboards list them first. Set them for a sequence that is flown only in some years, so that it drops out of the lists when it is replaced. |
 
 ### Manoeuvres
 
@@ -54,10 +54,10 @@ Choose **Schedules** from the **Database** menu (the cylinder icon) in the top b
 The table lists one schedule per row:
 
 - **Organisation**: a drop-down in the header filters the table by organisation.
-- **Schedule**: the name.
+- **Schedule**: the name. A drop-down in the header chooses **Current only** (the default), the schedules valid today, or **All**. With **All** the schedules valid today come first, then the others by how long ago they ended or how soon they start.
 - **Type**: a drop-down filters by type.
 - **Owner**: a drop-down chooses whose schedules are listed:
-    - **Public**: every schedule you can see. That is the public schedules, your own private ones and, for administrators, all private schedules.
+    - **Public**: every schedule you can see: the public schedules and your own private ones.
     - **Me**: only your own schedules.
     - **Admin**: only the schedules owned by the FC Score administrator account.
 - **Flights**: how many flights in the database were scored against the schedule.
@@ -69,7 +69,7 @@ The table remembers the filters you chose last, in this browser. The same filter
 
 Click a row to open the schedule's properties under it. From there **Edit manoeuvres** opens the schedule's own page. The properties can be changed here too (see [Editing a Schedule](manage.md#properties)).
 
-**Create schedule** at the top right starts a new schedule; see [Creating a Schedule](create.md). It is shown when you are logged in. Creating a schedule needs a contest director, an admin of the organisation or an administrator; anyone else is told so when they click **Create**.
+**Create schedule** at the top right starts a new schedule; see [Creating a Schedule](create.md). It is shown when you are logged in. Creating a schedule needs a contest director or an admin of the organisation; anyone else is told so when they click **Create**.
 
 ## A schedule's page
 
@@ -93,13 +93,13 @@ Click a manoeuvre in the table, or in the 3D view, to open it. The left menu bec
 
 ## Who can do what
 
-| | Visitors | Logged-in users | Owner of the schedule | Administrators |
-| --- | --- | --- | --- | --- |
-| See public schedules | yes | yes | yes | yes |
-| See private schedules | no | their own | yes | all |
-| Create schedules | no | contest directors and the organisation's admins | – | yes |
-| Edit manoeuvres and save the schedule | no | no | yes | yes |
-| Save changed properties (name, type, visibility, dates) | no | no | yes | yes |
-| Delete the schedule | no | no | yes | yes |
+| | Visitors | Logged-in users | Owner of the schedule |
+| --- | --- | --- | --- |
+| See public schedules | yes | yes | yes |
+| See private schedules | no | their own | yes |
+| Create schedules | no | contest directors and the organisation's admins | |
+| Edit manoeuvres and save the schedule | no | no | yes |
+| Save changed properties (name, type, visibility, dates) | no | no | yes |
+| Delete the schedule | no | no | yes |
 
 The owner can also save or delete a single manoeuvre from the manoeuvre editor. Everyone who can see a schedule can open its figures and look at the settings; for anyone who may not edit, the fields are read only.

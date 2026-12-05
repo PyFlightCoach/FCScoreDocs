@@ -14,11 +14,9 @@ Until you Patch, nothing is stored, and closing or reloading the page loses the 
 The **Properties** tab has the buttons that act on the whole schedule, and the schedule's properties.
 
 - **Patch** saves the schedule (**Post** for a schedule that has never been saved). It stores the schedule and every manoeuvre, rebuilds each manoeuvre's models, redraws the Aresti sheet from catalogue drawings where there are any, and reloads. It shows each step while it runs.
-- **Aresti** and **Definition** (administrators) download the schedule's figures and its full definitions as files.
-
 Below them are the schedule's properties (see [Schedules](index.md#properties) for their meaning). Changed fields turn yellow.
 
-- **Save** stores changed properties. It is shown to the owner and administrators. Properties are stored separately from the figures: **Patch** does not save them, and **Save** does not save the figures.
+- **Save** stores changed properties. It is shown to the owner. Properties are stored separately from the figures: **Patch** does not save them, and **Save** does not save the figures.
 - **Remove dates** clears the validity dates at once.
 - **Delete** deletes the schedule after you confirm. A schedule with flights should normally be kept: the flights refer to it.
 
@@ -50,7 +48,7 @@ Opening a manoeuvre replaces the tabs with the **Manoeuvre** panel; **Back to sc
 - **Reset** undoes your changes back to the last Update.
 - **Reload** loads the figure again from the database, dropping everything not stored.
 - **Load Aresti** (figures not yet saved) copies a figure from another schedule; see [Creating a Schedule](create.md#add-a-manoeuvre-by-hand).
-- **Patch** and **Delete** (the owner and administrators) store or delete this one manoeuvre without saving the rest of the schedule. Click Update before Patch.
+- **Patch** and **Delete** (the owner) store or delete this one manoeuvre without saving the rest of the schedule. Click Update before Patch.
 
 **Select Option** chooses between the [options](definitions.md#options) of a figure that has more than one. **Preview entry** (**Out → in**, **In → out**) draws a figure that enters across the box for each way of entering.
 
@@ -81,7 +79,7 @@ Remember that the first and last elements of a figure are normally its entry and
 
 ## Changing a schedule that has flights
 
-The flights already scored keep their scores. But a flight that is analysed again later, and every new flight, is judged against the schedule as it is then. Changing only the sizes the figures are drawn at, for example by accepting a layout, matters little, because the template is redrawn at the sizes each pilot flew, though it can move where the elements of a flight are found. Changing elements, links, combinations or options changes what is judged, and so the scores. For a sequence already flown in a competition, create a new schedule rather than changing the old one, or ask an administrator.
+The flights already scored keep their scores. But a flight that is analysed again later, and every new flight, is judged against the schedule as it is then. Changing only the sizes the figures are drawn at, for example by accepting a layout, matters little, because the template is redrawn at the sizes each pilot flew, though it can move where the elements of a flight are found. Changing elements, links, combinations or options changes what is judged, and so the scores. For a sequence already flown in a competition, create a new schedule rather than changing the old one.
 
 ## The Aresti and Figures tabs
 
