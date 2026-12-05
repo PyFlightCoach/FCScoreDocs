@@ -20,7 +20,7 @@ For each manoeuvre in turn:
 
 Other things to know:
 
-- Pressing `b` changes the current manoeuvre to a break between manoeuvres.
+- Pressing `b` changes the current manoeuvre to a break between manoeuvres. A break can also record an interruption or a figure that was not flown: see [Breaks and unfinished sequences](breaks.md).
 - Use the crop control below the plot to limit the visible range.
 - **Delete this manoeuvre** (in the options menu) is available on the last manoeuvre only.
 - **Segmentation tools** has **Read FC JSON** (take splits from a Flight Coach JSON file), **Restore loaded segmentation** and **Clear all splits**.
