@@ -69,7 +69,7 @@ The table remembers the filters you chose last, in this browser. The same filter
 
 Click a row to open the schedule's properties under it. From there **Edit manoeuvres** opens the schedule's own page. The properties can be changed here too (see [Editing a Schedule](manage.md#properties)).
 
-**Create schedule** at the top right starts a new schedule; see [Creating a Schedule](create.md). It is shown when you are logged in. Creating a schedule needs a contest director or an admin of the organisation; anyone else is told so when they click **Create**.
+**Create schedule** at the top right starts a new schedule; see [Creating a Schedule](create.md). It is shown when you are logged in.
 
 ## A schedule's page
 
@@ -97,7 +97,7 @@ Click a manoeuvre in the table, or in the 3D view, to open it. The left menu bec
 | --- | --- | --- | --- |
 | See public schedules | yes | yes | yes |
 | See private schedules | no | their own | yes |
-| Create schedules | no | contest directors and the organisation's admins | |
+| Create schedules | no | yes | |
 | Edit manoeuvres and save the schedule | no | no | yes |
 | Save changed properties (name, type, visibility, dates) | no | no | yes |
 | Delete the schedule | no | no | yes |
