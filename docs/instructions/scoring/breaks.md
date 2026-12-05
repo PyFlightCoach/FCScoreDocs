@@ -13,6 +13,8 @@ A sequence is not always flown straight through. It may be interrupted, a figure
     - **Penalty (points off the total)**: filled in with the proposal from the rules. You can change it.
 4. Carry on splitting.
 
+On the results page each break is listed between the figures. Before you upload you can change its **cause** and **penalty** there: choosing Safety, for example, removes a proposed penalty.
+
 The uploader, or the competition director, decides how a break is treated. FCScore only proposes. A penalty is meant for a break caused by flying a manoeuvre incorrectly, so none is proposed for a safety break.
 
 Where the rules judge the figure after a break as the first of a sequence, and the figure before it as the last, FCScore scores their entry and exit lines that way.
@@ -28,17 +30,20 @@ Where the rules judge the figure after a break as the first of a sequence, and t
 | CIVA Glider | Interruptions are not allowed. An inserted figure carries 70. |
 | F3A | There is no break procedure and no penalty. A figure not completed scores 0. |
 
-## Ending before the last figure
+## Flying only part of a sequence
 
-If you place **Landing** before the last figure, choose what that means:
+You can upload a flight that stops before the last figure. Place **Landing** after the last figure you flew and choose what happens to the rest:
 
-- **Only the figures split here (practice)**: nothing is said about the other figures. This is not offered after a break.
+- **Unfinished: the rest can be flown in another flight** (the choice unless you change it). Choose the figure the next flight starts with and why the flight ended.
 - **The sequence ends here**: the remaining figures score 0.
-- **The sequence continues in another flight**: choose the figure the next flight starts with and why the flight ended.
+
+The same choice is offered on the upload menu, also if you have not placed a Landing yet.
+
+To remove figures you have already split, open the menu beside a manoeuvre and choose **Delete this and the later splits**, or change that manoeuvre to **Landing**.
 
 ## Continuing in another flight
 
-Upload the first part as usual. It is stored as **incomplete**: it cannot be entered in a competition and it does not count on leaderboards or records until it is continued or finished.
+Upload the first part as an unfinished sequence. It is stored as **incomplete**: it cannot be entered in a competition and it does not count on leaderboards or records until it is continued or finished.
 
 Open the stored flight and, under the flight information, choose:
 
