@@ -126,6 +126,7 @@ These are in **Entry settings** on the **Info** view. See [Entries](entries.md).
 | **A pilot in several classes pays** | **The fee of each class**, or **One fee: the highest of the classes entered**. |
 | **Most entries, all classes together** | The most entries the competition takes. Directors can enter pilots beyond it. |
 | **A pilot in several classes counts as** | **One entry for each class**, or **One entry in all**. |
+| **Who may enter** | Countries whose pilots may enter. None chosen means any country. Directors can enter anyone. |
 | **Extras** | Things to buy with an entry, such as a practice day. Each has a name, description, **Price**, **Most each** and **Capacity**. |
 | **Questions for entrants** | Questions of kind **Text**, **Number**, **Choice**, **Yes / no** or **Date**, which can be **Required**. |
 | **Discounts** | A name and a percentage off the class fees, who may have it, and optionally **Needs a code from you**. |

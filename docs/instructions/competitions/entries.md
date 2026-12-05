@@ -36,6 +36,14 @@ For a competition with several classes:
 - With that ticked, and the competition not free, **A pilot in several classes pays** lets you choose **The fee of each class** or **One fee: the highest of the classes entered**.
 - With that ticked, **A pilot in several classes counts as** lets you choose **One entry for each class** or **One entry in all**. This decides how a pilot counts towards **Most entries, all classes together**.
 
+#### Who may enter
+
+Under **Who may enter**, choose countries with **Add a country** to take entries only from pilots whose profile names one of them. Remove a country with its cross. With no countries chosen, pilots from any country may enter.
+
+- The **Info** view tells pilots which countries may enter.
+- Directors can still enter pilots from any country.
+- Pilots who entered before you chose the countries keep their entries.
+
 #### Extras
 
 Use **Add an extra** for things like a practice day, a banquet or camping. Each extra has a **Name**, a description, a **Price**, **Most each** (the most one pilot can take) and a **Capacity**.
@@ -111,6 +119,8 @@ The entry form has:
 The form also shows the organiser's refund policy. Click **Enter** to finish. For online payment the button says **Continue to payment**.
 
 If entries are not open, the **Info** view says when they open or that they have closed. If every place is taken, it says the competition is full.
+
+If the organiser takes entries only from some countries, the **Info** view says "Open to pilots from" and the countries. A pilot from another country sees **Not open to your country** instead of **Enter**. Your country is the one in your profile.
 
 ### Paying the Organiser Directly
 
