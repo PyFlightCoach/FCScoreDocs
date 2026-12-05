@@ -1,6 +1,6 @@
 # Creating a Schedule
 
-Contest directors and the admins of an organisation can create schedules in it. A new schedule is private until you make it public, so you can build and check it before anyone else sees it.
+Anyone who is logged in can create a schedule, in any organisation, and becomes its owner. A new schedule is private until you make it public, so you can build and check it before anyone else sees it.
 
 Creating a schedule has these steps:
 
@@ -15,7 +15,7 @@ Before you start, check that the schedule is not already in the database: on the
 
 ## Create the schedule
 
-On the **Schedules** page click **Create schedule** (shown when you are logged in). Creating a schedule needs a contest director or an admin of the organisation. The **Create schedule** window asks for the schedule's properties. [Schedules](index.md#properties) explains what each one means.
+On the **Schedules** page click **Create schedule** (shown when you are logged in). The **Create schedule** window asks for the schedule's properties. [Schedules](index.md#properties) explains what each one means.
 
 - **Rules**: the rule set that judges the schedule. It cannot be changed later.
 - **Organisation**: choose one, or **New organisation...** and type its name. An organisation belongs to one rule set; a name already used under other rules is refused.
