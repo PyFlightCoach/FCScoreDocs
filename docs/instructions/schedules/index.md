@@ -8,6 +8,7 @@ These pages explain what a schedule is made of, how to find and read one, and ho
 - [How a Manoeuvre is Defined](definitions.md): elements, parameters, combinations, options, entry and exit. Read this before editing figures.
 - [Editing a Schedule](manage.md): the editor, saving, drawings and deleting.
 - [Figure Heights and Sequence Layout](layout.md): fit the figures together and into the box.
+- [Sealed Unknowns](sealed.md): score an unknown before it is released everywhere, without showing it to anyone who has not been given it.
 
 ## What a schedule holds
 
@@ -23,7 +24,7 @@ Every schedule has a few properties that say what it is and who may use it.
 | **Type** | **known**, **unknown**, **free_known** or **free_unknown** (older schedules may say **free**). For IMAC, IAC and CIVA the free types have no presentation score (below). |
 | **Options** | Settings of the rule set. For IAC and IMAC this is the class (Basic or Primary up to Unlimited), which sets the size of the box the class flies in and the default presentation K. |
 | **Presentation K** | Only for IAC (**Presentation K**), CIVA (**Positioning K**) and IMAC (**Airspace Control K**). The box deductions of all the figures make one sequence score from 0 to 10, which is added to the flight total with this K factor, as if it were one more figure. Empty or 0 means the schedule has no such score, and the box deductions are then taken off each figure instead. A new schedule gets the default K for its class, for example 15 for IMAC Unlimited. |
-| **Visibility** | **Private** or **Public**. A private schedule can be seen only by its owner. New schedules start private, so you can finish them before anyone flies them. |
+| **Visibility** | **Private** or **Public**. A private schedule can be seen only by its owner and by the directors of a competition with a round flown with it. New schedules start private, so you can finish them before anyone flies them. A **sealed** schedule is listed for everyone but shows its figures only to the people cleared for it; see [Sealed Unknowns](sealed.md). |
 | **Validity** | **From** and **To** dates. They do not stop a schedule being used, but schedule tables show only the schedules valid today unless you choose **All**, and leaderboards list them first. Set them for a sequence that is flown only in some years, so that it drops out of the lists when it is replaced. |
 
 ### Manoeuvres
