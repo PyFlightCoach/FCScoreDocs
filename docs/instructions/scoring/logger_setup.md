@@ -56,6 +56,24 @@ These menu names are general guidance and have not been checked against current 
 
 If FCScore finds no DataFlash messages in the file, it is not an ArduPilot BIN log. In the survey, 54 files named `recording.bin` were JSON text instead. Pick the actual `.BIN` file from the autopilot's SD card, or use **Import** for a saved analysis. Nothing in the log can be checked, so none of the sections below apply.
 
+## Logging your RC input (stick inputs) { #rcin }
+
+This is optional. The checks on this page do not look for it, and your flight is scored without it. But if your log also records what your transmitter sticks were doing, FCScore can show them next to your flight.
+
+**What you get.** On the results page, the **Sticks** panel draws the aileron, elevator, rudder and throttle sticks as the flight plays back, and the graph button beside them plots the same inputs against time. You can see exactly what you did to fly each figure. If your flight has no stick inputs, the panel says so and points here.
+
+**Why it is worth doing now.** We are working on some fun stuff that helps you set your plane up, using your control inputs. It needs flights with RC input in the log, so every flight you log this way from now on will be ready for it, while flights logged without it cannot be used for it later.
+
+**How to log it.**
+
+1. **Connect your receiver to the autopilot** if it is not already. The receiver's output has to reach the flight controller's RC input, in whichever way your radio system supports (SBUS, CRSF, a PPM sum signal and so on). The ArduPilot page on [RC systems](https://ardupilot.org/plane/docs/common-rc-systems.html) lists the options and how to wire each, and says which `RC_PROTOCOLS` setting to use. A plane that is flown by a separate receiver and only logged by the autopilot needs the receiver's channels fed to the autopilot too. Check on the ground, with the transmitter on, that the autopilot's radio calibration screen shows the channels moving when you move the sticks.
+2. **Turn on RC logging.** In `LOG_BITMASK`, set bit 13, *RC input and output* (value 8192), as well as the bits you already log. For example 1157 + 8192 = **9349**. See [LOG_BITMASK](#log_bitmask) for how the bits add up and [Setting parameters](#setting-parameters) for how to change it.
+3. **Fly, then load the BIN as usual.** There is nothing else to set up: you do not have to tell FCScore which channel is which, or set `RCMAP`. FCScore finds the aileron, elevator, rudder and throttle channels from how they moved with the aircraft in your flight.
+
+What is recorded is the receiver's output, so it shows the sticks after your transmitter's rates, expo and mixes. The stick panel is scaled to the largest movement of each stick in the flight, so it shows what you did relative to your own full throw.
+
+Flights imported from AcroWRX have no stick inputs, so they have no stick panel.
+
 ## Logger set-up checks
 
 ### A1: IMU data not logged { #a1 }
