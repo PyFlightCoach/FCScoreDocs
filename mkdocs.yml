@@ -54,6 +54,7 @@ nav:
       - How a Manoeuvre is Defined: instructions/schedules/definitions.md
       - Editing a Schedule: instructions/schedules/manage.md
       - Figure Heights and Sequence Layout: instructions/schedules/layout.md
+      - Sealed Unknowns: instructions/schedules/sealed.md
     - User Management: instructions/users/index.md
     - Flight Database: instructions/database/index.md
     - Competitions:
