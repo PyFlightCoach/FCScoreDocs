@@ -2,6 +2,9 @@
 
 How much control the aircraft needs when you change power, from its usual flights. Near zero, the thrust line is right: the aircraft holds its line when you change power.
 
+## Prop wash on the tail
+The propeller's slipstream raises the air speed over the tail, so with power on the elevator does more and the aircraft needs less of it. FCScore divides every elevator term by 1 + c × (thrust − drag) / (dynamic pressure) and finds one **c** for each aircraft, the one that fits its flights best. It is why the elevator a line needs changes less at low speed than a straight-line fit would say.
+
 ## The tiles
 In % of the stick's half throw for each g of thrust (1% is 5 µs of receiver output).
 - **Elevator with power**: positive, power pulls the nose down, so take out some downthrust; negative, power lifts the nose, so add downthrust.
