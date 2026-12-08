@@ -1,0 +1,18 @@
+# Aircraft setup: My Planes
+
+From the stick inputs in your logs, FCScore works out what your aircraft needs: where its CG is, how its thrust line behaves, what your mixes should be and how its wing lifts. Over several flights of the same aircraft its **usual** setup builds up, setup changes show, and each new flight is compared with the usual.
+
+The setup has five pages: **My Planes** (this one), **Control Effectiveness**, **Control Trim**, **Mixing** and **Aerodynamics**. The other four show the aircraft chosen in the bar at their top. Press a **?** on any page for what a number or chart means.
+
+## Getting started
+1. **Add an aircraft** with a name you will recognise. Give its **flying mass** (kg) and **wing area** (dm²) if you know them: they only set the scale of the lift and side-force plots.
+2. **Label your flights** with the aircraft they were flown with. **Show the flights** lists those without one; where FCScore can tell (the same receiver channels and a similar fit) it suggests one, and **Use every suggestion** accepts them all. A suggestion with a warning sign matches the channels but not the fit: check it.
+3. **Work out the missing setups.** New uploads get their setup worked out as they are uploaded. Older flights need it once, and again when FCScore changes how it is worked out: FCScore downloads each flight's log in turn (a few seconds a flight). Keep the Setup pages open until it finishes.
+
+## Recent flights against the usual
+Each recent flight's difference from the usual for every check, as a multiple of how much flights usually vary. Green is within the usual spread, grey up to twice it, amber beyond twice: worth a look. Hover a cell for the flight's value.
+
+## Setup changes found
+Points where the aircraft's numbers stepped and stayed. If you know what changed then (a new propeller, a moved battery), it confirms the reading; if you do not, it may be worth a look. The usual is built from the flights since the last change.
+
+Only flights with an ArduPilot log that records the receiver inputs (RCIN) have a setup. AcroWRX flights have none.
