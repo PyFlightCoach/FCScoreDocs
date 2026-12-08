@@ -1,8 +1,8 @@
 # Aircraft setup: My Planes
 
-From the stick inputs in your logs, FCScore works out what your aircraft needs: where its CG is, how its thrust line behaves, what your mixes should be and how its wing lifts. Over several flights of the same aircraft its **usual** setup builds up, setup changes show, and each new flight is compared with the usual.
+From the stick inputs in your logs, FCScore works out what your aircraft needs: where its CG is, how its thrust line behaves, what your knife-edge mixes should be and how its wing lifts. Over several flights of the same aircraft its **usual** setup builds up, setup changes show, and each new flight is compared with the usual.
 
-The setup has five pages: **My Planes** (this one), **Control Effectiveness**, **Control Trim**, **Mixing** and **Aerodynamics**. The other four show the aircraft chosen in the bar at their top. Press a **?** on any page for what a number or chart means.
+The setup has six pages: **My Planes** (this one), **Control Effectiveness**, **Control Trim**, **Knife-Edge Mixing**, **Thrust Lines** and **Aerodynamics**. The other five show the aircraft chosen in the bar at their top. Press a **?** on any page for what a number or chart means.
 
 ## Getting started
 1. **Add an aircraft** with a name you will recognise. Give its **flying mass** (kg) and **wing area** (dm²) if you know them: they only set the scale of the lift and side-force plots.
