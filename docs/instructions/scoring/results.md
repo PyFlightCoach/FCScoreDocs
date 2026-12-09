@@ -4,11 +4,11 @@ The results page opens from **Results** in the Flight menu, or automatically aft
 
 ## The table
 
-Each row is a manoeuvre: its number, name, K factor and score. Scores are out of 10 and the large figure at the bottom is the sum of score multiplied by K, with the percentage of the available points beneath it. While a manoeuvre is being analysed its stage is shown; queued manoeuvres show an hourglass and failed ones show **Failed**. Click a row to open its [detail view](../manoeuvre_analysis/index.md).
+Each row is a manoeuvre: its number, name, K factor and score. Scores are out of 10 and the large figure at the bottom is the sum of score multiplied by K, with the percentage of the available points beneath it. When the gusts and wind of the flight are known, a **Calm air** line below gives the [calm-air estimate](wind_and_gusts.md#calm-air-estimate): what the score might have been in calm air. It does not change the score. While a manoeuvre is being analysed its stage is shown; queued manoeuvres show an hourglass and failed ones show **Failed**. Click a row to open its [detail view](../manoeuvre_analysis/index.md).
 
 ## Buttons
 
-- **Info** shows flight details (source, pilot, schedule, boot time, total score, wind estimate), a **Copy link to this flight** button for database flights, and analysis settings.
+- **Info** shows flight details (source, pilot, schedule, boot time, total score, [wind and gust estimates](wind_and_gusts.md) and the calm-air estimate), a **Copy link to this flight** button for database flights, and analysis settings.
 - **Upload** shares the flight to the database; see below.
 - **Analysis** holds the scoring settings: **Analysis version**, **Difficulty** (Hard, Moderate, Easy), **Truncate downgrades**, and **Run all analyses**.
 - For AcroWRX flights, **Adjust box** and **Edit splits** return to the box and manoeuvre pages.
