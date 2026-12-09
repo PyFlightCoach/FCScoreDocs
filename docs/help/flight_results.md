@@ -5,8 +5,8 @@
 This page serves the whole sequence and each manoeuvre.
 
 ## Sequence view
-- The **Sequence Results** menu lists each manoeuvre with its K factor and score, and the total (with percentage) at the bottom. Click a row to open that manoeuvre.
-- **Info** shows flight details (source, pilot, schedule, wind estimate) and the analysis settings.
+- The **Sequence Results** menu lists each manoeuvre with its K factor and score, and the total (with percentage) at the bottom. **Calm air** below it estimates the score in calm air from the flight's gusts and wind; it does not change the score (see Wind, Gusts and the Calm-Air Estimate in the full instructions). Click a row to open that manoeuvre.
+- **Info** shows flight details (source, pilot, schedule, wind and gust estimates, calm-air estimate) and the analysis settings.
 - **Upload** shares the flight (see below). **Analysis** sets **Analysis version**, **Difficulty** (Hard, Moderate, Easy) and **Truncate downgrades**, and has **Run all analyses**.
 - If a recording holds several sequences or repeats, choose which to view or score in the lists at the top.
 - **Compare Flight** overlays another flight from the database.

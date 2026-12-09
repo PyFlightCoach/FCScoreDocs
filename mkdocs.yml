@@ -41,6 +41,7 @@ nav:
       - Define The Manoeuvres: instructions/scoring/manoeuvre_segmentation.md
       - Breaks and Unfinished Sequences: instructions/scoring/breaks.md
       - Results: instructions/scoring/results.md
+      - Wind, Gusts and the Calm-Air Estimate: instructions/scoring/wind_and_gusts.md
       - Several Schedules: instructions/scoring/multiple_schedules.md
     - Understanding the Results:
       - instructions/manoeuvre_analysis/index.md
