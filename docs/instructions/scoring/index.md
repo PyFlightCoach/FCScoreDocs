@@ -13,5 +13,6 @@ Further topics:
 
 - [Scoring one flight against several schedules](multiple_schedules.md), for recordings that contain more than one sequence or repeats of the same sequence.
 - [Understanding the results](../manoeuvre_analysis/index.md), for reading the manoeuvre detail view.
+- [Wind, gusts and the calm-air estimate](wind_and_gusts.md), for the conditions shown beside each flight.
 
 Once a flight is loaded the Flight menu changes. It shows the flight source and boot time, and offers **Box**, **Manoeuvres** and (once manoeuvres exist) **Results**, plus **Clear** to unload the flight.
