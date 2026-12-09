@@ -190,8 +190,20 @@ stored flight's `flight_id`.
 | `acrowrx_flight_id` | For AcroWRX flights: their AcroWRX id. Each is stored once |
 | `wind` | `{speed_ms, direction_deg}` if you know it; otherwise it is estimated from the flight |
 | `include_original`, `job` | Also store the original flight file, while the job still holds it (about an hour) |
+| `bin_md5` | Instead of the file: the MD5 of a log the user already stored a flight from (another sequence of the same recording) |
+| `aircraft_id`, `setup_summary` | The user's aircraft the flight was flown with, and its setup summary |
 
 A flight that is already stored is refused (409).
+
+## Logs you parse yourself
+
+If your application reads ArduPilot logs itself, it can send the parsed log instead of the file:
+`POST /v1/jobs/data` takes the log's columns (`flight`, as the Flight Coach Score parser produces
+them), the box `origin`, the `schedule_id` and, if you have them, the log's `boot_time` and
+`flying_seconds`, as JSON (gzipped with `Content-Encoding: gzip` if you can). The flight is scored
+from these columns exactly as the web site scores it. The job then works as above. As the log file
+stayed with you, store the flight with `POST /v1/flights/file`: the same JSON as `POST /v1/flights`,
+as the form field `flight`, and the log as `file`.
 
 ## AcroWRX files
 
