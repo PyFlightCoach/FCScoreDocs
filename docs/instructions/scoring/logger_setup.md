@@ -52,6 +52,21 @@ Connect the autopilot, then in **Mission Planner**: *Config* (or *Setup*), *Full
 
 These menu names are general guidance and have not been checked against current versions of either program; see the ArduPilot [Mission Planner](https://ardupilot.org/planner/) and [QGroundControl](https://qgroundcontrol.com/) documentation if the menus differ.
 
+## When the logger records: arming and black box firmware { #arming }
+
+ArduPilot writes a log while the autopilot is armed (and, with `LOG_DISARMED`, while it is not). A board used only as a logger, not flying the model, is usually set up in one of two ways.
+
+**Armed from power-on.** With `ARMING_REQUIRE` `0` the board counts as armed as soon as it starts, so it logs whenever it is powered. While armed it refuses calibrations and restarts, so set `ARMING_REQUIRE` to `1` before changing its settings and back to `0` when you have finished. The Flight Coach app does this for you, and asks you to turn arming at power-on back on before you disconnect.
+
+**Black box firmware.** ArduPilot's custom firmware server offers a black box option for ArduPlane (`AP_PLANE_BLACKBOX_LOGGING`). A board with it arms itself, and starts a log, when its GPS speed passes `ARMING_BBOX_SPD`, and disarms 20 seconds after it slows below that speed again. It also forces the safety switch on and turns off RC input when it arms, so use it only on a board that does not fly the model. Suggested settings:
+
+| Parameter | Suggested | Why |
+| --- | --- | --- |
+| `ARMING_BBOX_SPD` | `5` (m/s) | Walking the model out stays below it; every take-off run passes it. `0` turns the black box off |
+| `ARMING_REQUIRE` | `1` | At `0` the board is armed from power-on, so the black box never takes over |
+
+The black box needs a 3D GPS fix to see the speed, and the board does not arm until it has one. These suggestions follow the ArduPilot source; they have not yet been tried in flight with Flight Coach Score.
+
 ## Not a DataFlash log { #not-a-bin }
 
 If FCScore finds no DataFlash messages in the file, it is not an ArduPilot BIN log. In the survey, 54 files named `recording.bin` were JSON text instead. Pick the actual `.BIN` file from the autopilot's SD card, or use **Import** for a saved analysis. Nothing in the log can be checked, so none of the sections below apply.
