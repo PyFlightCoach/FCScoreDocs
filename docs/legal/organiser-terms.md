@@ -6,8 +6,9 @@
 
 These terms apply to you if you direct a competition on Flight Coach Score (FC Score) and take
 entries through it, or connect a payment account to it. They add to the general terms of use you
-accepted when you registered. FC Score is run by [full name], a sole trader, of [postal address]
-("we"). Contact: thomasdavid0@gmail.com.
+accepted when you registered. FC Score is run by Flight Data Analytics Ltd, a company registered in
+[England and Wales] with number [company number], whose registered office is at [registered
+office address] ("we"). Contact: thomasdavid0@gmail.com.
 
 By publishing a competition page, opening entries or connecting a payment account, you accept
 these terms on behalf of yourself and the club or organisation you run the competition for.
@@ -117,3 +118,6 @@ Last updated: [date].
       Stripe dashboard, where Stripe does email them.
     - The liability cap in section 7 is a suggestion: change the amount or remove it as you see
       fit, ideally with advice.
+    - Section 3's share is paid to the company, so the Stripe platform account must be the
+      company's (changed 2026-12-10 from a sole trader's account). The company's name, number and
+      registered office must match what Stripe holds for the platform account.

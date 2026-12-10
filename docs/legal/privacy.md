@@ -9,8 +9,17 @@ why, who can see it, how long it is kept and what you can ask for.
 
 ## Who Runs FC Score
 
-FC Score is run by [full name], a sole trader, of [postal address] ("we"). We decide how your data
-is used, and are responsible for it under UK data protection law.
+FC Score is run by Flight Data Analytics Ltd, a company registered in [England and Wales] with
+number [company number], whose registered office is at [registered office address] ("we"). We
+decide how your data is used, and are responsible for it under UK data protection law.
+
+!!! warning "Review note: who runs FC Score"
+    - This assumes the company runs the whole of FC Score (option A of D9 in the FCScore
+      subscription plan). If instead you keep FC Score and license the paid features to the
+      company (option B), this section names you for the free service and the company for
+      payments and subscriptions, and says which is responsible for what.
+    - Donations through Ko-fi go to you personally, not to the company. If the site keeps its
+      donation link, say so here, with a link to Ko-fi's privacy policy.
 
 Contact for anything about your data: **thomasdavid0@gmail.com**.
 
@@ -218,5 +227,6 @@ We will post any change here and say on the site when it matters. Last updated: 
       here because of the usage statistics.
     - Link this page from the registration form, the cookie message, the entry form and the
       Payments page once it is published.
-    - Check whether you need to pay the ICO's data protection fee as a sole trader:
+    - Check whether the company needs to pay the ICO's data protection fee (and whether you still
+      need to as well, for the donations):
       <https://ico.org.uk/for-organisations/data-protection-fee/>.
