@@ -56,7 +56,7 @@ These menu names are general guidance and have not been checked against current 
 
 ArduPilot writes a log while the autopilot is armed (and, with `LOG_DISARMED`, while it is not). A board used only as a logger, not flying the model, is usually set up in one of two ways.
 
-**Armed from power-on.** With `ARMING_REQUIRE` `0` the board counts as armed as soon as it starts, so it logs whenever it is powered. While armed it refuses calibrations and restarts, so set `ARMING_REQUIRE` to `1` before changing its settings and back to `0` when you have finished. The Flight Coach app does this for you, and asks you to turn arming at power-on back on before you disconnect.
+**Armed from power-on.** With `ARMING_REQUIRE` `0` the board counts as armed as soon as it starts, so it logs whenever it is powered. While armed it refuses calibrations and restarts, so set `ARMING_REQUIRE` to `1` before changing its settings and back to `0` when you have finished. The Flight Coach app does this for you: it turns arming at power-on off while it writes settings, calibrates or restarts the board, and on again when it has finished. (An armed board does not send its list of logs the usual way, so the app reads the logs folder on the SD card instead; the logs are listed without their times.)
 
 **Black box firmware.** ArduPilot's custom firmware server offers a black box option for ArduPlane (`AP_PLANE_BLACKBOX_LOGGING`). A board with it arms itself, and starts a log, when its GPS speed passes `ARMING_BBOX_SPD`, and disarms 20 seconds after it slows below that speed again. It also forces the safety switch on and turns off RC input when it arms, so use it only on a board that does not fly the model. Suggested settings:
 
@@ -88,6 +88,27 @@ This is optional. The checks on this page do not look for it, and your flight is
 What is recorded is the receiver's output, so it shows the sticks after your transmitter's rates, expo and mixes. The stick panel is scaled to the largest movement of each stick in the flight, so it shows what you did relative to your own full throw.
 
 Flights imported from AcroWRX have no stick inputs, so they have no stick panel.
+
+## What is measured { #measurements }
+
+Besides the problems it finds, the Flight Coach app lists what it measured in every log, a good one too, each value with its bound and a marker: good, marginal, or out of bounds (which is the problem listed above it). They come from the same airborne part of the log as the checks below, and only what the log holds is measured. The bounds are those of the checks, with a "marginal" band between healthy and flagged where the survey showed one:
+
+| Measured | Good | Marginal | Out of bounds (the check) |
+| --- | --- | --- | --- |
+| Logging rate: ATT, XKF1, POS | above 18 Hz | | 18 Hz or less ([A2](#a2), [A3](#a3)) |
+| GPS rate | 5 Hz or faster | | slower than 210 ms between updates ([A4](#a4)) |
+| Dropped log writes | none | | any ([A5](#a5)) |
+| GPS satellites, HDop | 10 or more, 1.5 or less | worse for a moment | worse for more than 5% of the flight ([B1](#b1)) |
+| GPS accuracy (95% of the flight) | 2.5 m horizontal, 4 m vertical or better | up to 5 m, 8 m | worse, or a glitch ([B2](#b2)) |
+| Vibration (largest axis; typical and peak, the 95th percentile) | peak 30 m/s/s or less | peak above 30 | above 30 for 10% of the flight, or above 60 for 1% ([B3](#b3)) |
+| Accelerometer clipping | 10 events or fewer | up to 100 | more than 100 ([B3](#b3)) |
+| EKF innovation test ratios: velocity, position, height, compass, airspeed | typical 0.3 or less | typical above 0.3, or a ratio above 1 for more than 5% of the flight | above 1 for more than 20% of the flight ([B5](#b5)) |
+| EKF fault flags and lane switches | none | fault flags for more than 1% of the flight | any lane switch or EKF error ([B5](#b5)) |
+| Compass field against throttle | change of 15% or less | up to 30% | more than 30% ([B4](#b4)) |
+| CPU load (95th percentile) | under 80% | 80% or more ([B7](#b7)) | |
+| Barometer and EKF height against GPS height (95% of the flight) | 8 m or less | up to 15 m | more than 15 m, with the EKF on the barometer ([B9](#b9)) |
+
+The EKF innovation test ratios are ArduPilot's own measure of how well the filter agrees with each sensor: below 0.3 is a healthy filter, and above 1 the filter throws the measurement away. They are called the EKF "variances" in ArduPilot's failsafe and diagnosis pages (ArduPilot: [Diagnosing problems using logs](https://ardupilot.org/plane/docs/common-diagnosing-problems-using-logs.html)). The 95th percentile height differences between the barometer or EKF and the GPS come from the same survey: where the EKF follows the GPS height they were 4.5 to 5.8 m, the GPS's own noise, and where it follows the barometer 12 m typically and 25 m in one log in ten.
 
 ## Logger set-up checks
 
@@ -258,3 +279,13 @@ ArduPilot: [SCHED_LOOP_RATE](https://ardupilot.org/plane/docs/parameters.html#sc
 **How to fix.** Look up the subsystem and code in the ArduPilot log message tables, and address the cause.
 
 ArduPilot: [Log messages (ERR)](https://ardupilot.org/plane/docs/logmessages.html#err), [Diagnosing problems using logs](https://ardupilot.org/plane/docs/common-diagnosing-problems-using-logs.html).
+
+### B9: Barometer and GPS heights disagree { #b9 }
+
+**What it means.** While airborne the barometer's height (`BARO.Alt`) differed from the GPS height by more than 15 m (the 95th percentile of the difference, with both set to zero on the ground before take-off), and the EKF takes its height from the barometer: `EK3_SRC1_POSZ` is `1` (firmware before 4.1: `EK3_ALT_SOURCE` is `0`), or, when the log does not hold the parameter, the EKF height itself differs from the GPS height by more than 8 m. If the EKF already uses the GPS height the barometer cannot bend the flight path, and nothing is flagged. This check runs only when the log has `BARO` messages, which need the IMU bit ([A1](#a1)), and a 3D GPS fix.
+
+**Why it matters.** The flight path FCScore scores uses the EKF height. A barometer reading changes with airspeed, attitude and the wind over the static pressure port, which an aerobatic aircraft changes all the time, so loops and other vertical figures come out distorted and can lose points the flying did not. In the survey the barometer differed from the GPS by 12 m typically; the GPS's own noise is about 5 m.
+
+**How to fix.** Set `EK3_SRC1_POSZ` to `3` (GPS; firmware before 4.1: `EK3_ALT_SOURCE` `2`) and restart the autopilot, so the EKF takes its height from the GPS. The GPS needs good vertical accuracy for this: the check shows the log's (`GPA.VAcc`, 95% of the flight) and a value above 4 m means a noisy height, so improve the GPS first (clear view of the sky, more constellations, away from interference). Alternatively cure the barometer: keep its static pressure away from the propeller wash and the airflow in the fuselage, with a foam cover over the autopilot's barometer. Values of `EK3_SRC1_POSZ`: 1 barometer, 2 rangefinder, 3 GPS, 4 beacon, 6 external navigation.
+
+ArduPilot: [EKF source selection](https://ardupilot.org/plane/docs/common-ekf-sources.html), [EK3_SRC1_POSZ](https://ardupilot.org/plane/docs/parameters.html#ek3-src1-posz).
