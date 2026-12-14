@@ -62,15 +62,18 @@ Add `--strict` to fail when a route has no matching help file.
 
 ## Downgrade reference
 
-`docs/downgrades/<discipline>.md` are generated from FCScore's Tuning data
-(`packages/Tuning/src/tuning/data/<discipline>/` in FCScoreFuture). Do not edit
+`docs/downgrades/<discipline>.md` are generated from FCScore's rule data
+(`packages/Engine/src/fcscore_engine/rules/<discipline>/` in FCScoreFuture, in the
+fcscore-engine repository; formerly `packages/Tuning/src/tuning/data/`). Do not edit
 them by hand. With an FCScoreFuture checkout next to this repository:
 
 ```bash
-uv run python scripts/generate_downgrades.py --tuning ../FCScoreFuture/packages/Tuning
+uv run python scripts/generate_downgrades.py
 ```
 
-`--check` exits 1 if a committed page differs from what the Tuning data would
+(`--rules PATH` names another folder of rule sets.)
+
+`--check` exits 1 if a committed page differs from what the rule data would
 produce (the recorded Tuning commit line is ignored). Run it after changing
 Tuning descriptions. The generated pages are committed, so the Pages build does
 not need FCScoreFuture. Each downgrade's anchor is its key (`#track_z`,

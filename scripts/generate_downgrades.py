@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Generate docs/downgrades/<discipline>.md from FCScore's Tuning package data.
+"""Generate docs/downgrades/<discipline>.md from FCScore's rule data.
 
-Source: <tuning>/src/tuning/data/<discipline>/ (descriptions.json,
-judging_guide.json, RULEBOOK.md, intra_downgrades.csv, box_downgrades.csv,
-default_mps.csv). Stdlib only.
+Source: <rules>/<discipline>/ (descriptions.json, judging_guide.json, RULEBOOK.md,
+intra_downgrades.csv, box_downgrades.csv, default_mps.csv). The rule data is in
+fcscore-engine, FCScoreFuture packages/Engine/src/fcscore_engine/rules (before
+that, packages/Tuning/src/tuning/data, which is still read if the first is
+missing). Stdlib only.
 
 Usage:
-    python scripts/generate_downgrades.py [--tuning PATH] [--out DIR] [--check]
+    python scripts/generate_downgrades.py [--rules PATH] [--out DIR] [--check]
 
 --check renders in memory and exits 1 if any page differs from the committed
 output. The "Generated from Tuning commit" line is ignored in that comparison.
@@ -45,17 +47,23 @@ def read_csv(path, key_col, guide_col):
     return out
 
 
-def git(tuning, *args):
+RULES = ("../FCScoreFuture/packages/Engine/src/fcscore_engine/rules",
+         "../FCScoreFuture/packages/Tuning/src/tuning/data")
+
+
+def git(rules, *args):
     try:
-        return subprocess.run(["git", "-C", str(tuning), *args], check=True,
+        return subprocess.run(["git", "-C", str(rules), *args], check=True,
                               capture_output=True, text=True).stdout.strip()
     except (subprocess.CalledProcessError, OSError):
         return None
 
 
-def commit_line(tuning):
-    rev = git(tuning, "rev-parse", "--short", "HEAD") or "unknown"
-    dirty = git(tuning, "status", "--porcelain", "--", "src/tuning/data")
+def commit_line(rules):
+    """The commit of the repository holding the rule data (the line keeps its old prefix, which --check
+    ignores, so the committed pages need no regeneration for the move)."""
+    rev = git(rules, "rev-parse", "--short", "HEAD") or "unknown"
+    dirty = git(rules, "status", "--porcelain", "--", ".")
     return f"{COMMIT_PREFIX}: `{rev}`" + (" (modified)" if dirty else "") + "."
 
 
@@ -69,8 +77,8 @@ def rulebook_summary(text):
     return quote(body[1]) if len(body) > 1 else ""
 
 
-def render(tuning, disc, label):
-    d = Path(tuning) / "src" / "tuning" / "data" / disc
+def render(rules, disc, label):
+    d = Path(rules) / disc
     desc = json.loads((d / "descriptions.json").read_text(encoding="utf-8"))
     guide = json.loads((d / "judging_guide.json").read_text(encoding="utf-8"))
     rulebook = (d / "RULEBOOK.md").read_text(encoding="utf-8")
@@ -162,7 +170,7 @@ def render(tuning, disc, label):
         out += [f"### {g['paragraph']} {{#rb-{link}}}", "", f"`{link}`", "",
                 quote(g["extract"]), ""]
     text = "\n".join(out).rstrip() + "\n"
-    return COMMIT_RE.sub(lambda m: commit_line(tuning), text, count=1)
+    return COMMIT_RE.sub(lambda m: commit_line(rules), text, count=1)
 
 
 def norm(text):
@@ -170,14 +178,15 @@ def norm(text):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Generate downgrade pages from Tuning data")
-    ap.add_argument("--tuning", default="../FCScoreFuture/packages/Tuning")
+    ap = argparse.ArgumentParser(description="Generate downgrade pages from the rule data")
+    ap.add_argument("--rules", default=next((r for r in RULES if Path(r).is_dir()), RULES[0]),
+                    help="the folder of the rule sets (default: FCScoreFuture's, beside this repository)")
     ap.add_argument("--out", default="docs/downgrades")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     out = Path(a.out)
     try:
-        pages = {out / f"{disc}.md": render(a.tuning, disc, label)
+        pages = {out / f"{disc}.md": render(a.rules, disc, label)
                  for disc, label in DISCIPLINES.items()}
     except (DataError, OSError, KeyError, json.JSONDecodeError) as ex:
         print(f"ERROR: {ex}", file=sys.stderr)
