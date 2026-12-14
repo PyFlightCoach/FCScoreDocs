@@ -1,3 +1,7 @@
+---
+status: coming-soon
+---
+
 # Aircraft setup: Thrust Lines
 
 How much elevator, rudder and aileron the aircraft needs when you change power, from its usual flights. Near zero, the thrust line is right: the aircraft holds its line when you change power. Choose **Usual** or one of its flights above the charts.

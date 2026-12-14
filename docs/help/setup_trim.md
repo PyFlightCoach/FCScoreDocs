@@ -1,3 +1,7 @@
+---
+status: coming-soon
+---
+
 # Aircraft setup: Control Trim
 
 Where each control should be to hold a steady straight line at an airspeed and line angle you choose, worked out from this aircraft's usual. How the trim changes with power alone is under **Thrust Lines**.
