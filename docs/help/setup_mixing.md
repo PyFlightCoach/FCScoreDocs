@@ -1,3 +1,7 @@
+---
+status: coming-soon
+---
+
 # Aircraft setup: Knife-Edge Mixing
 
 What the aircraft needs of the elevator and the ailerons as you move the rudder in knife edge, from its usual flights together. These are the outputs the receiver should give, so they tell you what your rudder-to-elevator and rudder-to-aileron mixes should be. The throttle mixes are under **Thrust Lines**. Choose **Usual** or one of its flights above the charts.

@@ -1,3 +1,7 @@
+---
+status: coming-soon
+---
+
 # Sealed Unknowns
 
 Some unknowns are flown in several places on the same day, but are handed out at different times: one contest may have flown the sequence before pilots elsewhere have seen it. A **sealed** schedule lets the first group score their flights in FC Score without showing the sequence to anyone who has not been given it.

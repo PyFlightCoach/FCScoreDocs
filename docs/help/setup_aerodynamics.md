@@ -1,3 +1,7 @@
+---
+status: coming-soon
+---
+
 # Aircraft setup: Aerodynamics
 
 How the aircraft's wing and fuselage turn the airflow into force: lift against the angle of attack (α) and side force against the sideslip (β), from its usual flights together. Slopes and angles are all per degree.
