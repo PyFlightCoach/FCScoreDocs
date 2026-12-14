@@ -17,7 +17,7 @@ import re
 
 STATUS = "coming-soon"
 TOKEN = "{coming-soon}"
-DEV_SITE = "https://flightcoachscore.org/fcs_dev/"
+DEV_SITE = "https://flightcoach.org/fcs_dev/"
 
 # The front matter line, and the token with the space before it (so clearing leaves no gap).
 STATUS_LINE = re.compile(rf"^status:\s*{STATUS}\s*\n", re.MULTILINE)
