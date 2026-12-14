@@ -2,7 +2,7 @@
 
 Flight Coach Score Documentation
 
-This site is deployed [here](https://pyflightcoach.github.io/FCScoreDocs/)
+This site is deployed [here](https://pyflightcoach.github.io/FCScoreDocs/) from the `dev` branch.
 
 ## Local development
 
@@ -25,6 +25,28 @@ uv run mkdocs build --strict
 ```
 
 `DOCS_SITE_URL` overrides `site_url` in `mkdocs.yml`, for example when building for a preview deployment.
+
+## Branches and publishing: coming soon
+
+The site publishes from `dev`, which describes the dev website (fcs_dev). `main` holds the
+documentation of what is released, and is built as a check only. Whatever the main website does
+not have yet is flagged **Coming soon**, so the docs can go out as soon as a feature is on fcs_dev:
+
+- A new page: `status: coming-soon` in its front matter. It gets a marker in the navigation and a
+  banner under its title.
+- A new section, sentence, table row or list item in an existing page: `{coming-soon}` after it
+  (before a heading's `{ #id }`). It becomes a "Coming soon" badge.
+
+Help files take the same flags; the client shows both as a badge. Docs for a scoring change held
+on `future` wait there, as they are not on fcs_dev. When the client goes from dev to main, on
+`dev`:
+
+```bash
+uv run python scripts/coming_soon.py list    # what is flagged
+uv run python scripts/coming_soon.py clear   # remove every flag
+```
+
+then commit and merge `dev` into `main`. The hook is `hooks/coming_soon.py`.
 
 ## Help pages
 

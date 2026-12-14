@@ -9,7 +9,7 @@ The API lets other applications use Flight Coach Score's analysis: split a fligh
 score it, store it in a pilot's Flight Coach Score account, and work with schedules written in OLAN.
 An API key is optional. With one, call the API from your application's **server**, not from a
 web page or an app on a phone, because the key must stay secret. Without one, any application can
-call it, with a smaller limit.
+call it, with a smaller limit. {coming-soon}
 
 | | Address |
 | --- | --- |
@@ -57,7 +57,7 @@ refused; it is not treated as no key.
 **Without a key** every route is open, as analysing a flight on the web site is. Each caller may run
 two heavy requests at once: each signed-in user separately, otherwise each internet address. Job
 handles and packages are then tied to no application, so keep them private as you would a key, and
-flights you store do not name your application.
+flights you store do not name your application. {coming-soon}
 
 **The user's token** is needed for anything that writes to Flight Coach Score (creating
 schedules, storing flights). Your users are Flight Coach Score users. Each makes a **personal API
@@ -190,12 +190,12 @@ stored flight's `flight_id`.
 | `acrowrx_flight_id` | For AcroWRX flights: their AcroWRX id. Each is stored once |
 | `wind` | `{speed_ms, direction_deg}` if you know it; otherwise it is estimated from the flight |
 | `include_original`, `job` | Also store the original flight file, while the job still holds it (about an hour) |
-| `bin_md5` | Instead of the file: the MD5 of a log the user already stored a flight from (another sequence of the same recording) |
-| `aircraft_id`, `setup_summary` | The user's aircraft the flight was flown with, and its setup summary |
+| `bin_md5` | Instead of the file: the MD5 of a log the user already stored a flight from (another sequence of the same recording) {coming-soon} |
+| `aircraft_id`, `setup_summary` | The user's aircraft the flight was flown with, and its setup summary {coming-soon} |
 
 A flight that is already stored is refused (409).
 
-## Logs you parse yourself
+## Logs you parse yourself {coming-soon}
 
 If your application reads ArduPilot logs itself, it can send the parsed log instead of the file:
 `POST /v1/jobs/data` takes the log's columns (`flight`, as the Flight Coach Score parser produces

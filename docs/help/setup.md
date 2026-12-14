@@ -1,3 +1,7 @@
+---
+status: coming-soon
+---
+
 # Aircraft setup: My Planes
 
 From the stick inputs in your logs, FCScore works out what your aircraft needs: where its CG is, how its thrust line behaves, what your knife-edge mixes should be and how its wing lifts. Over several flights of the same aircraft its **usual** setup builds up, setup changes show, and each new flight is compared with the usual.
