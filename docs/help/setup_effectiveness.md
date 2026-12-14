@@ -1,3 +1,7 @@
+---
+status: coming-soon
+---
+
 # Aircraft setup: Control Effectiveness
 
 How much stick the aircraft needs for what it does, scaled to 30 m/s so that flights at different speeds compare. Numbers are in % of the stick's half throw per g (1% is 5 µs of receiver output). A stick with two servos shows a value for each, labelled with its receiver channel.
