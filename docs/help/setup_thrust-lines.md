@@ -2,7 +2,7 @@
 status: coming-soon
 ---
 
-# Aircraft setup: Thrust Lines
+# Aircraft setup: Thrust Line
 
 How much elevator, rudder and aileron the aircraft needs when you change power, from its usual flights. Near zero, the thrust line is right: the aircraft holds its line when you change power. Choose **Usual** or one of its flights above the charts.
 
@@ -11,16 +11,16 @@ What the aircraft needs of the elevator, the rudder and the ailerons at each thr
 
 - Both axes are the receiver's output in µs; the dotted lines are the neutrals. Hover over the chart (or tap it) for the numbers at that throttle.
 - The solid line is the fit for the usual, at the **airspeed** the slider sets: the thrust each throttle gives changes with the speed (a propeller gives less at speed), and the thrust minus drag is what the aircraft's thrust terms act on. The slider opens at your trim speed for a conventional trim, else the speed of your usual straight lines. The shading is the **95% band of the fit**; the line is lighter beyond the throttle you flew on straight lines.
-- The thrust at each throttle comes from the throttle estimate (see Control Trim's help): a rough fit to the throttle you held on steady lines of each angle and speed. Until your flights have lines at more than one angle there is no estimate, and the charts show the measurements as lines instead.
-- The open circles are what the aircraft needed on steady straight lines at each throttle, at whatever speeds you flew them (the middle value, with the middle half of the samples as a bar). With a flight chosen, its own fit is the dashed line and its measurements the circles.
+- The thrust at each throttle comes from the throttle estimate (see Trim's help): a rough fit to the throttle you held on steady lines of each angle and speed. Until your flights have lines at more than one angle there is no estimate, and the charts show the measurements as lines instead.
+- The open circles are what the aircraft needed on steady straight lines at each throttle, at whatever speeds you flew them (the middle value, with the middle half of the samples as a bar). Only throttles you held on steady lines count: samples at a throttle you only passed through, such as a moment of a throttle cut on an aircraft flown down its downlines at part throttle, are left out, and the line is lighter there, where the propeller would be braking and the curve is an extrapolation. With a flight chosen, its own fit is the dashed line and its measurements the circles.
 - The open purple diamonds are where the stick rested when you let go of it at each throttle: your trim with the mix your radio gives at that throttle, as set. Where they follow the curve, your mix gives what the aircraft needs.
 
-Click the chart to list the outputs at that throttle in a table under it, sorted by the throttle, with each servo's distance from the trim the page measures from.
+Click the chart to list the outputs at that throttle in a table under it, sorted by the throttle, with each servo's distance from the trim the page measures from. Each one is marked × on the curves.
 
 ## For a conventional trim
 A dashed green line marks the **level trim**, and the notes under the elevator chart say what the uplines at full power and the downlines at idle need from it, at the slider's airspeed: the first is for down thrust (or a throttle-to-elevator mix at full throttle), the second for a throttle-to-elevator mix at idle. On the **Elevator with power** tile, a conventional trim wants the thrust line to take out the level up trim on a full-power upline, not to read zero.
 
-The curve itself does not move when you switch between the trimming methods: the aircraft needs the same receiver output at each throttle whichever way you trim. What moves is the zero it is measured from: the neutral for gravity neutral, the level trim for conventional. The readings table's "from" column and the notes give the curve from that zero, which is what a mix adds to your trim.
+The curve itself does not depend on the trimming method set on the aircraft's card: the aircraft needs the same receiver output at each throttle whichever way you trim. What moves is the zero it is measured from: the neutral for gravity neutral, the level trim for conventional. The readings table's "from" column and the notes give the curve from that zero, which is what a mix adds to your trim.
 
 ## Prop wash on the tail
 The propeller's slipstream raises the air speed over the tail, so with power on the elevator does more and the aircraft needs less of it. FCScore divides every elevator term by 1 + c × (thrust − drag) / (dynamic pressure) and finds one **c** for each aircraft, the one that fits its flights best. It is why the elevator a line needs changes less at low speed than a straight-line fit would say.
@@ -31,7 +31,7 @@ In % of the stick's half throw for each g of thrust (1% is 5 µs of receiver out
 - **Rudder with power**: positive, power yaws the nose left, so add right thrust; negative, take some right thrust out.
 - **Aileron with power** (propeller torque): a large value means power rolls the aircraft: check the wing incidences, or use a throttle-to-aileron mix.
 
-Each tile shows the usual, how much flights vary, and the latest flight's difference from the usual. The charts below show each flight, as on Control Effectiveness.
+Each tile shows the usual, how much flights vary, and the latest flight's difference from the usual. The charts below show each flight, as on Linkages.
 
 ## Checking a mix on your radio
 Open the radio's servo monitor, hold the throttle at a point's position and read the other channel: it should show the point's number. The % here assume 1500 µs is 0% and ±500 µs is ±100%, so compare in µs where your radio allows.
