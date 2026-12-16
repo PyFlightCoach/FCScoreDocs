@@ -2,9 +2,9 @@
 status: coming-soon
 ---
 
-# Aircraft setup: Control Trim
+# Aircraft setup: Trim
 
-Where each control should be to hold a steady straight line at an airspeed and line angle you choose, worked out from this aircraft's usual. How the trim changes with power alone is under **Thrust Lines**.
+Where each control should be to hold a steady straight line at an airspeed and line angle you choose, worked out from this aircraft's usual. How the trim changes with power alone is under **Thrust Line**.
 
 ## Choosing the line
 Choose an **airspeed** and a **line** (vertical up, 45° up, horizontal, 45° down, vertical down), upright or inverted. The page opens on the line your trimming method trims on: **horizontal** for a conventional trim, at your trim speed; **vertical down** for gravity neutral.
