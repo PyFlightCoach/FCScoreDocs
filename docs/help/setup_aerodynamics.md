@@ -15,4 +15,4 @@ How the aircraft's wing and fuselage turn the airflow into force: lift against t
 ## The charts
 Each point is the middle angle over the samples with that much lift (or side force); the bar spans the middle half of them. The straight line is the fit's. Where the lift points bend away from it at the top, the wing is approaching the stall.
 
-The angles come from the airspeed: the ground speed less the wind the fit found, so gusts spread them. CL and CY need the aircraft's flying mass and wing area (set them on its card under My Planes); without them an assumed wing loading of 60 g/dm² is used. They only scale the CL and CY axes: the shape of the curves and the angles do not change.
+The angles come from the airspeed: the ground speed less the wind the fit found, so gusts spread them. CL and CY need the aircraft's flying mass and wing area (set them on its card under Planes); without them an assumed wing loading of 60 g/dm² is used. They only scale the CL and CY axes: the shape of the curves and the angles do not change.
