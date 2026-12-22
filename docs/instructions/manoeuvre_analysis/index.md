@@ -10,7 +10,8 @@ The flown manoeuvre is drawn in 3D. The **Manoeuvre Results** panel on the left 
 - **Adjust segmentation**, which opens the [element segmentation](element_segmentation.md) tools.
 - A gear menu with preferences: **Auto-advance to the next manoeuvre** (moves on when playback reaches the end), **Show active element downgrades**, **Show template** (the ideal manoeuvre drawn for comparison) and, when a comparison flight is loaded, **Show comparison flight**.
 - The manoeuvre **Total**, with the comparison flight's beside it when one is loaded.
-- **By type** and **All downgrades**, the two lists of what cost points. {coming-soon}
+- **By type**, the list of faults that cost points.
+- **All downgrades**, one list of every downgrade. {coming-soon} Until then there are three score buttons instead: **intra**, **inter** and **Box** (positioning).
 
 While the analysis is running the panel shows its stage ("Analysis running: Aligning 3/6"), or "Waiting for analysis" if it is queued.
 
@@ -30,7 +31,7 @@ Each heading shows the points that score takes off. Narrow the list with the two
 
 In IMAC and IAC the line between two figures is judged with the later one. When points move between figures, rows under **Intra** show what was handed on to the next figure and what came from the one before. Where box placement is scored once for the whole sequence, the **Box** heading says which score it counts in.
 
-This table replaces the separate **intra**, **inter** and **Box** buttons.
+This list replaces the separate **intra**, **inter** and **Box** buttons. Where you still see those buttons, click one to list the downgrades that make up that score.
 
 ## Inspecting a downgrade
 
