@@ -31,3 +31,13 @@ gain. Corrections forced by gusts count like any other, so windier flights lose 
 on average. Of two P27 flights, the smoother one gained 4.8 points and the other 0.8.
 Stored schedules keep the definitions they were saved with until they are built again,
 which the release does.
+
+## Results page: downgrades by type, and one table of them all
+
+The manoeuvre results open on [Downgrade types](../instructions/manoeuvre_analysis/types.md), which group the
+downgrades by the fault they describe. The intra, inter and Box buttons are replaced by
+[All downgrades](../instructions/manoeuvre_analysis/index.md#all-downgrades), one table of every downgrade that can be
+narrowed to a kind or an element. For spins and snaps, the 3D view draws the axis the aircraft turns
+about and how far the nose may be from it.
+
+**Effect on scores.** None.

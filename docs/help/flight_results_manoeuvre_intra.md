@@ -2,7 +2,7 @@
 
 # Intra element downgrades
 
-In the current client these are in the manoeuvre view of the results page: select **Intra**, then click a group and a downgrade.
+In the current client these are in the manoeuvre view of the results page: open **All downgrades**, choose **Intra** in the first menu, then click a downgrade. {coming-soon}
 
 Each downgrade follows these steps:
 
