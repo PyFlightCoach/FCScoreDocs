@@ -63,9 +63,9 @@ Add `--strict` to fail when a route has no matching help file.
 ## Downgrade reference
 
 `docs/downgrades/<discipline>.md` are generated from FCScore's rule data
-(`packages/Engine/src/fcscore_engine/rules/<discipline>/` in FCScoreFuture, in the
-fcscore-engine repository; formerly `packages/Tuning/src/tuning/data/`). Do not edit
-them by hand. With an FCScoreFuture checkout next to this repository:
+(`src/fcscore_engine/rules/<discipline>/` in the fcscore-engine repository). Do not
+edit them by hand. Check out the released commit, not work in progress: the site is
+public. With fcscore-engine or FCScoreDev next to this repository:
 
 ```bash
 uv run python scripts/generate_downgrades.py
@@ -74,9 +74,14 @@ uv run python scripts/generate_downgrades.py
 (`--rules PATH` names another folder of rule sets.)
 
 `--check` exits 1 if a committed page differs from what the rule data would
-produce (the recorded Tuning commit line is ignored). Run it after changing
-Tuning descriptions. The generated pages are committed, so the Pages build does
-not need FCScoreFuture. Each downgrade's anchor is its key (`#track_z`,
-`#inter.loop_radius`), and each rulebook extract's is `#rb-<judging_guide key>`;
-these anchors are a contract for links from the client.
+produce (the line with the scoring version and commit is ignored). Run it at each
+release, and update "What changed" in `docs/downgrades/index.md` by hand. The
+generated pages are committed, so the Pages build does not need the rule data.
+
+The text of the rule data is frozen with a scoring version. Put a mistake in it right
+in `scripts/downgrade_corrections.json`, with the reason. The generator stops when a
+correction no longer finds its old text, so delete it then.
+
+Each downgrade's anchor is its key (`#track_z`, `#inter.loop_radius`), and each
+rulebook extract's is `#rb-<judging_guide key>`; these anchors are a contract for links from the client.
 
