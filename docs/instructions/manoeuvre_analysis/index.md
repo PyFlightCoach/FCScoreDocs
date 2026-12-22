@@ -26,7 +26,7 @@ Every downgrade of the manoeuvre, with the points lost for each, under the three
 - [Inter downgrades](inter.md): how well the manoeuvre compares with the schedule, for example sizes and angles between elements.
 - [Positioning downgrades](positioning.md): where the manoeuvre was flown in the box.
 
-Each heading shows the points that score takes off. Narrow the list with the two menus above it, by kind and by element. **Include checks with no downgrade** adds the checks that cost nothing.
+Each heading shows the points that score takes off. Narrow the list with the two menus above it, by kind and by element.
 
 In IMAC and IAC the line between two figures is judged with the later one. When points move between figures, rows under **Intra** show what was handed on to the next figure and what came from the one before. Where box placement is scored once for the whole sequence, the **Box** heading says which score it counts in.
 

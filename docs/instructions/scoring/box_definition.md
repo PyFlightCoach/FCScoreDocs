@@ -29,7 +29,7 @@ Click **Score**. The "Score flight" window offers two routes:
 
 For AcroWRX files that carry their own sequence, a **Split and score AcroWRX sequence** button is also offered, with a category choice (primary to unlimited).
 
-You can come back to the box at any time from the Flight menu (**Box**).
+You can come back to the box at any time from the Flight menu (**Box**). For a flight that is already split, **Score with this box** keeps the splits, scores the manoeuvres again in the moved box and opens the results. If you have not moved the box, **Back to results** returns to them.
 
 ## Marking the box at the field with the Flight Coach app { #field }
 
