@@ -52,7 +52,7 @@ Connect the autopilot, then in **Mission Planner**: *Config* (or *Setup*), *Full
 
 These menu names are general guidance and have not been checked against current versions of either program; see the ArduPilot [Mission Planner](https://ardupilot.org/planner/) and [QGroundControl](https://qgroundcontrol.com/) documentation if the menus differ.
 
-## When the logger records: arming and black box firmware {coming-soon} { #arming }
+## When the logger records: arming and black box firmware { #arming }
 
 ArduPilot writes a log while the autopilot is armed (and, with `LOG_DISARMED`, while it is not). A board used only as a logger, not flying the model, is usually set up in one of two ways.
 
@@ -89,7 +89,7 @@ What is recorded is the receiver's output, so it shows the sticks after your tra
 
 Flights imported from AcroWRX have no stick inputs, so they have no stick panel.
 
-## What is measured {coming-soon} { #measurements }
+## What is measured { #measurements }
 
 Besides the problems it finds, the Flight Coach app lists what it measured in every log, a good one too, each value with its bound and a marker: good, marginal, or out of bounds (which is the problem listed above it). They come from the same airborne part of the log as the checks below, and only what the log holds is measured. The bounds are those of the checks, with a "marginal" band between healthy and flagged where the survey showed one:
 
@@ -280,7 +280,7 @@ ArduPilot: [SCHED_LOOP_RATE](https://ardupilot.org/plane/docs/parameters.html#sc
 
 ArduPilot: [Log messages (ERR)](https://ardupilot.org/plane/docs/logmessages.html#err), [Diagnosing problems using logs](https://ardupilot.org/plane/docs/common-diagnosing-problems-using-logs.html).
 
-### B9: Barometer and GPS heights disagree {coming-soon} { #b9 }
+### B9: Barometer and GPS heights disagree { #b9 }
 
 **What it means.** While airborne the barometer's height (`BARO.Alt`) differed from the GPS height by more than 20 m (the 95th percentile of the difference, with both set to zero on the ground before take-off), and the EKF takes its height from the barometer: `EK3_SRC1_POSZ` is `1` (firmware before 4.1: `EK3_ALT_SOURCE` is `0`), or, when the log does not hold the parameter, the EKF height itself differs from the GPS height by more than 8 m. A log without `BARO` messages (they need the IMU bit, [A1](#a1)) is judged by the EKF height against the GPS height instead, which is what the scoring uses. If the EKF already uses the GPS height the barometer cannot bend the flight path, and nothing is flagged. The check needs a 3D GPS fix.
 

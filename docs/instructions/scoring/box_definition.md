@@ -31,7 +31,7 @@ For AcroWRX files that carry their own sequence, a **Split and score AcroWRX seq
 
 You can come back to the box at any time from the Flight menu (**Box**).
 
-## Marking the box at the field with the Flight Coach app {coming-soon} { #field }
+## Marking the box at the field with the Flight Coach app { #field }
 
 The Flight Coach app makes a box on the phone, in **Boxes**, **New box**, in four ways. The box is kept on the phone and chosen when you score a log there.
 
