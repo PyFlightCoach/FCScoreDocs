@@ -2,7 +2,7 @@
 
 Downgrades that depend on the geometry of a single principal element are called *intra* element downgrades. Examples are the roundness of a loop, the heading drift along a line or the amount of rotation in a roll. Each one is listed, with its description and rulebook references, in the [downgrade reference](../downgrades/index.md).
 
-Which downgrades apply to an element depends on the rules of the discipline (F3A, IMAC, IAC etc.), the type of element (line, loop, snap, spin, stall turn, roll), and the elements before and after it. For example, in F3A the heading drift on a line is not charged on the line before a spin or stall turn, where the pilot is allowed to drift with the wind, and a different set of downgrades applies instead. If a downgrade looks wrong, is missing, or is too harsh or too kind, let us know.
+Which downgrades apply to an element depends on the rules of the discipline (F3A, IMAC, IAC etc.), the type of element (line, loop, snap, spin, stall turn, roll), and the elements before and after it. For example, in F3A the usual heading and pitch drift checks do not apply to the lines before and after a spin or a stall turn. The aircraft is slowing down or speeding up there, and has to be judged by its attitude for part of the line, so those lines have checks of their own. If a downgrade looks wrong, is missing, or is too harsh or too kind, let us know.
 
 Every intra element downgrade is calculated in the same way. The steps below follow the order in which the analysis performs them.
 
@@ -24,7 +24,7 @@ There is no separate smoothing step in the scoring of a downgrade. The measureme
 
 ## 4. Select the region
 
-Some downgrades only apply to part of the element. A selector picks the samples to use. Examples in the F3A rules are the last sample of a line (entry heading and the exit track of loops, spins and snaps), the final few seconds before a spin entry, or the section of a snap or spin in which the aircraft is autorotating. Where there is no selector the whole element is used. The selector is applied to the measurement and its visibility, not to the raw flight data, so the measurement is made over the whole element and the selected samples are then scored.
+Some downgrades only apply to part of the element. A selector picks the samples to use. Examples in the F3A rules are a single point (the last sample of a loop, or the point one second before the manoeuvre starts), the last second of the entry line and the first second of the exit line, the last 20 m (and at least 3 seconds) before a spin, or the section of a spin in which the aircraft is autorotating. Where there is no selector the whole element is used. The selector is applied to the measurement and its visibility, not to the raw flight data, so the measurement is made over the whole element and the selected samples are then scored.
 
 ## 5. Find the downgradable points
 
@@ -33,23 +33,31 @@ The criteria identify what is charged in the selected samples. Depending on the 
 - every increase in the error away from zero, from each trough to the following peak (track and roll errors). A decrease is free, so correcting an error costs nothing but a drift that builds up does.
 - one value for the whole selection, such as the variation of the radius around its average (loop roundness),
 - the single largest value above or below a limit,
-- one value for every sample or the last sample (end of roll angle, exit track),
+- the whole error at one point (the roll angle at the end of a roll, the track at the end of a loop),
+- how far a duration falls short of a minimum or goes past a maximum (pauses, the lines either side of a roll, a snap or spin that is slow to start),
 - each stretch outside a boundary (positioning).
 
 ## 6. Look up the downgrade
 
 Each error is converted to a downgrade by an error to downgrade curve defined for that downgrade in the discipline's rules. In the rules data a curve is given as an exponent, a reference error and the downgrade at that error. For example the F3A track and roll curves are linear and give 6 points at 90 degrees. The downgrade is the sum over all the points found in step 5.
 
+## The lines between manoeuvres
+
+The line between two manoeuvres is split at its middle, and each half is analysed with the manoeuvre next to it. How it is judged depends on the rules:
+
+- **F3A.** The last second of the line before a manoeuvre and the first second of the line after it are judged. On the way in, the whole track and roll error one second before the start is charged, and then any growth in the error up to the start. On the way out only growth is charged, because an error already there at the end of the manoeuvre was charged inside it. If the line is short the window stops at its middle, so the same piece of line is never charged twice. Lines next to spins and stall turns have their own track checks.
+- **IMAC, IAC and CIVA, power and glider.** The line before a figure belongs to that figure. Drift and roll errors that build up on the line after a figure are added to the next figure's score. The line before the first figure and the line after the last one have no neighbour, so two seconds of each are judged.
+
 ## Manoeuvre size
 
-Criteria that charge every separate increase, such as track and roll deviations, would charge a larger manoeuvre more simply because it takes longer to fly. For the downgrades marked as whole element `Continuous` downgrades with a duration exponent (in the F3A rules these are the line heading, line pitch and roll angle downgrades, with exponent 0.75) the downgrade is multiplied by (reference duration / flown duration) to the power of the exponent, and the factor is limited to between 0.7 and 1.4. The durations are those of the elements between the entry and exit lines. Downgrades that use a selector (such as the last sample of a line) are not scaled. The [downgrade reference](../downgrades/f3a.md#track_z) says which downgrades are scaled.
+Criteria that charge every separate increase, such as track and roll deviations, would charge a larger manoeuvre more simply because it takes longer to fly. In the F3A and IMAC rules, the downgrades of this kind that look at a whole element are therefore multiplied by (reference duration / flown duration) to the power 0.75, and the factor is limited to between 0.7 and 1.4. They include the track and roll drift of lines and the drift out of the plane of a loop. The IAC and CIVA rules have no such factor. The durations are those of the elements between the entry and exit lines. Downgrades that look at only part of an element (such as the last second of a line) are not scaled. The details of each downgrade in the [downgrade reference](../downgrades/f3a.md#track_z) say whether it is scaled.
 
 ## From downgrades to the score
 
-The downgrades from every element are added up, as are the inter element and positioning downgrades. The manoeuvre score is 10 minus the intra, inter and positioning totals, and it cannot go below zero.
+The downgrades from every element are added up, as are the inter element and positioning downgrades. The manoeuvre score is 10 minus the intra, inter and positioning totals, and it cannot go below zero. For IMAC, IAC and CIVA the positioning downgrades normally go into one mark for the whole sequence instead (see [positioning](box.md#where-the-box-downgrades-go)).
 
-Before they are added, each individual downgrade is passed through the difficulty setting. At difficulty 3, the default, the downgrade is unchanged. Difficulties 1 and 2 reduce downgrades below 6 points slightly (a 6 point downgrade stays at 6). 
+Before they are added, each individual downgrade is passed through the difficulty setting. At difficulty 3, the default, the downgrade is unchanged. Difficulties 1 and 2 reduce downgrades below 6 points: a 1 point downgrade becomes about 0.7 at difficulty 1 and about 0.84 at difficulty 2, and a 6 point downgrade stays at 6.
 
-Each of the three totals can optionally be truncated, which rounds it down to a multiple of half a point, as is done on judges' scores. The analysis server calculates both the truncated and untruncated scores, and the client displays the one selected. The analysis tools that compare scores use the untruncated version.
+The downgrades can optionally be truncated, which means rounded down to a multiple of half a point, as is done on judges' scores. The intra downgrades are added up first and the total is rounded down. Each inter element and positioning downgrade is rounded down by itself before it is added. The sequence mark for positioning in IMAC, IAC and CIVA is never rounded. The analysis server calculates both the truncated and untruncated scores, and the client displays the one selected. The analysis tools that compare scores use the untruncated version.
 
 When a whole schedule is scored, the manoeuvre scores are weighted by the K factor of each manoeuvre in the schedule.

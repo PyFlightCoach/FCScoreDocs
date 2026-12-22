@@ -1,0 +1,99 @@
+[
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "radius_excitation",
+    "field": "long_description",
+    "old": "A local radius of about 500 m or more counts as fully flat and about 250 m or less counts as curved",
+    "new": "A local radius of about 4000 m or more counts as fully flat and about 2000 m or less counts as curved",
+    "reason": "The F3A rows use a curvature threshold of 0.0005 per metre: curved up to a radius of 2000 m, flat from 4000 m."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "pad_short",
+    "field": "long_description",
+    "old": "a line missing on both sides leaves nothing to compare, and the rules give it two points.",
+    "new": "a line missing on both sides leaves nothing to compare, so this check covers it.",
+    "reason": "The F3A rule (5B.8.10) gives three points for a missing line, not two."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC"
+    ],
+    "key": "pad_short",
+    "field": "long_description",
+    "old": "a line missing on both sides leaves nothing to compare, and the rules give it two points.",
+    "new": "a line missing on both sides leaves nothing to compare, so this check covers it.",
+    "reason": "The paragraph quoted for this check gives no figure. The two points are in the CIVA rules."
+  },
+  {
+    "disciplines": [
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "left",
+    "field": "short_description",
+    "old": "inside the the left",
+    "new": "inside the left",
+    "reason": "Typing error."
+  },
+  {
+    "disciplines": [
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "right",
+    "field": "short_description",
+    "old": "inside the the right",
+    "new": "inside the right",
+    "reason": "Typing error."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "RULEBOOK",
+    "field": "text",
+    "old": "It depends on the class (the builder's `category` option, `basic` to `unlimited`), because the lower classes fly simpler figures with smaller aircraft: Unlimited and Advanced fly in a box 800 m wide, 300 m deep from 30 m out and 400 m high from a 10 m floor, and each class below is a fixed step smaller, down to Basic at 300 by 200 by 200 m.",
+    "new": "It depends on the class, because the lower classes fly simpler figures with smaller aircraft. Unlimited flies in a box 800 m wide, 300 m deep from 30 m out and 400 m high from a 10 m floor. Each class below has a smaller one (width by depth by height): Advanced 725 by 300 by 375 m, Intermediate 650 by 267 by 350 m, Sportsman 575 by 233 by 325 m and Basic 500 by 200 by 300 m.",
+    "reason": "The sizes in the rule data's class options."
+  },
+  {
+    "disciplines": [
+      "IAC"
+    ],
+    "key": "RULEBOOK",
+    "field": "text",
+    "old": "so they should be added as a separate set of references rather than assumed to match.",
+    "new": "so they have a [page of their own](CIVA.md).",
+    "reason": "The CIVA rule set exists now."
+  },
+  {
+    "disciplines": [
+      "CIVAGlider"
+    ],
+    "key": "RULEBOOK",
+    "field": "text",
+    "old": "- Positioning marks, interruptions and the other contest penalties.",
+    "new": "- The contest penalties, apart from the one proposed for an inserted manoeuvre.",
+    "reason": "The positioning mark is modelled, as the paragraph after this list says, and so is the inserted manoeuvre."
+  },
+  {
+    "disciplines": [
+      "CIVAGlider"
+    ],
+    "key": "RULEBOOK",
+    "field": "text",
+    "old": "so the spin and snap fault lookups reach about 4 points instead of 10.",
+    "new": "so those spin and snap downgrades reach about 4 points instead of 10.",
+    "reason": "Plain language."
+  }
+]
