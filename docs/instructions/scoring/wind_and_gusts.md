@@ -34,7 +34,7 @@ AcroWRX flights get no gust icon. Their data gives only the up-and-down measurem
 
 Rough air and wind cost points. The aircraft is knocked about, the pilot has more to do, and the errors get larger. FCScore charges those errors like any others, as a judge would: the score is what was flown. The calm-air estimate is shown beside the score to say how much of what was lost the conditions probably cost.
 
-It is shown below the total in the **Sequence Results** table as **Calm air: points (percentage)**, and as **Calm-air estimate** in **Info**, with the conditions factor. Hover over it to see how much of the factor came from gusts and how much from wind.
+It is shown below the total in the **Sequence Results** table as **Calm air: points (percentage)**, and as **Calm-air estimate** in **Info**. Hover over it to see the gust level and wind speed it was worked out for.
 
 In the leaderboard and the flight tables of the database it is the small number under the score. The leaderboard options include **Rank by calm-air estimate**: the table is then ordered and numbered by the estimate, which becomes the main number with the score under it. A flight with no estimate is ranked by its score. Use it to see who flew best once the conditions are allowed for; the score is still what counts.
 
