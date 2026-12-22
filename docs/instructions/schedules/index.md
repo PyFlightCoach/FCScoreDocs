@@ -107,7 +107,7 @@ The owner can also save or delete a single manoeuvre from the manoeuvre editor. 
 
 ### Who may create a known schedule {coming-soon} { #who-may-create-a-known-schedule }
 
-Only admins and users they allow can create a **known** schedule, or change another schedule's type to **known**. This keeps one official copy of each known sequence, so that everyone's flights of it are on the same leaderboard. Everyone else can create the other types: **unknown**, **free_known** and **free_unknown**.
+Only admins and users they allow can create a **known** schedule, or change another schedule's type to **known**. This keeps one official copy of each known sequence, so that everyone's flights of it are on the same leaderboard. Everyone else can create the other types: **unknown**, **free_known** and **free_unknown**. The same goes for a sequence you load to score a flight, for example from an AcroWRX file: it is saved as **unknown**, and is scored the same way.
 
 Known schedules that already exist are not affected. Their owners can still edit them, and flights are scored against them as before.
 
