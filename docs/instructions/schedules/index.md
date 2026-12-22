@@ -104,3 +104,11 @@ Click a manoeuvre in the table, or in the 3D view, to open it. The left menu bec
 | Delete the schedule | no | no | yes |
 
 The owner can also save or delete a single manoeuvre from the manoeuvre editor. Everyone who can see a schedule can open its figures and look at the settings; for anyone who may not edit, the fields are read only.
+
+### Who may create a known schedule {coming-soon} { #who-may-create-a-known-schedule }
+
+Only admins and users they allow can create a **known** schedule, or change another schedule's type to **known**. This keeps one official copy of each known sequence, so that everyone's flights of it are on the same leaderboard. Everyone else can create the other types: **unknown**, **free_known** and **free_unknown**.
+
+Known schedules that already exist are not affected. Their owners can still edit them, and flights are scored against them as before.
+
+If the known sequence you fly is missing, or you publish knowns for an organisation or a competition, ask the FC Score administrator to add it or to allow your account.
