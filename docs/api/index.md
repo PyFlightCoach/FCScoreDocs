@@ -230,7 +230,7 @@ curl -H "Authorization: Bearer $KEY" -H "X-User-Token: $TOKEN" -H "content-type:
 | `olan` | The sequence in OLAN |
 | `organisation` | Required. The organisation it belongs to: an existing one of the rule set, or a new name, which is then created |
 | `class` | For rule sets with classes |
-| `type` | `known` (the default), `unknown`, `free_known` or `free_unknown` |
+| `type` | `known` (the default), `unknown`, `free_known` or `free_unknown`. A `known` from a user who may not create known schedules is saved as `unknown`; see [Who may create a known schedule](../instructions/schedules/index.md#who-may-create-a-known-schedule) {coming-soon} |
 
 If a public schedule of the rule set and class already flies the same figures in the same order,
 you get that one (`public: true`) and nothing is created. Otherwise the sequence is built as the web
