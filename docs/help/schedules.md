@@ -9,7 +9,7 @@ A schedule is a sequence written so that FC Score can analyse it: the manoeuvres
 - Filter by organisation, type, owner and validity: **Current only** (the default) lists the schedules valid today, **All** every one. **Public** lists every schedule you can see, your private ones included; **Me** only yours. The filters are remembered.
 - **Flights** is the number of flights scored against the schedule.
 - Click a row for its properties, and **Edit manoeuvres** to open it.
-- **Create schedule** (when you are logged in) starts a new, private schedule. Optionally start from an Aresti JSON file.
+- **Create schedule** (when you are logged in) starts a new, private schedule. Optionally start from an Aresti JSON file. Only admins and users they allow can create **known** schedules. {coming-soon}
 - A lock and **Sealed** mark a sealed unknown: its figures are shown only to the people cleared for it. Choosing it asks for the release code read out at the briefing.
 
 ## A schedule
