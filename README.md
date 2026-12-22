@@ -26,6 +26,18 @@ uv run mkdocs build --strict
 
 `DOCS_SITE_URL` overrides `site_url` in `mkdocs.yml`, for example when building for a preview deployment.
 
+## Moving to flightcoach.org
+
+The docs are moving to the FCScore server: `https://flightcoach.org/fcsdocs/` built from `main`
+and `https://flightcoach.org/fcsdocs_dev/` from `dev`, published by
+`scripts/publish-docs.py` in FCScoreDeployment (its `docs/docs-site.md` has the steps). Until
+the switch, the site below publishes as before. After it, set the repository variable
+`DOCS_MOVED_TO=https://flightcoach.org/fcsdocs/`: GitHub Pages then serves only redirects
+(`scripts/build_redirects.py`), and merging here no longer publishes the docs by itself.
+
+A typo on the main copy: branch from `main`, merge into `main`, publish `main`, then merge
+`main` back into `dev`.
+
 ## Branches and publishing: coming soon
 
 The site publishes from `dev`, which describes the dev website (fcs_dev). `main` holds the
