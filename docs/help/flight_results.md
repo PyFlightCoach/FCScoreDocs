@@ -14,8 +14,8 @@ This page serves the whole sequence and each manoeuvre.
 
 ## Manoeuvre view
 - **Back to sequence** returns; the previous/next buttons step through manoeuvres.
-- The **Intra**, **Inter** and **Box** buttons show the score for each group, plus **Total**. Select one to list its downgrades; click a downgrade to see its description and plot.
-- Intra downgrades are grouped; click a group to open it. Box lists only the downgrades that cost marks.
+- **By type** groups the downgrades by fault, such as rolls or loop shape. Click a type for its 3D view and charts.
+- **All downgrades** lists every downgrade under the intra, inter and box scores, with menus to show one kind or one element. Click a downgrade to see its description and plot. {coming-soon} Until then, use the **Intra**, **Inter** and **Box** buttons.
 - The downgrade panel shows the judging description first, then a plot of the measurement, or a table for centring.
 - The gear menu has **Auto-advance to the next manoeuvre**, **Show active element downgrades**, **Show template** and **Show comparison flight**.
 - **Adjust segmentation** opens the **Element Segmentation** menu: drag a plane to move the boundary between elements, then **Score current boundaries**, **Optimise from current boundaries** or **Reset boundary changes**. Only needed if segmentation has gone wrong.
