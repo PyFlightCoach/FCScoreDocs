@@ -10,7 +10,7 @@ AcroWRX files cannot be checked.
 
 The check starts in your browser as soon as you choose the file, and takes a second or two while you set up the box. If the log is good you see nothing, and nothing has been sent anywhere. Most logs are good.
 
-If the log looks doubtful, FCScore's server checks it fully. That takes some seconds more, or longer when others are checking logs too. You need to be logged in for this.
+If the log looks doubtful, a message at the top of the screen tells you at once that it may have errors. The flight may look wrong on the box page: carry on, because it can perhaps be repaired. FCScore's server then checks the log fully, and the message changes to say what it found. That takes some seconds more, or longer when others are checking logs too. You need to be logged in for this.
 
 When you press **Score** on the box page, FCScore waits for the check if it has not ended yet. If the logger clearly lost track of the flight, your log and the repaired flight are shown side by side, over the part that went wrong:
 
