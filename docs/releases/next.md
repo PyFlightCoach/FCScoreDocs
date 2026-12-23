@@ -38,6 +38,6 @@ The manoeuvre results open on [Downgrade types](../instructions/manoeuvre_analys
 downgrades by the fault they describe. The intra, inter and Box buttons are replaced by
 [All downgrades](../instructions/manoeuvre_analysis/index.md#all-downgrades), one table of every downgrade that can be
 narrowed to a kind or an element. For spins and snaps, the 3D view draws the axis the aircraft turns
-about and how far the nose may be from it.
+about and how close to it the nose may be.
 
 **Effect on scores.** None.
