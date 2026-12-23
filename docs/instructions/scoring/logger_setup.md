@@ -19,7 +19,8 @@ Things to know before you start:
 | `LOG_FILE_RATEMAX` | `0` | Removes the logging rate limit, which otherwise can halve the attitude rate |
 | `GPS1_RATE_MS` (older firmware: `GPS_RATE_MS`) | `200` or lower | Five GPS updates per second or more |
 | `AHRS_EKF_TYPE` | `3` | Use the EKF3 estimator that FCScore reads |
-| `LOG_DISARMED` | `0` or `1` as you prefer | See [A7](#a7) |
+| `EK3_SRC1_POSZ` | `3` | Height from the GPS: the air pressure inside a fuselage is not steady, so height from the barometer wanders. Wait for a good GPS fix before take-off ([B9](#b9)) |
+| `LOG_DISARMED` | `3` with black box firmware, otherwise `0` or `1` | A log from power-on, deleted if the board never arms ([black box](#arming)) |
 
 ### LOG_BITMASK
 
@@ -54,18 +55,22 @@ These menu names are general guidance and have not been checked against current 
 
 ## When the logger records: arming and black box firmware { #arming }
 
-ArduPilot writes a log while the autopilot is armed (and, with `LOG_DISARMED`, while it is not). A board used only as a logger, not flying the model, is usually set up in one of two ways.
+!!! warning "For flight loggers only"
+    This page assumes the board is used only as a flight logger. If it also flies the plane, set it up with proper ground station software such as Mission Planner or QGroundControl.
 
-**Armed from power-on.** With `ARMING_REQUIRE` `0` the board counts as armed as soon as it starts, so it logs whenever it is powered. While armed it refuses calibrations and restarts, so set `ARMING_REQUIRE` to `1` before changing its settings and back to `0` when you have finished. The Flight Coach app does this for you: it turns arming at power-on off while it writes settings, calibrates or restarts the board, and on again when it has finished. (An armed board does not send its list of logs the usual way, so the app reads the logs folder on the SD card instead; the logs are listed without their times.)
+ArduPilot writes a log while the autopilot is armed. A logger has no pilot to arm it, so it should arm itself. Use ArduPilot's black box for that, as ArduPlane's developers advise.
 
-**Black box firmware.** ArduPilot's custom firmware server offers a black box option for ArduPlane (`AP_PLANE_BLACKBOX_LOGGING`). A board with it arms itself, and starts a log, when its GPS speed passes `ARMING_BBOX_SPD`, and disarms 20 seconds after it slows below that speed again. It also forces the safety switch on and turns off RC input when it arms, so use it only on a board that does not fly the model. Suggested settings:
+**Black box firmware.** The standard ArduPlane files do not have the black box. It is an option (*Blackbox Logging*, under Plane) of ArduPilot's [custom firmware server](https://custom.ardupilot.org), for ArduPlane 4.7. The Flight Coach app on Android can fetch it for your board and write it over USB: *Hardware*, *Update firmware*. The board then arms itself when its GPS speed passes `ARMING_BBOX_SPD`, and disarms 20 seconds after it slows down again. It also forces the safety switch on and turns off RC input when it arms, so never use it on a board that flies the model.
 
 | Parameter | Suggested | Why |
 | --- | --- | --- |
 | `ARMING_BBOX_SPD` | `5` (m/s) | Walking the model out stays below it; every take-off run passes it. `0` turns the black box off |
 | `ARMING_REQUIRE` | `1` | At `0` the board is armed from power-on, so the black box never takes over |
+| `LOG_DISARMED` | `3` | The log starts at power-on, so nothing before take-off is missed. If the board never arms, the log is deleted the next time it starts |
 
-The black box needs a 3D GPS fix to see the speed, and the board does not arm until it has one. These suggestions follow the ArduPilot source; they have not yet been tried in flight with Flight Coach Score.
+Use `LOG_DISARMED` `3` only with black box firmware: a logger that never arms would lose every log. The black box needs a 3D GPS fix to see the speed.
+
+**Armed from power-on.** Some loggers have `ARMING_REQUIRE` `0`, so the board counts as armed as soon as it starts and logs whenever it is powered. It works, but ArduPlane's developers advise against it; use the black box instead. While armed the board refuses calibrations and restarts, so the Flight Coach app turns this off while it changes such a board and on again when it has finished.
 
 ## Not a DataFlash log { #not-a-bin }
 
