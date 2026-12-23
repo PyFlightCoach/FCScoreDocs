@@ -8,7 +8,7 @@ Flight Coach Score stays free, scoring above all. A subscription adds the things
 
 ## What the subscription adds
 - **A written debrief of your flight.** What cost you most, manoeuvre by manoeuvre, the habits that run across the flight, and what to practise next. Press **Debrief** on a scored flight. You can have up to 30 a month (counted by calendar month, UTC), on your own flights. A debrief is written by AI from your FCScore results: it can make mistakes, and it never changes your score.
-- **Your flying.** Your habits compared with other pilots', and what was unlike your usual in your last flight. It shows only what is clear, so it needs at least five flights before it says anything.
+- **Your flying.** Your habits compared with other pilots', and what was unlike your usual in your last flight. It shows only what is clear, and comparing habits needs at least five of your flights.
 - **Private flights**, described below.
 - **Aircraft setup history.** The Setup pages build your aircraft's usual setup over its flights, with setup changes, trims, knife-edge mixing, thrust lines and aerodynamics. Without a subscription you can still see each flight's own setup, keep your aircraft, label your flights and add setup notes and options.
 
