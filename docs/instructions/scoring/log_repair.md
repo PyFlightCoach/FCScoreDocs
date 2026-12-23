@@ -50,4 +50,4 @@ When the log shows the probable cause, FCScore tells you. These are the two comm
 
 The check needs the motion sensor readings (`IMU` messages) and the GPS, and a repair needs an autopilot with two motion sensors, because the second one has to agree with the first.
 
-A log without those readings can't be checked, and you see no notice. Many loggers do not record the motion sensors. Add 128 to `LOG_BITMASK`: the common setting 1029 becomes **1157**. See [Recommended settings](logger_setup.md#recommended). It only helps flights recorded after the change.
+A log without those readings can't be checked, and you see no notice. The same goes for a log with more than 40 minutes from take-off to the last landing, so switch the logger off between flights. Many loggers do not record the motion sensors. Add 128 to `LOG_BITMASK`: the common setting 1029 becomes **1157**. See [Recommended settings](logger_setup.md#recommended). It only helps flights recorded after the change.
