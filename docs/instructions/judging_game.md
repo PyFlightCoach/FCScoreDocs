@@ -13,7 +13,7 @@ Watch a figure from the judge's seat, downgrade it as you see it, then compare y
 Choose a **Category** (F3A, IMAC, IAC or CIVA) and **Your experience** (Spectator, Pilot, Judge or Pilot & judge, which is picked for you to begin with). Then pick how to play:
 
 - **Practise**: 3 random figures, each with two or three faults.
-- **Contest**: there are three contests, so you can have more than one go. Each is one made-up sequence of 10 figures, the same for everyone in every category and judged by the rules of the category you chose. There are leaderboards for each category.
+- **Contest 1**, **Contest 2** and **Contest 3**: each is a made-up sequence of 10 figures. It is the same for everyone in every category, judged by the rules of the category you chose. Each contest has its own leaderboard in each category.
 - **Custom**: you choose what to fly.
 
 ### Custom rounds
@@ -39,7 +39,7 @@ Enter each downgrade when you see the fault, with the buttons under the view or 
 - **-** marks an error you saw that is worth less than half a point. It takes nothing off.
 - **Backspace** (or **undo**) removes the last one.
 
-There is a short pause after the figure, so you can still enter your last downgrade.
+The results come 3 seconds after the figure ends, so you can still enter your last downgrade.
 
 ## The results
 
@@ -47,7 +47,7 @@ First say what each of your downgrades was for: track, roll angle, roll rate, lo
 
 ![The results of a figure](images/game_answer.png)
 
-You see how much you took and how much FCScore took, and what was really flown. Each of FCScore's downgrades is shown twice: in full, and after its allowance for how visible the fault is. They are listed in the order they happened, and only those bigger than 0.1 are shown. Use the thumbs to say whether you agree with each of FCScore's downgrades, and add a comment if you like.
+You see how much you took and how much FCScore took, and what was really flown. Each of FCScore's downgrades is shown twice: in full (**Points**), and after its allowance for how visible the fault is (**With visibility**). Only those bigger than 0.1 in full are listed, in the order they happened, with any for matching or positioning last. Use the thumbs to say whether you agree with each of FCScore's downgrades, and add a comment if you like.
 
 **View in 3D** shows the figure's flight path, with the faults flown, FCScore's downgrades and yours marked on it, each with its value. Move the camera to look from any side.
 
@@ -57,7 +57,7 @@ A figure of a real flight has no known faults, so FCScore's downgrades are only 
 
 ## The end of a round
 
-A table compares you with FCScore, figure by figure. **Download your rounds** saves a copy.
+A table compares you with FCScore, figure by figure, with FCScore's scores both in full and with visibility. **Download your rounds** saves a copy.
 
 After a **Contest** you can **Enter the leaderboard**, which ranks you by how close your downgrades came to FCScore's in full, before the visibility allowance. It is optional. Others see your first name and the first letter of your last name. Your best round stays on the board, and **Take me off the board** removes it.
 
