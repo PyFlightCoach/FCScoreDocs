@@ -47,7 +47,7 @@ First say what each of your downgrades was for: track, roll angle, roll rate, lo
 
 ![The results of a figure](images/game_answer.png)
 
-You see how much you took and how much FCScore took, and what was really flown. Each of FCScore's downgrades is shown twice: in full (**Points**), and after its allowance for how visible the fault is (**With visibility**). Only those bigger than 0.1 in full are listed, in the order they happened, with any for matching or positioning last. Use the thumbs to say whether you agree with each of FCScore's downgrades, and add a comment if you like.
+You see how much you took and how much FCScore took, and what was really flown. Each of FCScore's downgrades names the part of the figure it was taken on, such as **loop 2** or **roll**, and is shown twice: in full (**Points**), and after its allowance for how visible the fault is (**With visibility**). Only those bigger than 0.1 in full are listed, in the order they happened, with any for matching or positioning last. Use the thumbs to say whether you agree with each of FCScore's downgrades, and add a comment if you like.
 
 **View in 3D** shows the figure's flight path, with the faults flown, FCScore's downgrades and yours marked on it, each with its value. Move the camera to look from any side.
 
