@@ -8,10 +8,12 @@ Watch a figure from the judge's seat, downgrade it as you see it, then compare y
 
 ## Before you start
 
-Choose a **Category** (F3A, IMAC, IAC or CIVA) and **Your experience** (Spectator, Pilot, Judge or Pilot & judge). Then pick how to play:
+![The start page of the judging game](images/game_start.png)
+
+Choose a **Category** (F3A, IMAC, IAC or CIVA) and **Your experience** (Spectator, Pilot, Judge or Pilot & judge, which is picked for you to begin with). Then pick how to play:
 
 - **Practise**: 3 random figures, each with two or three faults.
-- **Contest**: 10 figures that are the same for everyone, in every category, judged by the rules of the category you chose. You can enter the leaderboard at the end.
+- **Contest**: **Contest 1** is one made-up sequence of 10 figures. It is the same for everyone in every category, judged by the rules of the category you chose. Each category has its own leaderboard.
 - **Custom**: you choose what to fly.
 
 ### Custom rounds
@@ -28,6 +30,8 @@ For random figures and real flights you choose how many figures the round has. F
 
 A card shows the figure's name and a drawing of it. Press **Go** (or **Enter**) to fly it.
 
+![Judging a figure](images/game_judging.png)
+
 Enter each downgrade when you see the fault, with the buttons under the view or by typing it:
 
 - Downgrades go in half points, up to 3 for F3A and 4 for IMAC, IAC and CIVA.
@@ -37,11 +41,15 @@ Enter each downgrade when you see the fault, with the buttons under the view or 
 
 ## The results
 
-First say what each of your downgrades was for, or leave it as **not sure**. Then press **Show FCScore's downgrades**.
+First say what each of your downgrades was for: track, roll angle, roll rate, loop shape, matching, speed, snap or spin, position or something else. You can also leave it as **not sure**. Then press **Show FCScore's downgrades**.
+
+![The results of a figure](images/game_answer.png)
 
 You see how much you took and how much FCScore took, with and without its allowance for how visible each fault is, and what was really flown. Use the thumbs to say whether you agree with each of FCScore's downgrades, and add a comment if you like.
 
 **View in 3D** shows the figure's flight path, with the faults flown, FCScore's downgrades and yours marked on it. Move the camera to look from any side.
+
+![A figure in the 3D view after judging](images/game_3d.png)
 
 A figure of a real flight has no known faults, so FCScore's downgrades are only its opinion.
 
@@ -53,4 +61,4 @@ After a **Contest** you can **Enter the leaderboard**, which ranks you by how cl
 
 ## What is saved
 
-While you are signed in, your answers are saved to FCScore with your account: the figures, your downgrades, the faults you name, what you think of FCScore's downgrades, your experience and the view, and also figures you were shown and did not answer and how you used the results. They are used to see how people judge and to develop the scoring. Administrators can see them. They are deleted when you delete your account. See the privacy policy on flightcoach.org.
+While you are signed in, your answers are saved to FCScore with your account: the figures, your downgrades, the faults you name, what you think of FCScore's downgrades, your experience and the view, and also figures you were shown and did not answer and how you used the results. They are used to see how people judge and to develop the scoring. Administrators can see them and download them to study them. They are deleted when you delete your account. See the privacy policy on flightcoach.org.
