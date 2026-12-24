@@ -42,6 +42,15 @@ If you share a computer, **Switch user** in the user menu lets the next person s
 
 See also [Flight Database](../database/index.md).
 
+## Against your last flights {coming-soon} { #against-last }
+
+With a subscription, the results of your own flight also compare it with your last flights of the same schedule, up to ten of them. Above the score table, **Against your last flights** lists:
+
+- **Mistakes you keep making**: the same mistake, in the same figure, costing half a point or more in most of those flights. It needs three earlier flights.
+- **Unlike your usual**: a figure that went clearly better or worse than you usually fly it. It needs five earlier flights.
+
+Click a figure to see the mistake in 3D. A figure's own page shows the same for that figure, with a small bar for the points lost in each flight.
+
 ## Notes made at the field
 
 A flight with notes from the Flight Coach app shows them beside the results. Click a word to move the 3D view there. Recordings are deleted 90 days after they were made {coming-soon}; the written notes stay.
