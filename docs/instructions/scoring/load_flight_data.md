@@ -23,7 +23,7 @@ For an AcroWRX file, FCScore looks the sequence up in the database. If the seque
 
 ## Load Template and Example
 
-**Load Template** opens the results view without a recorded flight. **Example** loads a built-in example flight so you can look around without a log of your own.
+**Load Template** opens the results view without a recorded flight. **Example** loads an example flight so you can look around without a log of your own. **See an example** on the home page does the same, and may offer IMAC and IAC examples too. An example may come with a written debrief, the pilot's commentary (**Play with commentary**) and a video. {coming-soon}
 
 ## Sending flights directly
 

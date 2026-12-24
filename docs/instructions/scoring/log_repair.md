@@ -1,3 +1,7 @@
+---
+status: coming-soon
+---
+
 # Repairing a Log
 
 Now and then a logger loses track of the aircraft. The position is still about right, but the heading or attitude in the log is wrong, sometimes by a lot, and for anything from a few seconds to minutes. The flight then looks strange and its scores mean little.
@@ -13,6 +17,8 @@ The check starts in your browser as soon as you choose the file, and takes a sec
 If the log looks doubtful, a message at the top of the screen tells you at once that it may have errors. The flight may look wrong on the box page: carry on, because it can perhaps be repaired. FCScore's server then checks the log fully, and the message changes to say what it found. That takes some seconds more, or longer when others are checking logs too. You need to be logged in for this.
 
 When you press **Score** on the box page, FCScore waits for the check if it has not ended yet. If the logger clearly lost track of the flight, your log and the repaired flight are shown side by side, over the part that went wrong:
+
+![Your log beside the repaired flight](../images/log_repair.png)
 
 1. The wrong part of your log is orange. Drag the slider or press play to move through it.
 2. Press **Use the repaired flight** or **Use my log**.

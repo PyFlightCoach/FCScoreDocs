@@ -17,9 +17,13 @@ While the analysis is running the panel shows its stage ("Analysis running: Alig
 
 ## By type
 
+![A manoeuvre with its downgrades listed by type](../images/manoeuvre_by_type.png)
+
 The list shown first. It groups the downgrades by the fault they describe, such as rolls or loop shape, and each type has its own 3D view and charts. See [Downgrade types](types.md).
 
 ## All downgrades {coming-soon} { #all-downgrades }
+
+![All downgrades of a manoeuvre](../images/manoeuvre_all_downgrades.png)
 
 Every downgrade of the manoeuvre, with the points lost for each, under the three scores that make up the total:
 
