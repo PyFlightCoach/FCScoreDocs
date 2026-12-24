@@ -70,6 +70,7 @@ nav:
       - Editing a Schedule: instructions/schedules/manage.md
       - Figure Heights and Sequence Layout: instructions/schedules/layout.md
       - Sealed Unknowns: instructions/schedules/sealed.md
+    - Judging Game: instructions/judging_game.md
     - User Management: instructions/users/index.md
     - Flight Database: instructions/database/index.md
     - Competitions:
