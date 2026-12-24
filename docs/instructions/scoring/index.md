@@ -13,7 +13,6 @@ Everything starts from the **Flight** menu (the aeroplane icon) in the top navig
 
 Further topics:
 
-- [A written debrief of your flight](debrief.md). {coming-soon}
 - [Repairing a log](log_repair.md), when the logger lost track of the aircraft. {coming-soon}
 - [Scoring one flight against several schedules](multiple_schedules.md), for recordings that contain more than one sequence or repeats of the same sequence.
 - [Understanding the results](../manoeuvre_analysis/index.md), for reading the manoeuvre detail view.

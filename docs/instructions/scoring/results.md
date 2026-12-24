@@ -26,7 +26,6 @@ Each row is a manoeuvre: its number, name, K factor and score. Scores are out of
 
 - **Info** shows flight details (source, pilot, schedule, boot time, total score, [wind and gust estimates](wind_and_gusts.md) and the calm-air estimate), a **Copy link to this flight** button for database flights, and analysis settings.
 - **Upload** shares the flight to the database; see below.
-- **Debrief** {coming-soon} writes a short report on the flight: see [Flight debrief](debrief.md).
 - **Analysis** holds the scoring settings: **Analysis version**, **Difficulty** (Hard, Moderate, Easy), **Truncate downgrades**, and **Run all analyses**.
 - For AcroWRX flights, **Adjust box** and **Edit splits** return to the box and manoeuvre pages.
 
@@ -41,15 +40,6 @@ If the recording holds several sequences or repeats, a row of sequence buttons a
 If you share a computer, **Switch user** in the user menu lets the next person sign in with the flight still open, so that they upload it as their own. {coming-soon}
 
 See also [Flight Database](../database/index.md).
-
-## Against your last flights {coming-soon} { #against-last }
-
-With a subscription, the results of your own flight also compare it with your last flights of the same schedule, up to ten of them. Above the score table, **Against your last flights** lists:
-
-- **Mistakes you keep making**: the same mistake, in the same figure, costing half a point or more in most of those flights. It needs three earlier flights.
-- **Unlike your usual**: a figure that went clearly better or worse than you usually fly it. It needs five earlier flights.
-
-Click a figure to see the mistake in 3D. A figure's own page shows the same for that figure, with a small bar for the points lost in each flight.
 
 ## Notes made at the field
 

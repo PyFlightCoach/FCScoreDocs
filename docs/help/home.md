@@ -2,7 +2,7 @@
 
 # Welcome to Flight Coach Score
 
-**Score a flight**, **See an example** and **Play the judging game** (when signed in) are the quickest ways in. {coming-soon}
+**Score a flight** and **See an example** are the quickest ways in. {coming-soon}
 
 Use the navigation bar at the top of the page to choose what to do. You do not need an account to analyse a flight, but you need one to share flights and use the leaderboards.
 
