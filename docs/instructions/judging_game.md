@@ -14,7 +14,7 @@ Choose your experience (spectator, pilot or judge), then what to judge:
 
 - **Random figures**, in sequence order.
 - **The figures of a sequence** you choose.
-- **A round that is the same for everyone**, about 8 minutes, so that judges can be compared.
+- **A round that is the same for everyone**, about 8 minutes, so that judges can be compared. There are four: **Quick and slow errors** and **Every downgrade** parts 1 to 3.
 - **Figures of real flights** from FCScore, when there are any. Nothing says whose they are.
 
 and, except for a sequence or the shared round, the rules: F3A, IMAC, IAC or CIVA. Press **Start**.
@@ -39,6 +39,6 @@ First say what each of your downgrades was for. You then see what was flown, wha
 
 A figure of a real flight has no known faults, so FCScore's score is only its opinion.
 
-The shared round keeps its answers to the end. The rounds called **Every downgrade** show theirs when all three parts have been played.
+A round that is the same for everyone keeps its answers to the end. **Every downgrade** parts 1 and 2 keep theirs until part 3 has been played too.
 
 **Download your rounds** saves a copy. Where the start page says your answers are saved to FCScore, they are used to develop the scoring.
