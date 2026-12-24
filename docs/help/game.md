@@ -12,4 +12,4 @@ Watch a figure from the judge's seat, downgrade it as you see it, then compare w
 2. Press **Go**. Enter each downgrade when you see it, with the buttons under the view or by typing it (5 for half a point, 1, 15 …). **-** marks an error worth less than half a point. **Backspace** undoes.
 3. Say what each downgrade was for, then compare with FCScore's and agree or disagree.
 
-A **Contest** round can go on the leaderboard. That is optional. Your answers are saved with your account.
+Your answers are saved with your account. They are private and used only to improve the judging in FCScore. A **Contest** round can go on the leaderboard if you choose, and then others see your first name, the first letter of your last name and your result.
