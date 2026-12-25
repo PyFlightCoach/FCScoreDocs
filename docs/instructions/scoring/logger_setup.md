@@ -236,7 +236,7 @@ ArduPilot: [Measuring vibration](https://ardupilot.org/plane/docs/common-measuri
 
 **Why it matters.** A bad compass gives a wrong heading estimate. FCScore can then see the aircraft turned the wrong way, and the heading can jump.
 
-**How to fix.** Move the compass away from power wiring and motors, recalibrate it, and run CompassMot if the field changes with throttle.
+**How to fix.** Move the compass away from power wiring and motors, recalibrate it, and run CompassMot if the field changes with throttle. A flight whose heading was lost can often be [repaired](log_repair.md).
 
 ArduPilot: [Advanced compass setup](https://ardupilot.org/plane/docs/common-compass-setup-advanced.html), [Compass calibration in Mission Planner](https://ardupilot.org/plane/docs/common-compass-calibration-in-mission-planner.html).
 

@@ -3,16 +3,6 @@
     "disciplines": [
       "f3a"
     ],
-    "key": "radius_excitation",
-    "field": "long_description",
-    "old": "A local radius of about 500 m or more counts as fully flat and about 250 m or less counts as curved",
-    "new": "A local radius of about 4000 m or more counts as fully flat and about 2000 m or less counts as curved",
-    "reason": "The F3A rows use a curvature threshold of 0.0005 per metre: curved up to a radius of 2000 m, flat from 4000 m."
-  },
-  {
-    "disciplines": [
-      "f3a"
-    ],
     "key": "pad_short",
     "field": "long_description",
     "old": "a line missing on both sides leaves nothing to compare, and the rules give it two points.",

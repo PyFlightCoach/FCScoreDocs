@@ -11,7 +11,7 @@ You can analyse your flights in FCScore without signing up, but if you do sign u
 
 ## Registering
 
-Choose **Sign Up** and fill in first name, last name, email address, password (at least ten characters, entered twice) and country. Tick the box to accept the Terms of Use (**View Terms of Use** shows them; among other things your uploaded flight data may be used to develop Flight Coach Score) and click **Register**.
+Choose **Sign Up** and fill in first name, last name, email address, password (at least ten characters, entered twice) and country. Tick the box to accept the Terms of Use (**View Terms of Use** shows them; among other things your uploaded flight data may be used to develop Flight Coach Score) and click **Register**. Names are 2 to 30 letters. A second, optional box asks for news about FCScore by email; it is never ticked for you. {coming-soon}
 
 ## Verifying your email
 
@@ -27,7 +27,11 @@ On the login page click **Forgotten your password?**, enter your email address a
 
 ## Profile
 
-**Profile** lets you change your first name, last name, country and "About Me" text (**Update**), and change your password (**Update Password**). Your email address is shown but cannot be edited there. To delete your account, email the administrator address shown on the profile page.
+**Profile** lets you change your first name, last name, country and "About Me" text (**Update**), and change your password (**Update Password**). Your email address is shown but cannot be edited there. **News by email** turns those messages on or off, and each one has a link that stops them. {coming-soon} Messages your account needs, such as a password reset, are sent either way.
+
+### Deleting your account
+
+**Delete account**, at the bottom of the Profile page, asks for your password and for you to type **delete**. Your name, email and profile are removed, and your notes, recordings, flight comments and access tokens are deleted. Your flight logs and aircraft setups are kept, hidden and without your name, to develop the scoring. It cannot be undone.
 
 ## User pages
 
