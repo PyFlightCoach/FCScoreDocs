@@ -6,6 +6,6 @@ Scores depend on the analysis version that produced them. The version is shown w
 
 | Version | Released | Highlights |
 | --- | --- | --- |
-| [1.1.2](1.1.2.md) | Not yet released | Log repair, judging game, new ways to watch a flight |
+| [1.1.2](1.1.2.md) | 25 December 2026 | Log repair, judging game, new ways to watch a flight |
 | [1.1.0](1.1.0.md) | 22 December 2026 | F3A judges the line into and out of each manoeuvre, faster analysis, calm-air estimate, sealed unknowns |
 | [1.0.0](1.0.0.md) | 24 November 2026 | New web app, HMM element splitting, several sequences per recording, presentation score for IAC, CIVA and IMAC, CIVA rule sets, IMAC class boxes |

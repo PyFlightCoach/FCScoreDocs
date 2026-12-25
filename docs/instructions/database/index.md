@@ -14,7 +14,7 @@ You need an account with a verified email address ([User Management](../users/in
 - Order flights by **Date flown** or **Date uploaded**.
 - Settings such as the analysis **Version**, **Difficulty** (Hard, Moderate, Easy), a manoeuvre number, a date range, and how many days or flights to include can be changed, then click **Apply**. **Reset to defaults** restores the standard view.
 
-The table shows pilot, country, date and score, and the settings include options to add your own best or latest flight. A flight whose log was repaired is tagged **Repaired log**. {coming-soon} Click a row to show details of that flight. Pilot names link to the pilot's [user page](../users/index.md#user-pages).
+The table shows pilot, country, date and score, and the settings include options to add your own best or latest flight. A flight whose log was repaired is tagged **Repaired log**. Click a row to show details of that flight. Pilot names link to the pilot's [user page](../users/index.md#user-pages).
 
 ## Map
 

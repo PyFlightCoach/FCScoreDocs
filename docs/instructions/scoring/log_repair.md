@@ -1,7 +1,3 @@
----
-status: coming-soon
----
-
 # Repairing a Log
 
 Now and then a logger loses track of the aircraft. The position is still about right, but the heading or attitude in the log is wrong, sometimes by a lot, and for anything from a few seconds to minutes. The flight then looks strange and its scores mean little.

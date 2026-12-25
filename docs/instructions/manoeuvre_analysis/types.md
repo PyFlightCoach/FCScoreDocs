@@ -19,7 +19,7 @@ The table is for information: it is worked out from the downgrades and does not 
 
 A type is listed only when it has a downgrade.
 
-For spins and snaps, the view of the stalled figures also draws the axis the aircraft turns about, its nose, and a cone around the axis, where the rotation axis has a downgrade. The nose should stay outside the cone: a rotation with the nose inside it looks like a roll. {coming-soon}
+For spins and snaps, the view of the stalled figures also draws the axis the aircraft turns about, its nose, and a cone around the axis, where the rotation axis has a downgrade. The nose should stay outside the cone: a rotation with the nose inside it looks like a roll.
 
 ## Looking into a type
 
