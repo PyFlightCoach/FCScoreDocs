@@ -70,7 +70,7 @@ When you open a competition, the top navigation bar offers **Competitions** (bac
 
 A competition opens on **Info** while its entries are open, or while its information page is published and no round has started. Otherwise it opens on **Results**.
 
-## Changing the pilot of a flight {coming-soon} { #change-pilot }
+## Changing the pilot of a flight { #change-pilot }
 
 If a flight was uploaded for the wrong pilot, a CD can move it while the round is open. Open the menu of the score and choose **Change pilot**, then pick the pilot who flew it. If that pilot already has a flight in the round, the two flights change places. The flight is taken out of any other competition it is in.
 

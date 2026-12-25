@@ -7,7 +7,7 @@ Read the manoeuvre view and correct [element splits](manoeuvre_analysis/element_
 #### [Schedules](schedules/index.md)
 What a schedule holds, how to [create](schedules/create.md) and [edit](schedules/manage.md) one, [how a manoeuvre is defined](schedules/definitions.md), and [figure heights and sequence layout](schedules/layout.md).
 #### [Judging Game](judging_game.md)
-Judge figures yourself and compare your downgrades with the computer's. {coming-soon}
+Judge figures yourself and compare your downgrades with the computer's.
 #### [User Management](users/index.md)
 #### [Flight Database](database/index.md)
 #### [Competitions](competitions/index.md)
