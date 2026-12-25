@@ -4,6 +4,9 @@
 
 This page serves the whole sequence and each manoeuvre.
 
+## Views {coming-soon}
+The buttons at the bottom right of the 3D view choose **Playback** (close up), **Analysis** (the whole flight from a still camera) or **Spectator** (a big screen with the scores).
+
 ## Sequence view
 - The **Sequence Results** menu lists each manoeuvre with its K factor and score, and the total (with percentage) at the bottom. **Calm air** below it estimates the score in calm air from the flight's gusts and wind; it does not change the score (see Wind, Gusts and the Calm-Air Estimate in the full instructions). Click a row to open that manoeuvre.
 - **Info** shows flight details (source, pilot, schedule, wind and gust estimates, calm-air estimate) and the analysis settings.

@@ -12,6 +12,7 @@ For a BIN file:
 - A summary shows the boot time, duration, logging frequency and the position of the flight. The flight is cropped to the airborne part of the log.
 - You can optionally add a Flight Coach JSON file (`.json`, `.f3a`). It supplies your recorded box position and manoeuvre splits. If its pilot position is far from the position in the BIN file you are asked whether to use it anyway.
 - A warning is shown if the logging rate is 18 Hz or below. FCScore expects about 20 Hz and asks you to confirm before continuing at a lower rate. For a log with logger set-up or sensor problems, see [Setting up your ArduPilot logger](logger_setup.md), which explains each warning and the recommended parameters.
+- While the file loads, FCScore checks whether the logger lost track of the aircraft. If it clearly did, you choose between your log and a repaired version when you press **Score**. See [Repairing a Log](log_repair.md).
 - Click **Continue to box setup** to go to the [box](box_definition.md).
 
 For an AcroWRX file, FCScore looks the sequence up in the database. If the sequence is not there yet you are asked to choose the judging rules (**Judging rules** list, then **Continue**) to create its schedule with.
@@ -22,7 +23,7 @@ For an AcroWRX file, FCScore looks the sequence up in the database. If the seque
 
 ## Load Template and Example
 
-**Load Template** opens the results view without a recorded flight. **Example** loads a built-in example flight so you can look around without a log of your own.
+**Load Template** opens the results view without a recorded flight. **Example** loads an example flight so you can look around without a log of your own. **See an example** on the home page does the same, and may offer IMAC and IAC examples too. An example may come with the pilot's commentary (**Play with commentary**) and a video. {coming-soon}
 
 ## Sending flights directly
 

@@ -4,6 +4,8 @@ status: coming-soon
 
 # Aircraft setup: Planes
 
+The Aircraft setup pages, and the setup on a flight's results, are for subscribers, and subscriptions are not on sale yet. Your aircraft, your flight labels and your setup notes stay. {coming-soon}
+
 From the stick inputs in your logs, FCScore works out what your aircraft needs: where its CG is, how its thrust line behaves, what your knife-edge mixes should be and how its wing lifts. Over several flights of the same aircraft its **usual** setup builds up, setup changes show, and each new flight is compared with the usual.
 
 The setup has six pages, in the menu at the top of the site: **Planes** (this one), **Trim**, **KE Mixing**, **Thrust Line**, **Aerodynamics** and **Linkages**. The other five show the aircraft chosen in the bar at their top. Each page's help (the **?** at the top of the site) says what its numbers and charts mean.

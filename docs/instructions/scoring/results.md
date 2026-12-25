@@ -1,6 +1,22 @@
 # Results
 
-The results page opens from **Results** in the Flight menu, or automatically after segmentation. The **Sequence Results** panel is on the left; the flight is shown in 3D with each manoeuvre coloured.
+The results page opens from **Results** in the Flight menu, or automatically after segmentation. The **Sequence Results** panel is on the left; the flight is shown in 3D.
+
+## Three ways to watch {coming-soon} { #views }
+
+The buttons at the bottom right of the 3D view choose how the flight is shown.
+
+- **Playback** follows the aircraft closely, with a short ribbon behind it. A flight opens in this view.
+
+    ![The results page in the Playback view](../images/results_playback.png)
+
+- **Analysis** shows the whole flight from a camera that stays still, each manoeuvre in its own colour.
+
+    ![The same flight in the Analysis view](../images/results_analysis.png)
+
+- **Spectator** is a big screen for other people to watch: the aircraft, the figure being flown and the scores as each figure ends. The button at the top right goes back.
+
+    ![The Spectator view](../images/results_spectator.png)
 
 ## The table
 
@@ -21,4 +37,10 @@ If the recording holds several sequences or repeats, a row of sequence buttons a
 
 **Upload** opens "Share to the database". You must be logged in with a verified email, and the analysis must be complete. Choose **Privacy** (basic, view flown, view analysis), add **Comments** and click **Upload**. If the button is not available, the window says why (for example "Not logged in" or "Email not verified"). Administrators, and some AcroWRX administrators, can upload an AcroWRX flight for another pilot. After uploading you see where the flight places on the leaderboard.
 
+If you share a computer, **Switch user** in the user menu lets the next person sign in with the flight still open, so that they upload it as their own. {coming-soon}
+
 See also [Flight Database](../database/index.md).
+
+## Notes made at the field
+
+A flight with notes from the Flight Coach app shows them beside the results. Click a word to move the 3D view there. Recordings are deleted 90 days after they were made {coming-soon}; the written notes stay.
