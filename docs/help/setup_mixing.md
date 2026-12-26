@@ -24,5 +24,18 @@ The **airspeed** slider sets the speed of the knife edge: slower needs more rudd
 
 The curve is a guide worked out from the aircraft's lift and knife-edge rudder, not fitted to your rolls: checked against the steady parts of one pilot's 4- and 8-point rolls it was within about half the level up trim, closest near knife edge. Fine-tune the mix in the air. The inverted half of a roll cannot be mixed this way, as the rudder goes back to centre while the elevator needs more push: it stays a push on the stick.
 
+## Comparing with your radio
+**Compare with your radio** takes the model's `.bin` file from a FrSky Ethos radio (saved by Ethos 1.6.8; Rates' help says where to find it). It is read in your browser and not uploaded. Each chart then has a purple line, **Your radio**: what your mixes give, drawn level with the need at the rudder's centre, because your trim sets its height. The notes under the chart say what the aircraft needs, what your radio gives and what to change, or to leave it where the difference is too small for these flights to tell. Where one setting on the radio does it, the note names it and gives its new value.
+
+If your flight modes or switches give different mixes, choose which to compare beside the file button. Choose the file again after you change a mix.
+
+## To set on your radio
+Open this under a chart for the same need in the numbers you set on a radio:
+
+- **Without a file**: the need as a plain mix percentage, for channels that all have the same travel, and the points of a curve, 100% being 500 µs of travel.
+- **With your radio's file**: the points of a curve in your radio's own numbers and signs, allowing for its output limits and centres. They are for a mix from the rudder channel with a weight of 100%, in place of the one you have.
+
+The points go only as far as you have flown enough.
+
 ## Checking a mix on your radio
-The log holds what the receiver sent, not your transmitter's mix settings. To check a mix, open the radio's servo monitor, hold the master stick at a point's position on the chart and read the other channel: it should show the point's number. Radios show % on different scales: the % here assume 1500 µs is 0% and ±500 µs is ±100%, so compare in µs where your radio allows.
+Without its file, FCScore can't see your radio's settings: the log holds what the receiver sent. To check a mix, open the radio's servo monitor, hold the master stick at a point's position on the chart and read the other channel: it should show the point's number. Radios show % on different scales: the % here assume 1500 µs is 0% and ±500 µs is ±100%, so compare in µs where your radio allows.
