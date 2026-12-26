@@ -34,7 +34,7 @@ In % of the stick's half throw for each g of thrust (1% is 5 µs of receiver out
 Each tile shows the usual, how much flights vary, and the latest flight's difference from the usual. The charts below show each flight, as on Linkages.
 
 ## Comparing with your radio
-**Compare with your radio** takes the model's `.bin` file from a FrSky Ethos radio (saved by Ethos 1.6.8; Rates' help says where to find it). It is read in your browser and not uploaded. Each chart then has a purple line, **Your radio**: what your mixes give, drawn level with the need over the throttles you flew, because your trim sets its height. The notes under the chart say what the aircraft needs, what your radio gives and what to change, or to leave it where the difference is too small for these flights to tell. Where one setting on the radio does it, the note names it and gives its new value.
+**Compare with your radio** takes the model's file from a FrSky Ethos radio (`.bin`) or an EdgeTX radio (`.yml`); Rates' help says where to find it and which versions can be read. It is read in your browser and not uploaded. Each chart then has a purple line, **Your radio**: what your mixes give, drawn level with the need over the throttles you flew, because your trim sets its height. The notes under the chart say what the aircraft needs, what your radio gives and what to change, or to leave it where the difference is too small for these flights to tell. Where one setting on the radio does it, the note names it and gives its new value.
 
 If your flight modes or switches give different mixes, choose which to compare beside the file button. Choose the file again after you change a mix.
 

@@ -7,7 +7,22 @@ status: coming-soon
 What full stick gives you in each of your radio's flight modes, and whether that suits the flying you use the mode for. It puts together the rates in your radio's file and what your flights say about the aircraft.
 
 ## Reading your radio
-**Read your radio's rates** takes the model's `.bin` file from a FrSky Ethos radio: connect the radio to the computer and look in its models folder. So far only files saved by Ethos 1.6.8, for aeroplanes, can be read; any other is refused, with the reason. The file must be for the aircraft chosen in the bar at the top.
+**Read your radio's rates** takes the model's file from your radio. The file must be for the aircraft chosen in the bar at the top. Connect the radio to the computer and look for it here:
+
+- **FrSky Ethos**: the model's `.bin` file in the radio's models folder, for aeroplanes, saved by Ethos 1.5.13, 1.5.18, 1.6 or 26.1 to 26.2 (a few releases in between are not read).
+- **EdgeTX**: the model's `.yml` file in the `MODELS` folder of the SD card, saved by EdgeTX 2.10 to 2.12.
+
+Any other file is refused, with the reason. Spektrum and Jeti files are refused for now, because how far their mixes move a servo has not been checked.
+
+How sure the reading is depends on the radio, and the page says so beside the file:
+
+| Files from | Checked against |
+| --- | --- |
+| Ethos 1.6.5 to 1.6.8 | a flight log from the same aircraft, and FrSky's radio simulator |
+| other Ethos versions | FrSky's radio simulator only |
+| EdgeTX | EdgeTX's own mixer only |
+
+Without a flight log behind it, compare a servo or two with your radio's output screen before you change a mix. A model that uses something the page can't work out, such as a knob or a sensor that sets a mix, has that chart or number left out instead of guessed.
 
 The file is read in your browser and not uploaded. Only its settings are kept, in this browser: **Remove** forgets them. FCScore never changes the file. After you change a rate, save the model and choose the file again. The KE Mixing and Thrust Line pages use the same file.
 
