@@ -7,8 +7,9 @@
 
 The API lets other applications use Flight Coach Score's analysis: split a flight into manoeuvres,
 score it, store it in a pilot's Flight Coach Score account, and work with schedules written in OLAN.
-It is meant to be called from your application's **server**, not from a web page, because your API
-key must stay secret.
+An API key is optional. With one, call the API from your application's **server**, not from a
+web page or an app on a phone, because the key must stay secret. Without one, any application can
+call it, with a smaller limit.
 
 | | Address |
 | --- | --- |
@@ -35,10 +36,11 @@ All routes are under `/v1`. Requests and answers are JSON, except flight uploads
 
 ## Access
 
-Two things identify a request.
+Two things identify a request: your application, by its API key if it has one, and the user, by
+their token.
 
-**Your API key** identifies your application. We issue it to you, together with the *scopes* it
-may use:
+**Your API key** is optional. It identifies your application and gives it its own limit on heavy
+requests. We issue it to you, together with the *scopes* it may use:
 
 | Scope | Allows |
 | --- | --- |
@@ -47,9 +49,15 @@ may use:
 | `schedules` | Creating schedules from OLAN |
 | `flights` | Storing flights |
 
-Rules, the public schedules and the version need only a valid key. Send the key with every
+Rules, the public schedules and the version need no particular scope. Send the key with every
 request as `Authorization: Bearer <key>` (or `X-API-Key: <key>`). Keep it on your server, and
-tell us at once if it may have leaked: we can issue a new one and withdraw the old.
+tell us at once if it may have leaked: we can issue a new one and withdraw the old. A wrong key is
+refused; it is not treated as no key.
+
+**Without a key** every route is open, as analysing a flight on the web site is. Each caller may run
+two heavy requests at once: each signed-in user separately, otherwise each internet address. Job
+handles and packages are then tied to no application, so keep them private as you would a key, and
+flights you store do not name your application.
 
 **The user's token** is needed for anything that writes to Flight Coach Score (creating
 schedules, storing flights). Your users are Flight Coach Score users. Each makes a **personal API
@@ -57,7 +65,7 @@ token** on their profile page (Profile, *API tokens*), choosing what it allows (
 *Upload flights*) and how long it lasts, and pastes it into your application. Send it as
 `X-User-Token: fcs_...` alongside your key.
 
-A request that writes must be allowed by **both**: your key's scope, and the user's own rights in
+A request that writes must be allowed by **both**: your key's scope (when you send a key), and the user's own rights in
 Flight Coach Score. A user stores their own flights; a contest director may also store flights for
 other pilots, exactly as on the web site. A user can revoke a token at any
 time, and it then stops working at once. `GET /v1/user` tells you whose token you have.
@@ -83,12 +91,13 @@ Scores of different versions are not comparable; `GET /v1/version` gives the cur
 
 **Packages.** Each scored manoeuvre comes with a *package*: an opaque, signed text that holds what
 is needed to store or re-score it. Store it as it is; you cannot read or change it, and a changed
-package is refused. Packages are tied to your API key. A 17-manoeuvre flight's packages total
-about 3.6 MB.
+package is refused. Packages are tied to your API key (or, without one, to no application). A
+17-manoeuvre flight's packages total about 3.6 MB.
 
 ## Walk-through: score and store a flight
 
-The examples use `curl`, with your key in `$KEY` and the user's token in `$TOKEN`.
+The examples use `curl`, with your key in `$KEY` and the user's token in `$TOKEN`. Without a key,
+leave out the `Authorization` header.
 
 **1. Find the schedule.**
 
@@ -181,8 +190,20 @@ stored flight's `flight_id`.
 | `acrowrx_flight_id` | For AcroWRX flights: their AcroWRX id. Each is stored once |
 | `wind` | `{speed_ms, direction_deg}` if you know it; otherwise it is estimated from the flight |
 | `include_original`, `job` | Also store the original flight file, while the job still holds it (about an hour) |
+| `bin_md5` | Instead of the file: the MD5 of a log the user already stored a flight from (another sequence of the same recording) |
+| `aircraft_id`, `setup_summary` | The user's aircraft the flight was flown with, and its setup summary |
 
 A flight that is already stored is refused (409).
+
+## Logs you parse yourself
+
+If your application reads ArduPilot logs itself, it can send the parsed log instead of the file:
+`POST /v1/jobs/data` takes the log's columns (`flight`, as the Flight Coach Score parser produces
+them), the box `origin`, the `schedule_id` and, if you have them, the log's `boot_time` and
+`flying_seconds`, as JSON (gzipped with `Content-Encoding: gzip` if you can). The flight is scored
+from these columns exactly as the web site scores it. The job then works as above. As the log file
+stayed with you, store the flight with `POST /v1/flights/file`: the same JSON as `POST /v1/flights`,
+as the form field `flight`, and the log as `file`.
 
 ## AcroWRX files
 
@@ -209,7 +230,7 @@ curl -H "Authorization: Bearer $KEY" -H "X-User-Token: $TOKEN" -H "content-type:
 | `olan` | The sequence in OLAN |
 | `organisation` | Required. The organisation it belongs to: an existing one of the rule set, or a new name, which is then created |
 | `class` | For rule sets with classes |
-| `type` | `known` (the default), `unknown`, `free_known` or `free_unknown` |
+| `type` | `known` (the default), `unknown`, `free_known` or `free_unknown`. A `known` from a user who may not create known schedules is saved as `unknown`; see [Who may create a known schedule](../instructions/schedules/index.md#who-may-create-a-known-schedule) |
 
 If a public schedule of the rule set and class already flies the same figures in the same order,
 you get that one (`public: true`) and nothing is created. Otherwise the sequence is built as the web
@@ -244,16 +265,17 @@ Errors are JSON with a `detail` that says what is wrong in plain words.
 | Status | Meaning |
 | --- | --- |
 | 400, 422 | The request cannot be used; `detail` says why (a bad origin, unreadable OLAN, an unknown schedule ...) |
-| 401 | Missing or invalid API key, or a missing, unknown, revoked or expired user token |
+| 401 | A wrong API key, or a missing, unknown, revoked or expired user token |
 | 403 | Your key does not have the scope, the user's token does not have it, or the user may not do this |
 | 404 | Not found, including a job handle that is not yours or has expired |
 | 409 | Not ready yet (a result waiting for the figure before it), or already done (a flight already stored) |
 | 413 | Too large: requests up to 64 MB |
-| 429 | Too many heavy requests at once for your key, or the server is busy: wait for `Retry-After` seconds |
+| 429 | Too many heavy requests at once for your key (or, without a key, for you), or the server is busy: wait for `Retry-After` seconds |
 | 502, 503, 504 | A Flight Coach Score service failed, is unavailable or did not answer in time: try again later |
 
 Starting jobs, creating schedules, templates and rescoring are *heavy*: each key may run a few at
-once (usually two). Polling and fetching results are not limited in this way.
+once (usually two); without a key, each user or internet address may run two. Polling and fetching
+results are not limited in this way.
 
 ## What we keep
 
@@ -272,4 +294,5 @@ is missing or awkward, and what you would name differently. In particular:
   Score";
 - how you would like to be told about changes.
 
-To get a key for the development server, or to send feedback, contact Flight Coach Score.
+To get a key for the development server (you can also try it without one), or to send feedback,
+contact Flight Coach Score.

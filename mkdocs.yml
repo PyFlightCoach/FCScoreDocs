@@ -3,7 +3,19 @@ site_description: Flight Coach Score Documentation
 site_url: !ENV [DOCS_SITE_URL, "https://pyflightcoach.github.io/FCScoreDocs/"]
 
 hooks:
+  - hooks/coming_soon.py
   - hooks/help_files.py
+
+extra:
+  status:
+    coming-soon: Coming soon (on the dev website now)
+
+extra_css:
+  - stylesheets/coming-soon.css
+
+exclude_docs: |
+  # the next release's draft note: not published until that release
+  releases/next.md
 
 not_in_nav: |
   /help/
@@ -37,14 +49,17 @@ nav:
       - instructions/scoring/index.md
       - Loading Flight Data: instructions/scoring/load_flight_data.md
       - Setting up your ArduPilot logger: instructions/scoring/logger_setup.md
+      - Repairing a Log: instructions/scoring/log_repair.md
       - Set Up The Box: instructions/scoring/box_definition.md
       - Define The Manoeuvres: instructions/scoring/manoeuvre_segmentation.md
       - Breaks and Unfinished Sequences: instructions/scoring/breaks.md
       - Results: instructions/scoring/results.md
+      - Wind, Gusts and the Calm-Air Estimate: instructions/scoring/wind_and_gusts.md
       - Several Schedules: instructions/scoring/multiple_schedules.md
     - Understanding the Results:
       - instructions/manoeuvre_analysis/index.md
       - Element Segmentation: instructions/manoeuvre_analysis/element_segmentation.md
+      - Downgrade Types: instructions/manoeuvre_analysis/types.md
       - Intra Downgrades: instructions/manoeuvre_analysis/intra.md
       - Inter Downgrades: instructions/manoeuvre_analysis/inter.md
       - Positioning Downgrades: instructions/manoeuvre_analysis/positioning.md
@@ -54,6 +69,8 @@ nav:
       - How a Manoeuvre is Defined: instructions/schedules/definitions.md
       - Editing a Schedule: instructions/schedules/manage.md
       - Figure Heights and Sequence Layout: instructions/schedules/layout.md
+      - Sealed Unknowns: instructions/schedules/sealed.md
+    - Judging Game: instructions/judging_game.md
     - User Management: instructions/users/index.md
     - Flight Database: instructions/database/index.md
     - Competitions:
@@ -85,5 +102,6 @@ nav:
   - Proposed API: api/index.md
   - Release Notes:
     - releases/index.md
-    - "Next (draft)": releases/next.md
+    - "1.1.2": releases/1.1.2.md
+    - "1.1.0": releases/1.1.0.md
     - "1.0.0": releases/1.0.0.md

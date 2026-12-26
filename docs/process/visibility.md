@@ -13,7 +13,13 @@ For each measurement the visibility is a weighting between 0 (cannot be seen) an
 - **Part elements.** Some downgrades are scaled by the amount of loop or roll flown, so a quarter loop is weighted at about a quarter of a full loop.
 - **Awkward line angles.** Horizontal and vertical lines are easy to judge, 45 degree lines harder.
 
-Positioning downgrades have their own models: the visibility of lateral position (easier low in the box), depth (easier at the edges of the box) and a constant, low value for the top of the box, which is always hard to judge.
+Some downgrades also have a fixed balancing factor, which is the same wherever the aircraft is. Their details in the downgrade reference say so.
+
+Positioning downgrades have their own models:
+
+- **F3A top, left and right.** The error is easier to see when the aircraft is low and harder when it is high.
+- **F3A back, and every wall of the rectangular boxes.** It depends on the direction of the error. A distance along the line of sight is hardest to see, so being too far out is hard to judge straight ahead and easier to judge off to one side.
+- **Centring.** It is harder to judge when the aircraft is high or wide in the box.
 
 Inter element comparisons are weighted by the size of the elements compared with the height of the box (see [inter element assessment](inter.md)).
 

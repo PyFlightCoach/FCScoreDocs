@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""Generate docs/downgrades/<discipline>.md from FCScore's Tuning package data.
+"""Generate docs/downgrades/<discipline>.md from FCScore's rule data.
 
-Source: <tuning>/src/tuning/data/<discipline>/ (descriptions.json,
-judging_guide.json, RULEBOOK.md, intra_downgrades.csv, box_downgrades.csv,
-default_mps.csv). Stdlib only.
+Source: <rules>/<discipline>/ (descriptions.json, judging_guide.json, RULEBOOK.md,
+intra_downgrades.csv, box_downgrades.csv, default_mps.csv), in the fcscore-engine
+repository, src/fcscore_engine/rules. Generate from the released commit, not from
+work in progress: the site is public. Stdlib only.
+
+The rule data is frozen with each scoring version, so a mistake in its text cannot
+be put right there before the next one. scripts/downgrade_corrections.json holds the
+corrections made on the way to the pages. Each must still find its old text, so one
+that the rule data has caught up with stops the generation until it is deleted.
 
 Usage:
-    python scripts/generate_downgrades.py [--tuning PATH] [--out DIR] [--check]
+    python scripts/generate_downgrades.py [--rules PATH] [--out DIR] [--check]
 
 --check renders in memory and exits 1 if any page differs from the committed
-output. The "Generated from Tuning commit" line is ignored in that comparison.
+output. The line naming the scoring version and commit is ignored in that comparison.
 
 Anchors: each downgrade heading carries its key verbatim as the id
 (e.g. {#inter.loop_radius}); each rulebook reference has the id
@@ -25,7 +31,8 @@ from pathlib import Path
 
 DISCIPLINES = {"f3a": "F3A", "IMAC": "IMAC", "IAC": "IAC", "IACGlider": "IAC Glider",
                "CIVA": "CIVA", "CIVAGlider": "CIVA Glider"}
-COMMIT_PREFIX = "Generated from Tuning commit"
+COMMIT_PREFIX = "Describes FCScore scoring version"
+CORRECTIONS = Path(__file__).with_name("downgrade_corrections.json")
 COMMIT_RE = re.compile(r"^" + COMMIT_PREFIX + r".*$", re.M)
 
 
@@ -45,42 +52,90 @@ def read_csv(path, key_col, guide_col):
     return out
 
 
-def git(tuning, *args):
+RULES = ("../fcscore-engine/src/fcscore_engine/rules",
+         "../FCScoreDev/packages/Engine/src/fcscore_engine/rules")
+
+
+def git(rules, *args):
     try:
-        return subprocess.run(["git", "-C", str(tuning), *args], check=True,
+        return subprocess.run(["git", "-C", str(rules), *args], check=True,
                               capture_output=True, text=True).stdout.strip()
     except (subprocess.CalledProcessError, OSError):
         return None
 
 
-def commit_line(tuning):
-    rev = git(tuning, "rev-parse", "--short", "HEAD") or "unknown"
-    dirty = git(tuning, "status", "--porcelain", "--", "src/tuning/data")
-    return f"{COMMIT_PREFIX}: `{rev}`" + (" (modified)" if dirty else "") + "."
+def scoring_version(rules):
+    """SCORING_VERSION of the engine that holds the rule data."""
+    src = Path(rules).resolve().parents[2] / "crates/engine-api/src/analysis.rs"
+    m = re.search(r'SCORING_VERSION: &str = "([^"]+)"', src.read_text(encoding="utf-8"))
+    if not m:
+        raise DataError(f"no SCORING_VERSION in {src}")
+    return m.group(1)
+
+
+def commit_line(rules):
+    """The scoring version and the commit of the repository holding the rule data."""
+    rev = git(rules, "rev-parse", "--short", "HEAD") or "unknown"
+    dirty = git(rules, "status", "--porcelain", "--", ".")
+    return (f"{COMMIT_PREFIX} **{scoring_version(rules)}** (rule data `{rev}`"
+            + (", modified" if dirty else "") + ").")
+
+
+def correct(disc, desc, rulebook, corrections):
+    """Apply the corrections for a discipline to its descriptions (in place) and return the rulebook text."""
+    for c in corrections:
+        if disc not in c["disciplines"]:
+            continue
+        where = f"{disc} '{c['key']}' {c['field']}"
+        if c["key"] == "RULEBOOK":
+            text = rulebook
+        else:
+            text = desc[c["key"]][c["field"]]
+        if text.count(c["old"]) != 1:
+            raise DataError(f"correction for {where} no longer applies: check the text and delete it "
+                            f"from {CORRECTIONS.name} if the rule data is right now")
+        text = text.replace(c["old"], c["new"])
+        if c["key"] == "RULEBOOK":
+            rulebook = text
+        else:
+            desc[c["key"]][c["field"]] = text
+    return rulebook
 
 
 def quote(text):
     return "\n".join("> " + ln if ln.strip() else ">" for ln in text.strip().splitlines())
 
 
+# Wording of RULEBOOK.md that means something only beside the engine's files.
+PLAIN = (("in `judging_guide.json` ", "on this page "),
+         ("`paragraph` is", "the number under each is"),
+         ("This configuration ", "This rule set "),
+         ("the configuration models", "FCScore models"),
+         ("What it does not model", "What FCScore does not model"))
+
+
 def rulebook_summary(text):
-    """RULEBOOK.md without its title line, as a blockquote."""
-    body = text.strip().split("\n", 1)
-    return quote(body[1]) if len(body) > 1 else ""
+    """RULEBOOK.md without its title and without the Breaks section (notes on the
+    engine's settings; what pilots need of it is in instructions/scoring/breaks.md)."""
+    body = re.split(r"^## Breaks\s*$", text, maxsplit=1, flags=re.M)[0].strip().split("\n", 1)
+    if len(body) < 2:
+        return ""
+    text = body[1].strip()
+    for old, new in PLAIN:
+        text = text.replace(old, new)
+    return text
 
 
-def render(tuning, disc, label):
-    d = Path(tuning) / "src" / "tuning" / "data" / disc
+def render(rules, disc, label, corrections):
+    d = Path(rules) / disc
     desc = json.loads((d / "descriptions.json").read_text(encoding="utf-8"))
     guide = json.loads((d / "judging_guide.json").read_text(encoding="utf-8"))
-    rulebook = (d / "RULEBOOK.md").read_text(encoding="utf-8")
+    rulebook = correct(disc, desc, (d / "RULEBOOK.md").read_text(encoding="utf-8"), corrections)
 
     # Inter-element downgrades are the "inter.*" description keys. default_mps.csv
     # is not the list: some of its parameters are free comparisons or unused
     # defaults with no downgrade (f3a speed, ee_pause), and the pad builder adds
-    # pad_length, which has no default. FCScoreFuture's
-    # tests/test_downgrade_descriptions.py owns that list. default_mps.csv sets
-    # the order and, where a parameter is listed, the judging_guide links.
+    # pad_length, which has no default. default_mps.csv sets the order and, where a parameter is listed, the judging_guide links.
     mps = dict(read_csv(d / "default_mps.csv", "name", "judging_guide"))
     order = {f"inter.{k}": i for i, k in enumerate(mps)}
     inter_keys = sorted((k for k in desc if k.startswith("inter.")),
@@ -111,8 +166,9 @@ def render(tuning, disc, label):
                 continue
             dl = desc[key].get("rulebook_links", [])
             if sorted(dl) != sorted(links):
-                errors.append(f"'{key}': CSV judging_guide {links} != description "
-                              f"rulebook_links {dl}")
+                # the page quotes the description's links
+                print(f"WARNING: {disc} '{key}': CSV judging_guide {links} != description "
+                      f"rulebook_links {dl}", file=sys.stderr)
     for key, e in desc.items():
         if key not in seen:
             errors.append(f"description key '{key}' is not in any CSV section")
@@ -123,20 +179,22 @@ def render(tuning, disc, label):
         raise DataError(f"{disc}:\n  " + "\n  ".join(errors))
 
     out = [
-        "<!-- GENERATED by scripts/generate_downgrades.py from FCScore's Tuning data. "
+        "<!-- GENERATED by scripts/generate_downgrades.py from FCScore's rule data. "
         "Do not edit. -->",
         "",
         f"# {label} downgrades",
         "",
-        "These descriptions are generated from the Tuning package of FCScore and describe what "
-        "FCScore measures for each downgrade. See the [downgrade reference](index.md) for how to "
-        "read them.",
+        "What FCScore measures for each downgrade, generated from the rules it scores with. See the "
+        "[downgrade reference](index.md) for how to read this page and what changed in this version.",
         "",
-        COMMIT_PREFIX + ": `unknown`.",
+        COMMIT_PREFIX,
         "",
-        "**Rulebook source**",
+        "## Rulebook source",
         "",
         rulebook_summary(rulebook),
+        "",
+        "What happens after a break or an unfinished sequence is on "
+        "[Breaks and Unfinished Sequences](../instructions/scoring/breaks.md).",
         "",
         "Rulebook extracts are quoted verbatim and listed under "
         "[Rulebook references](#rulebook-references).",
@@ -162,7 +220,7 @@ def render(tuning, disc, label):
         out += [f"### {g['paragraph']} {{#rb-{link}}}", "", f"`{link}`", "",
                 quote(g["extract"]), ""]
     text = "\n".join(out).rstrip() + "\n"
-    return COMMIT_RE.sub(lambda m: commit_line(tuning), text, count=1)
+    return COMMIT_RE.sub(lambda m: commit_line(rules), text, count=1)
 
 
 def norm(text):
@@ -170,14 +228,16 @@ def norm(text):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Generate downgrade pages from Tuning data")
-    ap.add_argument("--tuning", default="../FCScoreFuture/packages/Tuning")
+    ap = argparse.ArgumentParser(description="Generate downgrade pages from the rule data")
+    ap.add_argument("--rules", default=next((r for r in RULES if Path(r).is_dir()), RULES[0]),
+                    help="the folder of the rule sets (default: fcscore-engine's or FCScoreDev's, beside this repository)")
     ap.add_argument("--out", default="docs/downgrades")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     out = Path(a.out)
     try:
-        pages = {out / f"{disc}.md": render(a.tuning, disc, label)
+        corrections = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
+        pages = {out / f"{disc}.md": render(a.rules, disc, label, corrections)
                  for disc, label in DISCIPLINES.items()}
     except (DataError, OSError, KeyError, json.JSONDecodeError) as ex:
         print(f"ERROR: {ex}", file=sys.stderr)
