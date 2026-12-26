@@ -8,7 +8,7 @@ The Aircraft setup pages, and the setup on a flight's results, are for subscribe
 
 From the stick inputs in your logs, FCScore works out what your aircraft needs: where its CG is, how its thrust line behaves, what your knife-edge mixes should be and how its wing lifts. Over several flights of the same aircraft its **usual** setup builds up, setup changes show, and each new flight is compared with the usual.
 
-The setup has six pages, in the menu at the top of the site: **Planes** (this one), **Trim**, **KE Mixing**, **Thrust Line**, **Aerodynamics** and **Linkages**. The other five show the aircraft chosen in the bar at their top. Each page's help (the **?** at the top of the site) says what its numbers and charts mean.
+The setup has seven pages, in the menu at the top of the site: **Planes** (this one), **Trim**, **KE Mixing**, **Thrust Line**, **Aerodynamics**, **Linkages** and **Rates**. The other six show the aircraft chosen in the bar at their top. Each page's help (the **?** at the top of the site) says what its numbers and charts mean.
 
 ## Getting started
 1. **Add an aircraft** with a name you will recognise, and choose its **Trimming method** (see **Trim styles** below). Give its **flying mass** (kg) and **wing area** (dm²) if you know them: they only set the scale of the lift and side-force plots under Aerodynamics.
