@@ -16,7 +16,7 @@ The setup has seven pages, in the menu at the top of the site: **Planes** (this 
 3. **Calculate the setups.** New uploads get their setup calculated as they are uploaded. Older flights need it once, and again when FCScore changes how it is calculated: **Calculate setup for n flights** downloads each flight's log in turn (several MB each, a few seconds a flight) and saves its setup with the flight. Keep the Setup pages open until it finishes; the other Setup pages can be visited meanwhile.
 
 ## Your aircraft
-Each aircraft's card shows its flights, how many have a setup, and its wing loading when the mass and area are given. Click a card to choose the aircraft the other pages show.
+Each aircraft's card shows its flights, how many have a setup, and its wing loading when the mass and area are given. Click a card to choose the aircraft the other pages show. The pen on a card opens the aircraft's settings, with its **Radio file**: your radio's model file, for the flight modes, rates and mixes (see the help of **Rates**).
 
 ## Trim styles
 Pilots trim the elevator one of two ways. The **Trimming method** on each aircraft's card sets which one the Trim, KE Mixing and Thrust Line pages measure from:
