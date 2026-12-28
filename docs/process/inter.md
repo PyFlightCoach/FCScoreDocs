@@ -12,11 +12,13 @@ A parameter has a list of collectors. Each collector names the element (or run o
 
 ## Comparison
 
-For most parameters the collected values are compared in order. Each value is compared with the one before it, the ratio of the larger to the smaller is found (a ratio of 1 is a perfect match) and the downgrade is looked up from the ratio error. The ratio means that the size of the loops or lines does not matter, only the proportional difference does: a 10% difference costs the same on a 50 m loop as on a 100 m loop. Very small ratio errors are smoothed slightly so that tiny differences are not charged. The first value is not compared with anything, so it sets the starting point rather than being judged.
+For most parameters the collected values are compared in order. In F3A each value is compared with the one before it. In the IMAC, IAC and CIVA rules loop radii and line lengths are compared with the first one flown, as the rulebooks say, and other values, such as roll rates, with the one before. (This came with FCScore 1.1. A schedule stored before then compares each radius and length with the one before, until its manoeuvres are rebuilt.) The ratio of the larger to the smaller is found (a ratio of 1 is a perfect match) and the downgrade is looked up from the ratio error. The ratio means that the size of the loops or lines does not matter, only the proportional difference does: a 10% difference costs the same on a 50 m loop as on a 100 m loop. Very small ratio errors are smoothed slightly so that tiny differences are not charged. The first value is not compared with anything, so it sets the starting point rather than being judged.
+
+A comparison needs something to compare. If the lines on both sides of a roll are missing they are equal, so a separate intra check ([No line before or after a roll](../downgrades/f3a.md#pad_short)) covers that.
 
 ## Visibility
 
-The downgrade for each comparison is multiplied by a visibility weighting that is based on the size of the elements compared with the height of the box (larger elements are easier to compare). The more visible of the two elements in the comparison is used. A weighting of one is applied to elements that fill the box. This differs from the intra case: the weighting scales the downgrade rather than only reducing small errors. See [visibility](visibility.md).
+The downgrade for each comparison is multiplied by a visibility weighting that is based on the size of the elements compared with the height of the box (larger elements are easier to compare). The more visible of the two elements in the comparison is used. In F3A a loop or line that is as tall as the box has a weighting of one. The other rules reach a weighting of one at a set fraction of the height of the box, because their boxes are much taller than the figures. This differs from the intra case: the weighting scales the downgrade rather than only reducing small errors. See [visibility](visibility.md).
 
 ## Parameters that are not downgraded
 

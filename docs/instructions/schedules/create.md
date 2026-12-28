@@ -21,7 +21,7 @@ On the **Schedules** page click **Create schedule** (shown when you are logged i
 - **Organisation**: choose one, or **New organisation...** and type its name. An organisation belongs to one rule set; a name already used under other rules is refused.
 - **Schedule Name**: for example "Advanced2027". You cannot have two schedules of the same name in one organisation.
 - **Visibility**: starts as **Private**. Leave it until the schedule is checked.
-- **Type**: **known**, **unknown**, **free_known** or **free_unknown**.
+- **Type**: **known**, **unknown**, **free_known** or **free_unknown**. Only admins and users they allow can create a **known** schedule; everyone else starts with **unknown**. See [Who may create a known schedule](index.md#who-may-create-a-known-schedule).
 - The rule set's options, such as the class for IAC and IMAC.
 - **Presentation K**, **Positioning K** or **Airspace Control K** for IAC, CIVA and IMAC. It is filled in with the default for the class when the class can be told from the options or the name. Change it if your rules differ, or empty it if the schedule should have no presentation score. Free types have none.
 - **Validity**: **From** and **To** dates, optionally.

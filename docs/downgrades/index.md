@@ -9,7 +9,29 @@ This is the reference for every downgrade FCScore can apply. There is one page p
 - [CIVA](CIVA.md)
 - [CIVA Glider](CIVAGlider.md)
 
-The pages are generated from the Tuning data of FCScore, so they describe what the scoring code actually does. Each page opens with the rulebook edition its quotations come from.
+The pages describe scoring version **1.1**, released with [FCScore 1.1.0](../releases/1.1.0.md). They are generated from the rules that FCScore scores with. Each page opens with the rulebook edition its quotations come from.
+
+## What changed in 1.1
+
+**F3A**
+
+- The line into and out of each manoeuvre is judged over one second. The [heading](f3a.md#entry_track_z), [pitch](f3a.md#entry_track_y) and [roll angle](f3a.md#entry_roll) are now taken one second before the manoeuvre, and growth in the error is charged from there to the start and over the first second after the manoeuvre. Before, only the last instant before the manoeuvre was checked.
+- The line [before a spin](f3a.md#prespin_track_y) is judged over the last 20 m, and at least 3 seconds, instead of the last 5 seconds.
+- The [nose drop](f3a.md#drop_pitch_rate) at the start of a spin is no longer measured after the nose has dropped by 7.5°. New checks ask that [the nose and wing drop together](f3a.md#spin_wing_lag).
+- The line after a spin is judged first by where the nose points and then by the flight path, as the line after a stall turn already was, and any [flight path error left at the changeover](f3a.md#spin_exit_track_pitch) is charged. The same is now charged [after a stall turn](f3a.md#stallturn_exit_track_pitch).
+- The height of a stall turn is judged separately at the [start](f3a.md#height) and at the [end](f3a.md#exit_height) of the turn, with a larger allowance at the end.
+
+**IMAC, IAC and CIVA, power and glider**
+
+- A [snap must break the right way](IMAC.md#pos_break_pr): towards the canopy for a positive snap and towards the wheels for a negative one.
+- [Loop radii](IMAC.md#inter.loop_radius) and [line lengths](IMAC.md#inter.line_length) are compared with the first one in the figure instead of the one before, in schedules built since 1.1.
+- The lines before the first figure and after the last one are judged over two seconds instead of one.
+
+**All except the glider rules**
+
+- New checks for a pause that is [too short](f3a.md#pause_short) or [too long](f3a.md#pause_long), for [no line before or after a roll](f3a.md#pad_short), for a [line that is much too short](f3a.md#line_short), and for a [snap](f3a.md#snap_delay) or [spin](f3a.md#spin_delay) that is slow to start.
+
+Several of these checks also keep the analysis from hiding an error by handing a short piece of flying to the neighbouring element.
 
 ## Kinds of downgrade
 

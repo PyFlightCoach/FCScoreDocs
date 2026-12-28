@@ -2,6 +2,8 @@
 
 # Welcome to Flight Coach Score
 
+**Score a flight**, **See an example** and **Play the judging game** (when signed in) are the quickest ways in.
+
 Use the navigation bar at the top of the page to choose what to do. You do not need an account to analyse a flight, but you need one to share flights and use the leaderboards.
 
 - **User menu**: Login, Sign Up, Profile and logout. Competition directors also see **Payments**, where online payment is available.

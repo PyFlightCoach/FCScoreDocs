@@ -19,6 +19,8 @@ Things to know before you start:
 | `LOG_FILE_RATEMAX` | `0` | Removes the logging rate limit, which otherwise can halve the attitude rate |
 | `GPS1_RATE_MS` (older firmware: `GPS_RATE_MS`) | `200` or lower | Five GPS updates per second or more |
 | `AHRS_EKF_TYPE` | `3` | Use the EKF3 estimator that FCScore reads |
+| `EK3_SRC1_POSZ` | `3` | Height from the GPS: the air pressure inside a fuselage is not steady, so height from the barometer wanders. Wait for a good GPS fix before take-off ([B9](#b9)) |
+| `ARMING_REQUIRE` | `0`, **only on a board that does not fly the model** | The board records from power-on ([arming](#arming)) |
 | `LOG_DISARMED` | `0` or `1` as you prefer | See [A7](#a7) |
 
 ### LOG_BITMASK
@@ -52,6 +54,23 @@ Connect the autopilot, then in **Mission Planner**: *Config* (or *Setup*), *Full
 
 These menu names are general guidance and have not been checked against current versions of either program; see the ArduPilot [Mission Planner](https://ardupilot.org/planner/) and [QGroundControl](https://qgroundcontrol.com/) documentation if the menus differ.
 
+## When the logger records: arming { #arming }
+
+!!! warning "Only for a board that does not fly the model"
+    The settings in this section arm the board as soon as it has power. Never use them on an autopilot that flies the model or has a motor connected to it: the motor could start.
+
+ArduPilot writes a log while the autopilot is armed. A logger has no pilot to arm it, so set it to be armed from power-on:
+
+| Parameter | Suggested | Why |
+| --- | --- | --- |
+| `ARMING_REQUIRE` | `0` | The board counts as armed as soon as it starts, so it logs whenever it is powered |
+
+The board has to be armed during the flight, so `LOG_DISARMED` `1` alone is not enough. A board that is not armed does log with it, but ArduPlane then takes it to be on the ground and sets its height to zero every five seconds, which spoils the recorded heights.
+
+While armed the board refuses calibrations and restarts, so set `ARMING_REQUIRE` to `1` before changing its settings and back to `0` when you have finished. The Flight Coach app does this for you: it turns arming at power-on off while it writes settings, calibrates or restarts the board, and on again when it has finished. (An armed board does not send its list of logs the usual way, so the app reads the logs folder on the SD card instead; the logs are listed without their times.)
+
+**Black box firmware is not recommended.** ArduPilot's custom firmware server offers a black box option for ArduPlane, which arms the board when its GPS speed passes `ARMING_BBOX_SPD`. As it arms, it also turns the receiver input off, so the log has no stick movements in flight: no stick panel, and the flight can't be used for your aircraft's setup. Scoring is not affected. If your logger has this firmware you don't need to replace it. Set `ARMING_BBOX_SPD` to `0` and `ARMING_REQUIRE` to `0`, and it records your sticks like any other logger.
+
 ## Not a DataFlash log { #not-a-bin }
 
 If FCScore finds no DataFlash messages in the file, it is not an ArduPilot BIN log. In the survey, 54 files named `recording.bin` were JSON text instead. Pick the actual `.BIN` file from the autopilot's SD card, or use **Import** for a saved analysis. Nothing in the log can be checked, so none of the sections below apply.
@@ -64,6 +83,8 @@ This is optional. The checks on this page do not look for it, and your flight is
 
 **Why it is worth doing now.** We are working on some fun stuff that helps you set your plane up, using your control inputs. It needs flights with RC input in the log, so every flight you log this way from now on will be ready for it, while flights logged without it cannot be used for it later.
 
+**Not while the black box arms the board.** With ArduPilot's black box firmware, [switch the black box off](#arming) first.
+
 **How to log it.**
 
 1. **Connect your receiver to the autopilot** if it is not already. The receiver's output has to reach the flight controller's RC input, in whichever way your radio system supports (SBUS, CRSF, a PPM sum signal and so on). The ArduPilot page on [RC systems](https://ardupilot.org/plane/docs/common-rc-systems.html) lists the options and how to wire each, and says which `RC_PROTOCOLS` setting to use. A plane that is flown by a separate receiver and only logged by the autopilot needs the receiver's channels fed to the autopilot too. Check on the ground, with the transmitter on, that the autopilot's radio calibration screen shows the channels moving when you move the sticks.
@@ -73,6 +94,27 @@ This is optional. The checks on this page do not look for it, and your flight is
 What is recorded is the receiver's output, so it shows the sticks after your transmitter's rates, expo and mixes. The stick panel is scaled to the largest movement of each stick in the flight, so it shows what you did relative to your own full throw.
 
 Flights imported from AcroWRX have no stick inputs, so they have no stick panel.
+
+## What is measured { #measurements }
+
+Besides the problems it finds, the Flight Coach app lists what it measured in every log, a good one too, each value with its bound and a marker: good, marginal, or out of bounds (which is the problem listed above it). They come from the same airborne part of the log as the checks below, and only what the log holds is measured. The bounds are those of the checks, with a "marginal" band between healthy and flagged where the survey showed one:
+
+| Measured | Good | Marginal | Out of bounds (the check) |
+| --- | --- | --- | --- |
+| Logging rate: ATT, XKF1, POS | above 18 Hz | | 18 Hz or less ([A2](#a2), [A3](#a3)) |
+| GPS rate | 5 Hz or faster | | slower than 210 ms between updates ([A4](#a4)) |
+| Dropped log writes | none | | any ([A5](#a5)) |
+| GPS satellites, HDop | 10 or more, 1.5 or less | worse for a moment | worse for more than 5% of the flight ([B1](#b1)) |
+| GPS accuracy (95% of the flight) | 2.5 m horizontal, 4 m vertical or better | up to 5 m, 8 m | worse, or a glitch ([B2](#b2)) |
+| Vibration (largest axis; typical and peak, the 95th percentile) | peak 30 m/s/s or less | peak above 30 | above 30 for 10% of the flight, or above 60 for 1% ([B3](#b3)) |
+| Accelerometer clipping | 10 events or fewer | up to 100 | more than 100 ([B3](#b3)) |
+| EKF innovation test ratios: velocity, position, height, compass, airspeed | typical 0.3 or less | typical above 0.3, or a ratio above 1 for more than 5% of the flight | above 1 for more than 20% of the flight ([B5](#b5)) |
+| EKF fault flags and lane switches | none | fault flags for more than 1% of the flight | any lane switch or EKF error ([B5](#b5)) |
+| Compass field against throttle | change of 15% or less | up to 30% | more than 30% ([B4](#b4)) |
+| CPU load (95th percentile) | under 80% | 80% or more ([B7](#b7)) | |
+| Barometer and EKF height against GPS height (95% of the flight) | 8 m or less | up to 20 m | more than 20 m, with the EKF on the barometer ([B9](#b9)) |
+
+The EKF innovation test ratios are ArduPilot's own measure of how well the filter agrees with each sensor: below 0.3 is a healthy filter, and above 1 the filter throws the measurement away. They are called the EKF "variances" in ArduPilot's failsafe and diagnosis pages (ArduPilot: [Diagnosing problems using logs](https://ardupilot.org/plane/docs/common-diagnosing-problems-using-logs.html)). The 95th percentile height differences between the barometer or EKF and the GPS come from the same survey: where the EKF follows the GPS height they were 4.5 to 5.8 m, the GPS's own noise, and where it follows the barometer 12 m typically and 25 m in one log in ten.
 
 ## Logger set-up checks
 
@@ -146,7 +188,7 @@ ArduPilot: [AHRS_EKF_TYPE](https://ardupilot.org/plane/docs/parameters.html#ahrs
 
 **Why it matters.** FCScore expects to see the flight from the ground. Without the take-off the start of the flight is not well defined. This never fired in the survey.
 
-**How to fix.** Check that logging starts at arming and not part way through the flight: confirm the card was not full or removed, and see `LOG_DISARMED` (1 logs while disarmed; 2 logs while disarmed unless USB is connected). The cause of a late start has not been verified beyond this.
+**How to fix.** Check that logging starts at arming and not part way through the flight: confirm the card was not full or removed, and see `LOG_DISARMED` (1 logs while disarmed; 2 logs while disarmed unless USB is connected). A logger should be [armed from power-on](#arming). The cause of a late start has not been verified beyond this.
 
 ArduPilot: [LOG_DISARMED](https://ardupilot.org/plane/docs/parameters.html#log-disarmed), [Logs](https://ardupilot.org/plane/docs/common-logs.html).
 
@@ -200,7 +242,7 @@ ArduPilot: [Measuring vibration](https://ardupilot.org/plane/docs/common-measuri
 
 **Why it matters.** A bad compass gives a wrong heading estimate. FCScore can then see the aircraft turned the wrong way, and the heading can jump.
 
-**How to fix.** Move the compass away from power wiring and motors, recalibrate it, and run CompassMot if the field changes with throttle.
+**How to fix.** Move the compass away from power wiring and motors, recalibrate it, and run CompassMot if the field changes with throttle. A flight whose heading was lost can often be [repaired](log_repair.md).
 
 ArduPilot: [Advanced compass setup](https://ardupilot.org/plane/docs/common-compass-setup-advanced.html), [Compass calibration in Mission Planner](https://ardupilot.org/plane/docs/common-compass-calibration-in-mission-planner.html).
 
@@ -243,3 +285,13 @@ ArduPilot: [SCHED_LOOP_RATE](https://ardupilot.org/plane/docs/parameters.html#sc
 **How to fix.** Look up the subsystem and code in the ArduPilot log message tables, and address the cause.
 
 ArduPilot: [Log messages (ERR)](https://ardupilot.org/plane/docs/logmessages.html#err), [Diagnosing problems using logs](https://ardupilot.org/plane/docs/common-diagnosing-problems-using-logs.html).
+
+### B9: Barometer and GPS heights disagree { #b9 }
+
+**What it means.** While airborne the barometer's height (`BARO.Alt`) differed from the GPS height by more than 20 m (the 95th percentile of the difference, with both set to zero on the ground before take-off), and the EKF takes its height from the barometer: `EK3_SRC1_POSZ` is `1` (firmware before 4.1: `EK3_ALT_SOURCE` is `0`), or, when the log does not hold the parameter, the EKF height itself differs from the GPS height by more than 8 m. A log without `BARO` messages (they need the IMU bit, [A1](#a1)) is judged by the EKF height against the GPS height instead, which is what the scoring uses. If the EKF already uses the GPS height the barometer cannot bend the flight path, and nothing is flagged. The check needs a 3D GPS fix.
+
+**Why it matters.** The flight path FCScore scores uses the EKF height. A barometer reading changes with airspeed, attitude and the wind over the static pressure port, which an aerobatic aircraft changes all the time, so loops and other vertical figures come out distorted and can lose points the flying did not. In the survey the barometer differed from the GPS by 12 m typically; the GPS's own noise is about 5 m.
+
+**How to fix.** Set `EK3_SRC1_POSZ` to `3` (GPS; firmware before 4.1: `EK3_ALT_SOURCE` `2`) and restart the autopilot, so the EKF takes its height from the GPS. The GPS needs good vertical accuracy for this: the check shows the log's (`GPA.VAcc`, 95% of the flight) and a value above 4 m means a noisy height, so improve the GPS first (clear view of the sky, more constellations, away from interference). ArduPilot recommends the GPS height only with a high-quality receiver (for example a dual-band u-blox F9P). With a lesser one, keep the barometer and have the EKF correct it slowly towards the GPS (`EK3_OGN_HGT_MASK` `5`, as ArduPilot's EKF source page suggests), or cure the barometer: keep its static pressure away from the propeller wash and the airflow in the fuselage, with a foam cover over the autopilot's barometer. Values of `EK3_SRC1_POSZ`: 1 barometer, 2 rangefinder, 3 GPS, 4 beacon, 6 external navigation.
+
+ArduPilot: [EKF source selection](https://ardupilot.org/plane/docs/common-ekf-sources.html), [EK3_SRC1_POSZ](https://ardupilot.org/plane/docs/parameters.html#ek3-src1-posz).

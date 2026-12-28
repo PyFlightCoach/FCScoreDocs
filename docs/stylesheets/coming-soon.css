@@ -1,0 +1,43 @@
+/* Coming-soon flags (hooks/coming_soon.py): on the dev website, not yet on the main website. */
+:root {
+  --fcs-soon: rgb(0, 137, 123);
+  --fcs-soon-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5Z"/></svg>');
+  --md-status--coming-soon: var(--fcs-soon-icon);
+  --md-admonition-icon--coming-soon: var(--fcs-soon-icon);
+}
+
+/* The status marker beside a flagged page in the navigation. */
+.md-status--coming-soon::after {
+  -webkit-mask-image: var(--md-status--coming-soon);
+  mask-image: var(--md-status--coming-soon);
+  background-color: var(--fcs-soon);
+}
+
+/* The banner under a flagged page's title. */
+.md-typeset .admonition.coming-soon {
+  border-color: var(--fcs-soon);
+}
+.md-typeset .coming-soon > .admonition-title {
+  background-color: rgb(0 137 123 / 10%);
+}
+.md-typeset .coming-soon > .admonition-title::before {
+  background-color: var(--fcs-soon);
+  -webkit-mask-image: var(--md-admonition-icon--coming-soon);
+  mask-image: var(--md-admonition-icon--coming-soon);
+}
+
+/* The inline badge. Its text is drawn by CSS, so it stays out of headings' anchors and the contents. */
+.fcs-soon::after {
+  content: "Coming soon";
+  display: inline-block;
+  margin-left: 0.3em;
+  padding: 0.1em 0.6em;
+  border-radius: 1em;
+  background-color: var(--fcs-soon);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: middle;
+  white-space: nowrap;
+}

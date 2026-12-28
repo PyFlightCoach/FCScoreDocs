@@ -8,6 +8,7 @@ These pages explain what a schedule is made of, how to find and read one, and ho
 - [How a Manoeuvre is Defined](definitions.md): elements, parameters, combinations, options, entry and exit. Read this before editing figures.
 - [Editing a Schedule](manage.md): the editor, saving, drawings and deleting.
 - [Figure Heights and Sequence Layout](layout.md): fit the figures together and into the box.
+- [Sealed Unknowns](sealed.md): score an unknown before it is released everywhere, without showing it to anyone who has not been given it.
 
 ## What a schedule holds
 
@@ -23,7 +24,7 @@ Every schedule has a few properties that say what it is and who may use it.
 | **Type** | **known**, **unknown**, **free_known** or **free_unknown** (older schedules may say **free**). For IMAC, IAC and CIVA the free types have no presentation score (below). |
 | **Options** | Settings of the rule set. For IAC and IMAC this is the class (Basic or Primary up to Unlimited), which sets the size of the box the class flies in and the default presentation K. |
 | **Presentation K** | Only for IAC (**Presentation K**), CIVA (**Positioning K**) and IMAC (**Airspace Control K**). The box deductions of all the figures make one sequence score from 0 to 10, which is added to the flight total with this K factor, as if it were one more figure. Empty or 0 means the schedule has no such score, and the box deductions are then taken off each figure instead. A new schedule gets the default K for its class, for example 15 for IMAC Unlimited. |
-| **Visibility** | **Private** or **Public**. A private schedule can be seen only by its owner. New schedules start private, so you can finish them before anyone flies them. |
+| **Visibility** | **Private** or **Public**. A private schedule can be seen only by its owner and by the directors of a competition with a round flown with it. New schedules start private, so you can finish them before anyone flies them. A **sealed** schedule is listed for everyone but shows its figures only to the people cleared for it; see [Sealed Unknowns](sealed.md). |
 | **Validity** | **From** and **To** dates. They do not stop a schedule being used, but schedule tables show only the schedules valid today unless you choose **All**, and leaderboards list them first. Set them for a sequence that is flown only in some years, so that it drops out of the lists when it is replaced. |
 
 ### Manoeuvres
@@ -103,3 +104,11 @@ Click a manoeuvre in the table, or in the 3D view, to open it. The left menu bec
 | Delete the schedule | no | no | yes |
 
 The owner can also save or delete a single manoeuvre from the manoeuvre editor. Everyone who can see a schedule can open its figures and look at the settings; for anyone who may not edit, the fields are read only.
+
+### Who may create a known schedule { #who-may-create-a-known-schedule }
+
+Only admins and users they allow can create a **known** schedule, or change another schedule's type to **known**. This keeps one official copy of each known sequence, so that everyone's flights of it are on the same leaderboard. Everyone else can create the other types: **unknown**, **free_known** and **free_unknown**. The same goes for a sequence you load to score a flight, for example from an AcroWRX file: it is saved as **unknown**, and is scored the same way.
+
+Known schedules that already exist are not affected. Their owners can still edit them, and flights are scored against them as before.
+
+If the known sequence you fly is missing, or you publish knowns for an organisation or a competition, ask the FC Score administrator to add it or to allow your account.

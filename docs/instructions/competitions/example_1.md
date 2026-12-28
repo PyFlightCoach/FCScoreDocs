@@ -76,7 +76,8 @@ Your competition now has three rounds:
 
 - Enter the competitors name and select their country.
 - It is preferable to enter their email address - this will allow them to claim the account as their own (including their flights) in the future.
-- Click **Add**.
+- When you have entered an email address, **Send them an email suggesting they sign up** is ticked. Untick it if you do not want the email to be sent.
+- Click **Create and Add**.
 - Repeat for all of your competitors.
 
 Your competition now has competitors. In this example, I have added ten competitors:

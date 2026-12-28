@@ -5,7 +5,7 @@ Positioning downgrades are charged when a manoeuvre is not centred, or leaves th
 ## Box shape
 
 - **F3A** uses a triangular box. The pilot stands at the origin and the box is defined by angles from the pilot: a width of 120 degrees (60 degrees either side of the centre), a height of 60 degrees and a floor of 15 degrees. Distance limits (150 m to 175 m in the rules data) are measured in metres. Limits are therefore measured as an angle, so the allowance grows with distance.
-- **IMAC, IAC and IAC Glider** use a rectangular box, with limits in metres for width, depth, floor and height. The IAC box dimensions depend on the category, and for IAC Glider the floor and ceiling depend on the category.
+- **IMAC, IAC, IAC Glider, CIVA and CIVA Glider** use a rectangular box, with limits in metres for width, depth, floor and height. In IAC and CIVA the floor and ceiling depend on the category. The IMAC rules do not define a box, so FCScore uses its own estimate, which [depends on the class](../releases/1.0.0.md#imac-boxes-by-class).
 
 The box that applies to a flight is the one chosen in the [box definition](../instructions/scoring/box_definition.md) and the schedule.
 
@@ -16,9 +16,10 @@ For each wall of the box, the measurement is how far the aircraft is outside it.
 - [Top](../downgrades/f3a.md#top): angle above the height limit.
 - [Left](../downgrades/f3a.md#left) and [right](../downgrades/f3a.md#right): beyond the 60 degree lines.
 - [Back](../downgrades/f3a.md#back): distance beyond the back limit, with backward drift of a spin during the manoeuvre allowed for. In F3A there is no front or bottom downgrade.
-- IMAC, IAC and IAC Glider also define front and bottom walls; the keys are `top`, `right`, `left`, `back`, `front` and `btm` on [IMAC](../downgrades/IMAC.md#top), [IAC](../downgrades/IAC.md#top) and [IAC Glider](../downgrades/IACGlider.md#top).
 
-Visibility reduces small errors in the same way as intra downgrades (see [visibility](visibility.md)). Large errors are charged in full. Which visibility applies depends on the wall: lateral limits are easier to judge when low in the box, top limits are always hard to judge and depth limits depend on the direction the aircraft is seen from.
+The rectangular boxes also have front and bottom walls. The keys are `top`, `right`, `left`, `back`, `front` and `btm` on [IMAC](../downgrades/IMAC.md#top), [IAC](../downgrades/IAC.md#top), [IAC Glider](../downgrades/IACGlider.md#top), [CIVA](../downgrades/CIVA.md#top) and [CIVA Glider](../downgrades/CIVAGlider.md#top).
+
+Visibility reduces small errors in the same way as intra downgrades (see [visibility](visibility.md)). Large errors are charged in full. Which visibility applies depends on the rules and the wall: the F3A top, left and right limits are easier to judge when the aircraft is low, and the others depend on the direction the aircraft is seen from.
 
 ## Where the box downgrades go
 
