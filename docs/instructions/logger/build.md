@@ -19,9 +19,9 @@ Connect the board by USB, choose its COM port at the top right (or AUTO), then s
 
 ![Choosing the plane firmware](images/choose-plane.png){ width="500" }
 
-Confirm your board when asked.
+If asked, unplug the board and plug it in again.
 
-![Choosing the board](images/choose-board.png){ width="500" }
+![Mission Planner asking to replug the board](images/choose-board.png){ width="500" }
 
 When the progress bar has finished, select the COM port again and press *Connect*. On the *Data* tab the artificial horizon should move as you move the board.
 
