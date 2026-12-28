@@ -1,5 +1,7 @@
 # Instructions
 
+These are the FCScore instructions. To get a flight to score, start with the [flight logger](../logger/index.md).
+
 #### [Scoring a Flight](scoring/index.md)
 Load a log, set up the box, define the manoeuvres and read the results. Includes [scoring against several schedules](scoring/multiple_schedules.md).
 #### [Understanding the Results](manoeuvre_analysis/index.md)
