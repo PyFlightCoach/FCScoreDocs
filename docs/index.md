@@ -1,14 +1,20 @@
-# Flight Coach Score Documentation
+# Flight Coach
 
-[FCScore](https://www.flightcoach.org/fcscore/) is a web application for the automatic judging of precision aerobatic flights based on recorded flight data. This site describes its use, documents the analysis process and explains how scores are calculated. A high level overview of the scoring process was described in the journal article [Automatic Judging for Precision Aerobatics](https://research-information.bris.ac.uk/admin/files/477795448/Automatic_Judging_for_Precision_Aerobatics.pdf) published in the AIAA Journal of Aircraft.
+Flight Coach is a set of tools for precision aerobatics. They work from flights recorded by a small [ArduPilot](https://ardupilot.org/) logger carried in the model, so you can see what you actually flew.
 
-Open the application at [https://www.flightcoach.org/fcscore/](https://www.flightcoach.org/fcscore/).
+| | What it is for |
+| --- | --- |
+| [Flight logger](logger/index.md) | Choosing, building, fitting and setting up the logger that records your flights. |
+| [FCScore](fcscore.md) | Automatic judging: load a flight and see every score and how it was reached. [Open FCScore](https://flightcoach.org/fcscore/). |
+| [Flight Coach app](app/index.md) | A phone app for the field: flight notes and logger set-up. In testing. |
+| [Plotter](plotter/index.md) | Your flight as a 3D ribbon, manoeuvre by manoeuvre. [Open the Plotter](https://flightcoach.org/fcplotter/plotter.html). |
+| [Map](map/index.md) | The competition box drawn on a satellite map of your flying site. [Open the map](https://flightcoach.org/fcmap/fcmap.html). |
 
-## Where to start
+## A first flight
 
-- [Instructions](instructions/index.md): scoring a flight, reading the results, schedules, the flight database, accounts and competitions.
-- [How it Works](process/index.md): how a flight is segmented, aligned and scored.
-- [Description of Downgrades](downgrades/index.md): what each downgrade measures, for each rule set.
-- [Release Notes](releases/index.md): what changed in each release. The latest is [1.1.0](releases/1.1.0.md).
+1. [Get a logger](logger/index.md) and [fit it](logger/fitting.md) in your model.
+2. [Set it up](instructions/scoring/logger_setup.md) and calibrate it.
+3. Fly, then take the BIN file off the SD card.
+4. [Score it in FCScore](instructions/scoring/index.md), or look at it in the [Plotter](plotter/index.md).
 
-Last updated: 2026-12-22
+No logger yet? Open a [template flight in the Plotter](plotter/index.md#try-it-with-a-template-flight) to see what a sequence looks like.

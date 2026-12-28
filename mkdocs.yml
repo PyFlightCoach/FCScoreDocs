@@ -1,5 +1,5 @@
-site_name: FCScore Documentation
-site_description: Flight Coach Score Documentation
+site_name: Flight Coach Documentation
+site_description: Documentation for the Flight Coach logger, FCScore, app, Plotter and map
 site_url: !ENV [DOCS_SITE_URL, "https://pyflightcoach.github.io/FCScoreDocs/"]
 
 hooks:
@@ -22,6 +22,8 @@ not_in_nav: |
 
 theme:
   name: material
+  logo: images/logo.png
+  favicon: images/favicon.png
   palette:
     primary: blue
     accent: light blue
@@ -43,66 +45,84 @@ markdown_extensions:
       permalink: true
 
 nav:
-  - Instructions:
-    - instructions/index.md
-    - Scoring a Flight:
-      - instructions/scoring/index.md
-      - Loading Flight Data: instructions/scoring/load_flight_data.md
-      - Setting up your ArduPilot logger: instructions/scoring/logger_setup.md
-      - Repairing a Log: instructions/scoring/log_repair.md
-      - Set Up The Box: instructions/scoring/box_definition.md
-      - Define The Manoeuvres: instructions/scoring/manoeuvre_segmentation.md
-      - Breaks and Unfinished Sequences: instructions/scoring/breaks.md
-      - Results: instructions/scoring/results.md
-      - Wind, Gusts and the Calm-Air Estimate: instructions/scoring/wind_and_gusts.md
-      - Several Schedules: instructions/scoring/multiple_schedules.md
-    - Understanding the Results:
-      - instructions/manoeuvre_analysis/index.md
-      - Element Segmentation: instructions/manoeuvre_analysis/element_segmentation.md
-      - Downgrade Types: instructions/manoeuvre_analysis/types.md
-      - Intra Downgrades: instructions/manoeuvre_analysis/intra.md
-      - Inter Downgrades: instructions/manoeuvre_analysis/inter.md
-      - Positioning Downgrades: instructions/manoeuvre_analysis/positioning.md
-    - Schedules:
-      - instructions/schedules/index.md
-      - Creating a Schedule: instructions/schedules/create.md
-      - How a Manoeuvre is Defined: instructions/schedules/definitions.md
-      - Editing a Schedule: instructions/schedules/manage.md
-      - Figure Heights and Sequence Layout: instructions/schedules/layout.md
-      - Sealed Unknowns: instructions/schedules/sealed.md
-    - Judging Game: instructions/judging_game.md
-    - User Management: instructions/users/index.md
-    - Flight Database: instructions/database/index.md
-    - Competitions:
-      - instructions/competitions/index.md
-      - Several Classes: instructions/competitions/classes.md
-      - Information Page and Public Results: instructions/competitions/info_page.md
-      - Entries: instructions/competitions/entries.md
-      - Payments: instructions/competitions/payments.md
-      - Cheat Sheet: instructions/competitions/cheat_sheet.md
-      - Example 1: instructions/competitions/example_1.md
-      - Example 2: instructions/competitions/example_2.md
-      - Example 3: instructions/competitions/example_3.md
-  - Analysis Process: 
-    - process/index.md
-    - Sequence Definition: process/sequence_definition.md
-    - Element Segmentation: process/segmentation.md
-    - Intra Scoring: process/intra.md
-    - Inter Scoring: process/inter.md
-    - Positioning Scoring: process/box.md
-    - Visibility: process/visibility.md
-  - Downgrades: 
-    - downgrades/index.md
-    - F3A: downgrades/f3a.md
-    - IMAC: downgrades/IMAC.md
-    - IAC Power: downgrades/IAC.md
-    - IAC Glider: downgrades/IACGlider.md
-    - CIVA: downgrades/CIVA.md
-    - CIVA Glider: downgrades/CIVAGlider.md
-  - Proposed API: api/index.md
-  - Release Notes:
-    - releases/index.md
-    - "1.1.3": releases/1.1.3.md
-    - "1.1.2": releases/1.1.2.md
-    - "1.1.0": releases/1.1.0.md
-    - "1.0.0": releases/1.0.0.md
+  - Flight Coach: index.md
+  - Flight logger:
+    - logger/index.md
+    - Building a logger: logger/build.md
+    - Fitting it in your model: logger/fitting.md
+    - Setting up your ArduPilot logger: instructions/scoring/logger_setup.md
+    - Questions: logger/faq.md
+  - FCScore:
+    - fcscore.md
+    - Instructions:
+      - instructions/index.md
+      - Scoring a Flight:
+        - instructions/scoring/index.md
+        - Loading Flight Data: instructions/scoring/load_flight_data.md
+        - Repairing a Log: instructions/scoring/log_repair.md
+        - Set Up The Box: instructions/scoring/box_definition.md
+        - Define The Manoeuvres: instructions/scoring/manoeuvre_segmentation.md
+        - Breaks and Unfinished Sequences: instructions/scoring/breaks.md
+        - Results: instructions/scoring/results.md
+        - Wind, Gusts and the Calm-Air Estimate: instructions/scoring/wind_and_gusts.md
+        - Several Schedules: instructions/scoring/multiple_schedules.md
+      - Understanding the Results:
+        - instructions/manoeuvre_analysis/index.md
+        - Element Segmentation: instructions/manoeuvre_analysis/element_segmentation.md
+        - Downgrade Types: instructions/manoeuvre_analysis/types.md
+        - Intra Downgrades: instructions/manoeuvre_analysis/intra.md
+        - Inter Downgrades: instructions/manoeuvre_analysis/inter.md
+        - Positioning Downgrades: instructions/manoeuvre_analysis/positioning.md
+      - Schedules:
+        - instructions/schedules/index.md
+        - Creating a Schedule: instructions/schedules/create.md
+        - How a Manoeuvre is Defined: instructions/schedules/definitions.md
+        - Editing a Schedule: instructions/schedules/manage.md
+        - Figure Heights and Sequence Layout: instructions/schedules/layout.md
+        - Sealed Unknowns: instructions/schedules/sealed.md
+      - Judging Game: instructions/judging_game.md
+      - User Management: instructions/users/index.md
+      - Flight Database: instructions/database/index.md
+      - Competitions:
+        - instructions/competitions/index.md
+        - Several Classes: instructions/competitions/classes.md
+        - Information Page and Public Results: instructions/competitions/info_page.md
+        - Entries: instructions/competitions/entries.md
+        - Payments: instructions/competitions/payments.md
+        - Cheat Sheet: instructions/competitions/cheat_sheet.md
+        - Example 1: instructions/competitions/example_1.md
+        - Example 2: instructions/competitions/example_2.md
+        - Example 3: instructions/competitions/example_3.md
+    - Analysis Process: 
+      - process/index.md
+      - Sequence Definition: process/sequence_definition.md
+      - Element Segmentation: process/segmentation.md
+      - Intra Scoring: process/intra.md
+      - Inter Scoring: process/inter.md
+      - Positioning Scoring: process/box.md
+      - Visibility: process/visibility.md
+      - Research: process/research.md
+    - Downgrades: 
+      - downgrades/index.md
+      - F3A: downgrades/f3a.md
+      - IMAC: downgrades/IMAC.md
+      - IAC Power: downgrades/IAC.md
+      - IAC Glider: downgrades/IACGlider.md
+      - CIVA: downgrades/CIVA.md
+      - CIVA Glider: downgrades/CIVAGlider.md
+    - Proposed API: api/index.md
+    - Release Notes:
+      - releases/index.md
+      - "1.1.3": releases/1.1.3.md
+      - "1.1.2": releases/1.1.2.md
+      - "1.1.0": releases/1.1.0.md
+      - "1.0.0": releases/1.0.0.md
+  - App: app/index.md
+  - Plotter:
+    - plotter/index.md
+    - Manoeuvres, graphs and comparing: plotter/splitting.md
+    - Sites and settings: plotter/settings.md
+    - Problems: plotter/troubleshooting.md
+    - FCJudge: plotter/judge.md
+    - FCGeo: plotter/geo.md
+  - Map: map/index.md
