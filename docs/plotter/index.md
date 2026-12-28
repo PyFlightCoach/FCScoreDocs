@@ -22,6 +22,9 @@ Drag to turn the view, and scroll or pinch to zoom.
 
 The top left shows the file, the site positions and the length of the flight.
 
+!!! note "What is sent"
+    Your log is read in your browser. When the Plotter next starts online it sends flightcoach.org a short record of the logs you have opened: file name, schedule, pilot and centre positions, and browser type.
+
 ## Views
 
 **Judge**, **Top**, **Left**, **Right** and **Mid** move the camera. **Follow** keeps it on the model. **Judge** is roughly what a judge sees from the ground.

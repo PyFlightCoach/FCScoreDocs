@@ -2,7 +2,7 @@
 
 ## The timeline
 
-The bar along the bottom divides the flight into the manoeuvres of the schedule. Press a name to show only that manoeuvre. With **Multi** switched on you can choose several.
+The bar along the bottom divides the flight into the manoeuvres of the schedule. The Plotter does not find where each figure ends, so after **Load BIN** set them yourself. Press a name to show only that manoeuvre. With **Multi** switched on you can choose several.
 
 With one manoeuvre chosen:
 
