@@ -45,10 +45,14 @@ markdown_extensions:
 nav:
   - Instructions:
     - instructions/index.md
+    - Flight Logger:
+      - Choosing a logger: instructions/logger/index.md
+      - Building a logger: instructions/logger/build.md
+      - Fitting it in your model: instructions/logger/fitting.md
+      - Setting up your ArduPilot logger: instructions/scoring/logger_setup.md
     - Scoring a Flight:
       - instructions/scoring/index.md
       - Loading Flight Data: instructions/scoring/load_flight_data.md
-      - Setting up your ArduPilot logger: instructions/scoring/logger_setup.md
       - Repairing a Log: instructions/scoring/log_repair.md
       - Set Up The Box: instructions/scoring/box_definition.md
       - Define The Manoeuvres: instructions/scoring/manoeuvre_segmentation.md
@@ -83,6 +87,7 @@ nav:
       - Example 1: instructions/competitions/example_1.md
       - Example 2: instructions/competitions/example_2.md
       - Example 3: instructions/competitions/example_3.md
+    - Questions and answers: instructions/faq.md
   - Analysis Process: 
     - process/index.md
     - Sequence Definition: process/sequence_definition.md
@@ -91,6 +96,7 @@ nav:
     - Inter Scoring: process/inter.md
     - Positioning Scoring: process/box.md
     - Visibility: process/visibility.md
+    - Research: process/research.md
   - Downgrades: 
     - downgrades/index.md
     - F3A: downgrades/f3a.md

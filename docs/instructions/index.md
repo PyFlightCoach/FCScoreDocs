@@ -1,5 +1,7 @@
 # Instructions
 
+#### [Flight Logger](logger/index.md)
+[Choose](logger/index.md), [build](logger/build.md), [fit](logger/fitting.md) and [set up](scoring/logger_setup.md) the logger that records your flights.
 #### [Scoring a Flight](scoring/index.md)
 Load a log, set up the box, define the manoeuvres and read the results. Includes [scoring against several schedules](scoring/multiple_schedules.md).
 #### [Understanding the Results](manoeuvre_analysis/index.md)
@@ -11,3 +13,4 @@ Judge figures yourself and compare your downgrades with the computer's.
 #### [User Management](users/index.md)
 #### [Flight Database](database/index.md)
 #### [Competitions](competitions/index.md)
+#### [Questions and answers](faq.md)
