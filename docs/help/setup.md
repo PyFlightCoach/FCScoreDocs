@@ -40,4 +40,4 @@ Things you swap between flights without changing the setup: battery packs of dif
 
 The usual then fits an offset for each choice against the one flown most, so a flight is compared with the aircraft on its own pack, swapping packs is not taken for a setup change, and the table shows what each pack does to the checks (± one standard deviation; bold when the offset is more than twice that). It firms up as each choice is flown more.
 
-Only flights with an ArduPilot log that records the receiver inputs (RCIN) have a setup. AcroWRX flights have none.
+Only flights with an ArduPilot log that records the receiver inputs (RCIN) have a setup. With ArduPilot's black box firmware, [switch the black box off](../instructions/scoring/logger_setup.md#arming) first: it turns the receiver input off when it arms the board, so those flights have none. AcroWRX flights have none.
