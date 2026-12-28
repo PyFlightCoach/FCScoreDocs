@@ -79,6 +79,8 @@ This is optional. The checks on this page do not look for it, and your flight is
 
 **Why it is worth doing now.** We are working on some fun stuff that helps you set your plane up, using your control inputs. It needs flights with RC input in the log, so every flight you log this way from now on will be ready for it, while flights logged without it cannot be used for it later.
 
+**Not with black box firmware.** [Black box firmware](#arming) turns the receiver input off when it arms, at the start of the take-off run. The log then has no stick movements in flight, so there is no stick panel, and the flight can't be used for your aircraft's setup. Scoring is not affected.
+
 **How to log it.**
 
 1. **Connect your receiver to the autopilot** if it is not already. The receiver's output has to reach the flight controller's RC input, in whichever way your radio system supports (SBUS, CRSF, a PPM sum signal and so on). The ArduPilot page on [RC systems](https://ardupilot.org/plane/docs/common-rc-systems.html) lists the options and how to wire each, and says which `RC_PROTOCOLS` setting to use. A plane that is flown by a separate receiver and only logged by the autopilot needs the receiver's channels fed to the autopilot too. Check on the ground, with the transmitter on, that the autopilot's radio calibration screen shows the channels moving when you move the sticks.
