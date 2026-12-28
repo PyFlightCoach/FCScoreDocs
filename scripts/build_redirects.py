@@ -5,7 +5,7 @@ clients, posts and bookmarks still point at the old address, so each page there 
 the same page (and #anchor) under the new one. help/*.md stay as files: clients fetch them as
 raw Markdown, which cannot redirect.
 
-    uv run python scripts/build_redirects.py site/ redirects/ https://flightcoach.org/fcsdocs/
+    uv run python scripts/build_redirects.py site/ redirects/ https://flightcoach.org/documentation/
 
 The Pages workflow runs it when the repository variable DOCS_MOVED_TO is set.
 """

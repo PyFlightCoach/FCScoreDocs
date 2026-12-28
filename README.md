@@ -28,11 +28,11 @@ uv run mkdocs build --strict
 
 ## Moving to flightcoach.org
 
-The docs are moving to the FCScore server: `https://flightcoach.org/fcsdocs/` built from `main`
+The docs are moving to the FCScore server: `https://flightcoach.org/documentation/` built from `main`
 and `https://flightcoach.org/fcsdocs_dev/` from `dev`, published by
 `scripts/publish-docs.py` in FCScoreDeployment (its `docs/docs-site.md` has the steps). Until
 the switch, the site below publishes as before. After it, set the repository variable
-`DOCS_MOVED_TO=https://flightcoach.org/fcsdocs/`: GitHub Pages then serves only redirects
+`DOCS_MOVED_TO=https://flightcoach.org/documentation/`: GitHub Pages then serves only redirects
 (`scripts/build_redirects.py`), and merging here no longer publishes the docs by itself.
 
 A typo on the main copy: branch from `main`, merge into `main`, publish `main`, then merge
