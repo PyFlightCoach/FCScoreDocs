@@ -2,6 +2,8 @@
 
 [FCMap](https://flightcoach.org/fcmap/fcmap.html) draws the competition box of a flying site on a satellite or street map, from the pilot and centre positions. Use it to check a site, find reference points on the ground or set out box poles. It draws F3A, IMAC and F3S boxes.
 
+![An F3A box drawn on the satellite map](images/box.jpg)
+
 ## Look at a site
 
 Zoom in to your site. Sites in the Flight Coach list are already marked. The button at the top right chooses the map (satellite or streets) and what is drawn: the F3A, IMAC or F3S box, centre lines, your own sites and your location.
