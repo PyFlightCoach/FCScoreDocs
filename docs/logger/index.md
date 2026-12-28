@@ -18,7 +18,7 @@ These vendors have sold ready-made kits, in no particular order.
 ![VLV International logger](images/vendor-vlv.png){ width="240" }
 ![RombautRC SkyTracker](images/vendor-rombaut.png){ width="240" }
 
-Whichever you buy, check its settings against [Setting up your ArduPilot logger](../scoring/logger_setup.md).
+Whichever you buy, check its settings against [Setting up your ArduPilot logger](../instructions/scoring/logger_setup.md).
 
 ## The parts of a logger
 

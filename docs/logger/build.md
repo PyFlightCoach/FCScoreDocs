@@ -11,7 +11,7 @@ Plug the GPS and power module into the flight controller. Mount the controller a
 Install [Mission Planner](https://ardupilot.org/planner/docs/mission-planner-installation.html), then load the **standard ArduPlane** firmware for your board. Some boards, including the Pixhawk 4 Mini, arrive with other firmware and need ArduPilot [loaded first](https://ardupilot.org/planner/docs/common-loading-firmware-onto-pixhawk.html).
 
 !!! note
-    Use standard ArduPlane, not a custom black box build. See [why](../scoring/logger_setup.md#arming).
+    Use standard ArduPlane, not a custom black box build. See [why](../instructions/scoring/logger_setup.md#arming).
 
 Connect the board by USB, choose its COM port at the top right (or AUTO), then select *Setup*, *Install Firmware* and the plane picture.
 
@@ -27,11 +27,11 @@ When the progress bar has finished, select the COM port again and press *Connect
 
 ## 3. Set the parameters
 
-Follow [Setting up your ArduPilot logger](../scoring/logger_setup.md#recommended). It covers what to log, and arming the board from power-on.
+Follow [Setting up your ArduPilot logger](../instructions/scoring/logger_setup.md#recommended). It covers what to log, and arming the board from power-on.
 
 ## 4. Calibrate
 
-A logger needs only its accelerometers and compass calibrated. There are no servos, ESC or transmitter to set up, and no tuning. While the board is armed it refuses calibrations, so set `ARMING_REQUIRE` to `1` first and back to `0` when you have finished ([arming](../scoring/logger_setup.md#arming)).
+A logger needs only its accelerometers and compass calibrated. There are no servos, ESC or transmitter to set up, and no tuning. While the board is armed it refuses calibrations, so set `ARMING_REQUIRE` to `1` first and back to `0` when you have finished ([arming](../instructions/scoring/logger_setup.md#arming)).
 
 **Compass.** Wait for a 3D GPS fix, then in Mission Planner choose *Setup*, *Mandatory Hardware*, *Compass*, *Onboard Mag Calibration*, *Start*, and turn the unit through many attitudes until it finishes. It is best done with the unit installed in the model, or with the flight battery held in the same relative position.
 
