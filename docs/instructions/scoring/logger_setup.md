@@ -19,6 +19,8 @@ Things to know before you start:
 | `LOG_FILE_RATEMAX` | `0` | Removes the logging rate limit, which otherwise can halve the attitude rate |
 | `GPS1_RATE_MS` (older firmware: `GPS_RATE_MS`) | `200` or lower | Five GPS updates per second or more |
 | `AHRS_EKF_TYPE` | `3` | Use the EKF3 estimator that FCScore reads |
+| `EK3_SRC1_POSZ` | `3` | Height from the GPS: the air pressure inside a fuselage is not steady, so height from the barometer wanders. Wait for a good GPS fix before take-off ([B9](#b9)) |
+| `ARMING_REQUIRE` | `0`, **only on a board that does not fly the model** | The board records from power-on ([arming](#arming)) |
 | `LOG_DISARMED` | `0` or `1` as you prefer | See [A7](#a7) |
 
 ### LOG_BITMASK
@@ -52,20 +54,22 @@ Connect the autopilot, then in **Mission Planner**: *Config* (or *Setup*), *Full
 
 These menu names are general guidance and have not been checked against current versions of either program; see the ArduPilot [Mission Planner](https://ardupilot.org/planner/) and [QGroundControl](https://qgroundcontrol.com/) documentation if the menus differ.
 
-## When the logger records: arming and black box firmware { #arming }
+## When the logger records: arming { #arming }
 
-ArduPilot writes a log while the autopilot is armed (and, with `LOG_DISARMED`, while it is not). A board used only as a logger, not flying the model, is usually set up in one of two ways.
+!!! warning "Only for a board that does not fly the model"
+    The settings in this section arm the board as soon as it has power. Never use them on an autopilot that flies the model or has a motor connected to it: the motor could start.
 
-**Armed from power-on.** With `ARMING_REQUIRE` `0` the board counts as armed as soon as it starts, so it logs whenever it is powered. While armed it refuses calibrations and restarts, so set `ARMING_REQUIRE` to `1` before changing its settings and back to `0` when you have finished. The Flight Coach app does this for you: it turns arming at power-on off while it writes settings, calibrates or restarts the board, and on again when it has finished. (An armed board does not send its list of logs the usual way, so the app reads the logs folder on the SD card instead; the logs are listed without their times.)
-
-**Black box firmware.** ArduPilot's custom firmware server offers a black box option for ArduPlane (`AP_PLANE_BLACKBOX_LOGGING`). A board with it arms itself, and starts a log, when its GPS speed passes `ARMING_BBOX_SPD`, and disarms 20 seconds after it slows below that speed again. It also forces the safety switch on and turns off RC input when it arms, so use it only on a board that does not fly the model. Suggested settings:
+ArduPilot writes a log while the autopilot is armed. A logger has no pilot to arm it, so set it to be armed from power-on:
 
 | Parameter | Suggested | Why |
 | --- | --- | --- |
-| `ARMING_BBOX_SPD` | `5` (m/s) | Walking the model out stays below it; every take-off run passes it. `0` turns the black box off |
-| `ARMING_REQUIRE` | `1` | At `0` the board is armed from power-on, so the black box never takes over |
+| `ARMING_REQUIRE` | `0` | The board counts as armed as soon as it starts, so it logs whenever it is powered |
 
-The black box needs a 3D GPS fix to see the speed, and the board does not arm until it has one. These suggestions follow the ArduPilot source; they have not yet been tried in flight with Flight Coach Score.
+The board has to be armed during the flight, so `LOG_DISARMED` `1` alone is not enough. A board that is not armed does log with it, but ArduPlane then takes it to be on the ground and sets its height to zero every five seconds, which spoils the recorded heights.
+
+While armed the board refuses calibrations and restarts, so set `ARMING_REQUIRE` to `1` before changing its settings and back to `0` when you have finished. The Flight Coach app does this for you: it turns arming at power-on off while it writes settings, calibrates or restarts the board, and on again when it has finished. (An armed board does not send its list of logs the usual way, so the app reads the logs folder on the SD card instead; the logs are listed without their times.)
+
+**Black box firmware is not recommended.** ArduPilot's custom firmware server offers a black box option for ArduPlane, which arms the board when its GPS speed passes `ARMING_BBOX_SPD`. As it arms, it also turns the receiver input off, so the log has no stick movements in flight: no stick panel, and the flight can't be used for your aircraft's setup. Scoring is not affected. If your logger has this firmware you don't need to replace it. Set `ARMING_BBOX_SPD` to `0` and `ARMING_REQUIRE` to `0`, and it records your sticks like any other logger.
 
 ## Not a DataFlash log { #not-a-bin }
 
@@ -79,7 +83,7 @@ This is optional. The checks on this page do not look for it, and your flight is
 
 **Why it is worth doing now.** We are working on some fun stuff that helps you set your plane up, using your control inputs. It needs flights with RC input in the log, so every flight you log this way from now on will be ready for it, while flights logged without it cannot be used for it later.
 
-**Not with black box firmware.** [Black box firmware](#arming) turns the receiver input off when it arms, at the start of the take-off run. The log then has no stick movements in flight, so there is no stick panel, and the flight can't be used for your aircraft's setup. Scoring is not affected.
+**Not while the black box arms the board.** With ArduPilot's black box firmware, [switch the black box off](#arming) first.
 
 **How to log it.**
 
@@ -184,7 +188,7 @@ ArduPilot: [AHRS_EKF_TYPE](https://ardupilot.org/plane/docs/parameters.html#ahrs
 
 **Why it matters.** FCScore expects to see the flight from the ground. Without the take-off the start of the flight is not well defined. This never fired in the survey.
 
-**How to fix.** Check that logging starts at arming and not part way through the flight: confirm the card was not full or removed, and see `LOG_DISARMED` (1 logs while disarmed; 2 logs while disarmed unless USB is connected). The cause of a late start has not been verified beyond this.
+**How to fix.** Check that logging starts at arming and not part way through the flight: confirm the card was not full or removed, and see `LOG_DISARMED` (1 logs while disarmed; 2 logs while disarmed unless USB is connected). A logger should be [armed from power-on](#arming). The cause of a late start has not been verified beyond this.
 
 ArduPilot: [LOG_DISARMED](https://ardupilot.org/plane/docs/parameters.html#log-disarmed), [Logs](https://ardupilot.org/plane/docs/common-logs.html).
 
