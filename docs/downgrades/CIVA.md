@@ -4,7 +4,7 @@
 
 What FCScore measures for each downgrade, generated from the rules it scores with. See the [downgrade reference](index.md) for how to read this page and what changed in this version.
 
-Describes FCScore scoring version **1.1** (rule data `24d355a`).
+Describes FCScore scoring version **1.1** (rule data `76e44ad`).
 
 ## Rulebook source
 
