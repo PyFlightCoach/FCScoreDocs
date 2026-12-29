@@ -1,8 +1,10 @@
 # Intra Element Assessment
 
-Downgrades that depend on the geometry of a single principal element are called *intra* element downgrades. Examples are the roundness of a loop, the heading drift along a line or the amount of rotation in a roll. Each one is listed, with its description and rulebook references, in the [downgrade reference](../downgrades/index.md).
+Downgrades that depend on how the elements themselves are flown, and not on a comparison between them, are called *intra* element downgrades. Examples are the roundness of a loop, the heading drift along a line or the amount of rotation in a roll. Each one is listed, with its description and rulebook references, in the [downgrade reference](../downgrades/index.md).
 
 Which downgrades apply to an element depends on the rules of the discipline (F3A, IMAC, IAC etc.), the type of element (line, loop, snap, spin, stall turn, roll), and the elements before and after it. For example, in F3A the usual heading and pitch drift checks do not apply to the lines before and after a spin or a stall turn. The aircraft is slowing down or speeding up there, and has to be judged by its attitude for part of the line, so those lines have checks of their own. If a downgrade looks wrong, is missing, or is too harsh or too kind, let us know.
+
+An intra element downgrade does not always stop at the end of an element. Neighbouring elements that should be flown as one are joined and judged together. The drift of a line with a roll in it is charged as if it were one line, so an error that is already there is not charged again after a split. The roundness of a loop is judged over all its parts that share the same centre, and speed in F3A is judged over a run of lines and loops. Where elements are joined for a downgrade, the word *element* below means the whole of that run.
 
 Every intra element downgrade is calculated in the same way. The steps below follow the order in which the analysis performs them.
 
