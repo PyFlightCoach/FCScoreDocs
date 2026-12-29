@@ -1,5 +1,7 @@
 # Analysis Process
 
+New to FCScore? [How a Score is Made](how_a_score_is_made.md) is the short version, about five minutes.
+
 These pages explain how FCScore turns a flight log into a score, in the order that the analysis works. They supplement the instructions for using the client in the [instructions](../instructions/index.md), and the help on each page of the client.
 
 [Modelling Aerobatic Sequences](sequence_definition.md) describes how a schedule is turned into a model of the manoeuvres, their elements, and the parameters that link them, which is the template that the flight is judged against.
