@@ -95,6 +95,7 @@ nav:
         - Example 3: instructions/competitions/example_3.md
     - Analysis Process: 
       - process/index.md
+      - How a Score is Made: process/how_a_score_is_made.md
       - Sequence Definition: process/sequence_definition.md
       - Element Segmentation: process/segmentation.md
       - Intra Scoring: process/intra.md
