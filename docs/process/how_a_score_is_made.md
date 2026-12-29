@@ -9,14 +9,9 @@ The log says where the aircraft was and which way it pointed, many times a secon
 1. The flight is cut into **figures**, using the list of figures you said you would fly.
 2. Each figure is cut into **elements**: lines, loops, rolls, snaps, spins and stall turns. A humpty bump, for example, is a quarter loop, a line up, a half loop, a line down and another quarter loop.
 
-![A whole flight drawn as a ribbon, with one figure highlighted](how_a_score_is_made/flight.webp)
+![A triangle figure, coloured by element: lines, parts of loops and rolls](how_a_score_is_made/elements.webp){ width="480" }
 /// caption
-A real F3A flight as the recorder saw it. The fifth of its 17 figures, the Triangle, is picked out.
-///
-
-![The Triangle, coloured by element: lines, parts of loops and rolls](how_a_score_is_made/elements.webp)
-/// caption
-The same Triangle, cut into lines, parts of loops and rolls.
+A Triangle from a real F3A flight, cut into lines, parts of loops and rolls.
 ///
 
 Almost every fault belongs to one element, or to a comparison between two of them, so these cuts matter. Nobody can say to the metre where a line ends and a loop begins. FCScore tries many places to cut and keeps the ones that give the pilot the best score for the whole figure.
@@ -33,32 +28,29 @@ There are three kinds of fault:
 - **Between elements:** two loops of different sizes, or lines of different lengths on either side of a roll.
 - **Position:** off centre, or outside the box. In F3A these come off the figure. In IAC, CIVA and IMAC they count in one separate mark for the whole sequence.
 
-![Bars from 10 down to 6.98: 2.35 within elements, 0.25 between elements, 0.41 for position](how_a_score_is_made/points-come-off.webp)
-/// caption
-The mark of that Triangle, on the Hard setting. It loses most of its points to many small faults within its elements.
-///
-
 ## One fault, step by step
 
 Every kind of fault is called a **downgrade**, and each is worked out in four steps. Take a level line in F3A that slowly starts to sink, until the aircraft is 15 degrees below the direction it should fly in.
 
 1. **Measure.** How far is the flight path from where it should point, at each moment? Here the error grows from 0 to 15 degrees.
 2. **What can a judge see?** The judge sits in one place. Drift across the judge's view is easy to see, and drift towards or away from the judge is hard to see. Small errors that are hard to see are made smaller. Large errors count in full wherever they are.
-3. **Which part counts?** Some rules look at the whole element, and others only at its end or at one moment. For drift on a line, only growth counts. Coming back to the right direction costs nothing.
+3. **Which part counts?** Some rules look at the whole element, and others only at its end or at one moment. For drift on a line, only growth counts. Coming back to the right direction costs nothing. Drifting off again costs again.
 4. **Points.** A price turns the error into points. In F3A, drift on a line costs 1 point for every 15 degrees that are left after step 2.
 
-FCScore also scales small drift errors down by a fixed factor in step 2. So with a perfect view that line loses a little over half a point. If the view is only half as good, it loses about 0.3.
+FCScore also scales small drift errors down by a fixed factor in step 2. So this line, flown 50 metres up and straight in front of the judge, loses about 0.4 points and not a whole one.
 
-![A graph of the drift: 15 degrees measured, 6.4 degrees after allowing for the view, 0.43 points](how_a_score_is_made/four-steps.webp)
+Here is step 3 on a line that sinks by 15 degrees, comes back to level, and sinks by 15 degrees again.
+
+![A line that sinks and loses 0.4 points, comes back to level for free, then sinks again and loses another 0.4](how_a_score_is_made/which-part-counts.webp){ width="480" }
 /// caption
-The line flown 50 metres up, straight in front of the judge.
+Red counts and grey is free. The dashed line is the correct one.
 ///
 
-The direction of the drift matters too. Here the same line drifts by the same 15 degrees, once downwards and once away from the judge.
+The direction of the drift matters too. Here a line drifts by 15 degrees, once downwards and once away from the judge.
 
-![Two views from the judge's place: a line that sinks loses 0.4 points, one that drifts away loses 0.2](how_a_score_is_made/what-a-judge-sees.webp)
+![Two views from the judge's place: a line that sinks loses 0.4 points, one that drifts away loses 0.2](how_a_score_is_made/what-a-judge-sees.webp){ width="480" }
 /// caption
-Both lines from the judge's place. The drift away is harder to see, so it costs less.
+Both lines seen from the judge's place, with the correct line dashed. The drift away is harder to see, so it costs less.
 ///
 
 !!! note
@@ -71,7 +63,7 @@ The rule book is written for people. It often says what is wrong without giving 
 - **Straight from the rule book,** such as 1 point for 15 degrees.
 - **Our approximation,** where the book gives no number. How round is round enough? How much of a wing drop can a judge see at 150 metres?
 
-![A flown loop drawn over the circle nearest to it](how_a_score_is_made/round-loop.webp)
+![A flown loop drawn over the circle nearest to it](how_a_score_is_made/round-loop.webp){ width="480" }
 /// caption
 No flown loop is perfectly round. FCScore finds the circle it is most like, and measures how far the loop wanders from it. How much that should cost is our approximation.
 ///
