@@ -32,7 +32,7 @@ A CD decides whether only they can add competitors and flights (typical for an i
 - **Online payment.** Pilots pay by card, straight into the organiser's own payment account. See [Payments](payments.md).
 - **Printed results.** The **PDF** button prints the results or the running order as a sheet.
 
-Some of these features are being switched on in stages. If you cannot see one in your client, it is not available to you yet.
+Online payment is not available yet. The others are.
 
 ### This Guide
 

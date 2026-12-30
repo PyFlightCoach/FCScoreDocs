@@ -31,7 +31,7 @@ On the login page click **Forgotten your password?**, enter your email address a
 
 ### Deleting your account
 
-**Delete account**, at the bottom of the Profile page, asks for your password and for you to type **delete**. Your name, email and profile are removed, and your notes, recordings, flight comments and access tokens are deleted. Your flight logs and aircraft setups are kept, hidden and without your name, to develop the scoring. It cannot be undone.
+**Delete account**, at the bottom of the Profile page, asks for your password and for you to type **delete**. Your email address and profile are removed, and your notes, recordings, flight comments and access tokens are deleted. Your flights and results stay on the leaderboards and in competitions, with your name and country, and are used to improve FCScore. It cannot be undone.
 
 ## User pages
 

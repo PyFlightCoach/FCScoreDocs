@@ -7,8 +7,6 @@ A sequence is flown as one continuous flight: each figure starts where the previ
 
 Both change only how a schedule is drawn: the template sizes, the stored heights and the chosen combination alternatives. Sizes are not judged, because each flight is compared with a template redrawn at the sizes the pilot flew. But the drawn schedule is what pilots look at, and it is FC Score's first guess at the shape of the flight when it looks for the elements, so a schedule drawn like the sequence pilots really fly is easier to read and is split more reliably.
 
-Both features are being switched on in stages, so the buttons may not be available to your account yet.
-
 ## Figure heights
 
 The box has three heights for the start and end of a figure: **bottom**, **middle** and **top**. A figure can only be flown between some of them. For example (F3A, upright entry):
@@ -59,7 +57,7 @@ On the **Layout** tab:
 
 - **Starting sizes**: **Builder defaults** starts from the rule set's normal sizes; **Current schedule values** starts from the sizes the figures have now. Use the current values to tidy a schedule you have already adjusted by hand.
 - **Direction**: **Left to right** or **Right to left**, the direction the first figure is flown.
-- Click **Automatically fix layout**. A progress bar shows the stages (preparing the figures, choosing the heights, fitting sizes and positions, checking the result). It takes up to about a minute; if the analysis server is busy you are asked to try again.
+- Click **Automatically fix layout**. A progress bar shows the stages (preparing the figures, choosing the heights, fitting sizes and positions, checking the result). It can take a minute or two; if the analysis server is busy you are asked to try again.
 
 The result says **Layout passes physical checks.**, or **No feasible layout found; the schedule view is unchanged.** with the reasons listed. The layout is checked after it is found: every figure is drawn again at the new sizes and tested against the box.
 

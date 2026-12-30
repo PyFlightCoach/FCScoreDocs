@@ -4,7 +4,7 @@ A schedule is the sequence a pilot flies, for example F3A P27 or IMAC Unlimited 
 
 These pages explain what a schedule is made of, how to find and read one, and how to create and edit one.
 
-- [Creating a Schedule](create.md): start a schedule and fill it with figures from OLAN, an Aresti file, the F3A catalogue or by hand.
+- [Creating a Schedule](create.md): start a schedule and fill it with manoeuvres from an OpenAero file, OLAN, the F3A catalogue or a generator, or by hand.
 - [How a Manoeuvre is Defined](definitions.md): elements, parameters, combinations, options, entry and exit. Read this before editing figures.
 - [Editing a Schedule](manage.md): the editor, saving, drawings and deleting.
 - [Figure Heights and Sequence Layout](layout.md): fit the figures together and into the box.
@@ -83,8 +83,6 @@ A schedule's page shows a 3D view of the whole sequence, with a **Schedule** men
 | **Layout** | The automatic sequence layout. See [Figure Heights and Sequence Layout](layout.md). | Logged-in users, when every manoeuvre has Aresti data. |
 | **Aresti** | The sequence's Aresti sheet (the drawing of the whole sequence) for flying left to right and right to left, with downloads as an image or a PDF. | Everyone, when there is a drawing; editors can add one. |
 | **Figures** | Each figure with its catalogue drawing. | Everyone, when the figures come from the F3A catalogue. |
-
-The **Layout**, **Aresti** and **Figures** tabs and some of the buttons described in these pages are being switched on in stages and may not appear for your account yet.
 
 If you can edit the schedule you start on the **Edit** tab, otherwise on the **Aresti** tab when there is a drawing. **Back to schedules** in the top bar returns to the list.
 
