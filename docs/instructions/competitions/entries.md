@@ -2,7 +2,7 @@
 
 Entries let pilots sign up for a competition on FC Score. The organiser sets the fees, extras and questions, and the pilot chooses classes, answers the questions and pays. This page has two parts: one for competition directors (CDs) and one for pilots.
 
-Entries are being switched on in stages. Online payment may come later than the other entry features. If you cannot see **Entry settings** or **Enter** where this page says you should, they are not available to you yet.
+Online payment is not available yet. Everything else on this page is.
 
 ## For Competition Directors
 

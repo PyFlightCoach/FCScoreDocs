@@ -27,15 +27,13 @@ The list shown first. It groups the downgrades by the fault they describe, such 
 
 Every downgrade of the manoeuvre, with the points lost for each, under the three scores that make up the total:
 
-- [Intra downgrades](intra.md): how well each element was flown.
+- [Intra downgrades](intra.md): how well the elements were flown, each by itself or several neighbours judged as one.
 - [Inter downgrades](inter.md): how well the manoeuvre compares with the schedule, for example sizes and angles between elements.
 - [Positioning downgrades](positioning.md): where the manoeuvre was flown in the box.
 
 Each heading shows the points that score takes off. Narrow the list with the two menus above it, by kind and by element.
 
-In IMAC and IAC the line between two figures is judged with the later one. When points move between figures, rows under **Intra** show what was handed on to the next figure and what came from the one before. Where box placement is scored once for the whole sequence, the **Box** heading says which score it counts in.
-
-This list replaces the separate **intra**, **inter** and **Box** buttons. Where you still see those buttons, click one to list the downgrades that make up that score.
+In IMAC and IAC the line between two manoeuvres is judged with the later one. When points move between manoeuvres, rows under **Intra** show what was handed on to the next manoeuvre and what came from the one before. Where box placement is scored once for the whole sequence, the **Box** heading says which score it counts in.
 
 ## Inspecting a downgrade
 

@@ -14,6 +14,6 @@ These pages explain how FCScore turns a flight log into a score, in the order th
 
 [Positioning Assessment](box.md) explains the box, the box downgrades and how the centre of a manoeuvre is found.
 
-[Visibility](visibility.md) explains how the judge's position and the attitude of the aircraft change how much of a small error is charged.
+[Visibility](visibility.md) explains how the judge's position and the attitude of the aircraft change how much of an error is charged.
 
 The [downgrade reference](../downgrades/index.md) lists every downgrade for each discipline, with what it measures, where, how visibility affects it and the rulebook text it is based on.

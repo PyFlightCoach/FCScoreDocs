@@ -15,7 +15,14 @@ Before you start, check that the schedule is not already in the database: on the
 
 ## Create the schedule
 
-On the **Schedules** page click **Create schedule** (shown when you are logged in). The **Create schedule** window asks for the schedule's properties. [Schedules](index.md#properties) explains what each one means.
+On the **Schedules** page click **Create schedule** (shown when you are logged in). The **Create schedule** window first asks how you want to start:
+
+- **Build manually**: an empty schedule, to which you add the manoeuvres afterwards.
+- **OpenAero .seq file**: a sequence file saved from OpenAero. The rules, class and name are taken from the file.
+- **Import an F3A unknown from a generator**: an F3A unknown you have already drawn, as a table, a file or a list of catalogue numbers.
+- **Generate an F3A unknown**: draws a new F3A unknown with the settings you choose.
+
+The next step asks for the schedule's properties. [Schedules](index.md#properties) explains what each one means.
 
 - **Rules**: the rule set that judges the schedule. It cannot be changed later.
 - **Organisation**: choose one, or **New organisation...** and type its name. An organisation belongs to one rule set; a name already used under other rules is refused.
@@ -26,9 +33,7 @@ On the **Schedules** page click **Create schedule** (shown when you are logged i
 - **Presentation K**, **Positioning K** or **Airspace Control K** for IAC, CIVA and IMAC. It is filled in with the default for the class when the class can be told from the options or the name. Change it if your rules differ, or empty it if the schedule should have no presentation score. Free types have none.
 - **Validity**: **From** and **To** dates, optionally.
 
-**Select Aresti JSON** lets you start from a file instead of an empty schedule. An Aresti JSON file holds a schedule's figures in FC Score's own format, for example a schedule copied from another FC Score server. The window shows how many manoeuvres it read, fills in the rules, name and organisation from the file, and **Remove** drops it again.
-
-Click **Create**. The new schedule opens on its own page, on the **Edit** tab. If you started from a file it is already saved with its figures; otherwise it is empty.
+Click **Create**. The new schedule opens on its own page. A schedule built manually is empty. One made from a file or by a generator is saved with its manoeuvres, and is then laid out in the box for you. If no layout can be found, the schedule is kept and the **Layout** tab says why.
 
 ## Add the figures
 

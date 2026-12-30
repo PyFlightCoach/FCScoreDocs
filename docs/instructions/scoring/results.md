@@ -29,6 +29,8 @@ Each row is a manoeuvre: its number, name, K factor and score. Scores are out of
 - **Analysis** holds the scoring settings: **Analysis version**, **Difficulty** (Hard, Moderate, Easy), **Truncate downgrades**, and **Run all analyses**.
 - For AcroWRX flights, **Adjust box** and **Edit splits** return to the box and manoeuvre pages.
 
+If the log records the receiver's output, **Sticks** draws your stick movements as the flight plays back. See [Logging your RC input](logger_setup.md#rcin).
+
 A **Compare Flight** panel lets you pick another database flight (with filters such as **Only mine**) to show its trace and stored scores in an extra **Comp.** column.
 
 If the recording holds several sequences or repeats, a row of sequence buttons and a repetition list appear above these buttons: see [Scoring against several schedules](multiple_schedules.md).

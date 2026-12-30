@@ -4,7 +4,7 @@ The flight database holds flights that pilots have chosen to share, with their s
 
 ## Getting flights in
 
-You need an account with a verified email address ([User Management](../users/index.md)). Score the flight as normal, wait for the analysis to finish, then use **Upload** on the results page. You choose a privacy level (basic, view flown or view analysis) and may add a comment. See [Results](../scoring/results.md#uploading). Only one sequence per recording can currently be shared. Flights can also be linked to competition rounds; see [Competitions](../competitions/index.md).
+You need an account with a verified email address ([User Management](../users/index.md)). Score the flight as normal, wait for the analysis to finish, then use **Upload** on the results page. You choose a privacy level (basic, view flown or view analysis) and may add a comment. See [Results](../scoring/results.md#uploading). If a recording holds several sequences you can [share each of them](../scoring/multiple_schedules.md#uploading). Flights can also be linked to competition rounds; see [Competitions](../competitions/index.md).
 
 ## Leaderboards
 

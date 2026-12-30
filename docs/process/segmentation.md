@@ -28,7 +28,7 @@ The option you flew, and the roll directions and other combination choices, are 
 
 ## Split optimisation
 
-The HMM gives a good first estimate of the splits. The split optimiser then refines it.
+The HMM makes an initial guess of the splits. The split optimiser then runs from there and refines it.
 
 The optimiser moves each split to reduce the total downgrade. The total includes the intra element downgrades on either side of the split, the inter element downgrades that depend on the split, and positioning. It works first on a fast approximation of how each downgrade changes as the split moves. It then rescores the manoeuvre in full with the new splits.
 

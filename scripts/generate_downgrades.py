@@ -8,7 +8,8 @@ work in progress: the site is public. Stdlib only.
 
 The rule data is frozen with each scoring version, so a mistake in its text cannot
 be put right there before the next one. scripts/downgrade_corrections.json holds the
-corrections made on the way to the pages. Each must still find its old text, so one
+corrections made on the way to the pages, in order; the key "*" is every description
+that holds the old text, and a list is several keys. Each must still find its old text, so one
 that the rule data has caught up with stops the generation until it is deleted.
 
 Usage:
@@ -87,6 +88,14 @@ def correct(disc, desc, rulebook, corrections):
         if disc not in c["disciplines"]:
             continue
         where = f"{disc} '{c['key']}' {c['field']}"
+        if c["key"] == "*" or isinstance(c["key"], list):  # the same sentence in many descriptions
+            hits = [e for k, e in desc.items()
+                    if c["old"] in e[c["field"]] and (c["key"] == "*" or k in c["key"])]
+            if len(hits) < (1 if c["key"] == "*" else len(c["key"])):
+                raise DataError(f"correction for {where} no longer applies: '{c['old']}'")
+            for e in hits:
+                e[c["field"]] = e[c["field"]].replace(c["old"], c["new"])
+            continue
         if c["key"] == "RULEBOOK":
             text = rulebook
         else:
@@ -99,7 +108,17 @@ def correct(disc, desc, rulebook, corrections):
             rulebook = text
         else:
             desc[c["key"]][c["field"]] = text
+    for e in desc.values():
+        for f in ("short_description", "long_description"):
+            e[f] = manoeuvres(e[f])
     return rulebook
+
+
+def manoeuvres(text):
+    """The descriptions say manoeuvre throughout, where the rule data has the rulebooks' word figure in places. Kept: numbers
+    ("the 6° per second figure"), references to the books ("Figure 29") and words quoted from them ('figure')."""
+    return re.sub(r"(?<!second )(?<!example )(?<!')\b([Ff])igure(s?)\b(?! \d)",
+                  lambda m: ("M" if m[1] == "F" else "m") + "anoeuvre" + m[2], text)
 
 
 def quote(text):

@@ -2,8 +2,6 @@
 
 Every competition has an **Info** view next to **Results** and **Running Order**. It is the competition's own page: what it is, where and when, how to enter, and the documents pilots need. Competition directors (CDs) write it, and once it is published anyone can read it without logging in.
 
-Information pages are being switched on in stages. If your client has no **Info** view, they are not available to you yet.
-
 ## What Visitors See
 
 The **Info** view shows, from the top:
