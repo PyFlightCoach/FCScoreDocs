@@ -14,6 +14,5 @@ Open the application at [https://www.flightcoach.org/fcscore/](https://www.fligh
 - [How a Score is Made](process/how_a_score_is_made.md): the short version, about five minutes.
 - [How it Works](process/index.md): how a flight is segmented, aligned and scored.
 - [Description of Downgrades](downgrades/index.md): what each downgrade measures, for each rule set.
-- [Release Notes](releases/index.md): what changed in each release. The latest is [1.1.0](releases/1.1.0.md).
+- [Release Notes](releases/index.md): what changed in each release. The latest is [1.1.3](releases/1.1.3.md).
 
-Last updated: 2026-12-22
