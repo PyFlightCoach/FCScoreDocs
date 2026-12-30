@@ -18,7 +18,7 @@ The first paper. A flight recorded on board is lined up with a perfect template 
 
 **Comparing Human and Automatic Judging for Precision Aerobatics**, AIAA Aviation Forum.
 
-By now FCScore gives scores. It is applied to full size flights shared through Acrowrx. The downgrades for one flight are compared with an experienced judge's, showing where the two agree, where the judge was wrong and where FCScore needed work. Five pilots' overall scores at a remotely judged competition are compared with those of five judges.
+By now FCScore gives scores. It is applied to full size flights shared through Acrowrx. The downgrades for one flight are compared with an experienced judge's, showing where the two agree, where they differed and why, and where FCScore needed work. Five pilots' overall scores at a remotely judged competition are compared with those of five judges.
 
 [Read the paper](https://flightcoach.org/publications/david-2025-comparing-human-and-automatic-judging.pdf) · [At AIAA](https://doi.org/10.2514/6.2025-3458)
 
