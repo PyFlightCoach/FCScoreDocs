@@ -22,7 +22,7 @@ The downgrade for each comparison is multiplied by a visibility weighting that i
 
 ## Parameters that are not downgraded
 
-Some parameters are collected and used to define the template, but have no downgrade. In the F3A rules `speed` is a parameter with a comparison whose curve gives no downgrade, so a change of speed is not charged between elements. (Speed is judged within each element by the intra downgrade [Constant Speed](../downgrades/f3a.md#speed).) The same applies to the generic `free` comparison.
+Some parameters are collected and used to define the template, but have no downgrade. In the F3A rules `speed` is a parameter with a comparison whose curve gives no downgrade, so a change of speed is not charged between elements. (Speed is judged over each run of lines and loops by the intra downgrade [Constant Speed](../downgrades/f3a.md#speed).) The same applies to the generic `free` comparison.
 
 ## Combinations and options
 

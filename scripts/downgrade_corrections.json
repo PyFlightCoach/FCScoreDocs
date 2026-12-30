@@ -85,5 +85,1267 @@
     "old": "so the spin and snap fault lookups reach about 4 points instead of 10.",
     "new": "so those spin and snap downgrades reach about 4 points instead of 10.",
     "reason": "Plain language."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "centre",
+    "field": "long_description",
+    "old": "the centre point of the manoeuvre defined by the figure",
+    "new": "the centre point defined for the manoeuvre",
+    "reason": "Manoeuvre, not figure."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqstart_entry_track_z",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqstart_track_z",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqstart_entry_track_y",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqstart_track_y",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqstart_entry_roll_angle",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqstart_roll_angle",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqend_exit_track_z",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqend_track_z",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqend_exit_track_y",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqend_track_y",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqend_exit_roll_angle",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "seqend_roll_angle",
+    "field": "long_description",
+    "old": "in line with the IMAC rule of 0.\n",
+    "new": "in line with the IMAC rule of 0.5 point for each 5°.\n",
+    "reason": "The sentence was cut off at the decimal point."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "top",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 15° or more are counted in full.",
+    "reason": "15° is where the reduction for visibility ends."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "left",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 15° or more are counted in full.",
+    "reason": "15° is where the reduction for visibility ends."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "right",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 15° or more are counted in full.",
+    "reason": "15° is where the reduction for visibility ends."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "back",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 90 m or more are counted in full.",
+    "reason": "90 m is where the reduction for visibility ends."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "top",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 300 m or more are counted in full.",
+    "reason": "The limit in the scoring."
+  },
+  {
+    "disciplines": [
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "top",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 400 m or more are counted in full.",
+    "reason": "The limit in the scoring."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "left",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 300 m or more are counted in full.",
+    "reason": "The limit in the scoring."
+  },
+  {
+    "disciplines": [
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "left",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 400 m or more are counted in full.",
+    "reason": "The limit in the scoring."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "right",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 300 m or more are counted in full.",
+    "reason": "The limit in the scoring."
+  },
+  {
+    "disciplines": [
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "right",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 400 m or more are counted in full.",
+    "reason": "The limit in the scoring."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "back",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 300 m or more are counted in full.",
+    "reason": "The limit in the scoring."
+  },
+  {
+    "disciplines": [
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "back",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 400 m or more are counted in full.",
+    "reason": "The limit in the scoring."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "front",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 300 m or more are counted in full.",
+    "reason": "The limit in the scoring."
+  },
+  {
+    "disciplines": [
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "front",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 400 m or more are counted in full.",
+    "reason": "The limit in the scoring."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "btm",
+    "field": "long_description",
+    "old": "Large excursions are counted in full.",
+    "new": "Excursions of 100 m or more are counted in full.",
+    "reason": "The limit in the scoring."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "centre",
+    "field": "long_description",
+    "old": "Large offsets are counted in full.",
+    "new": "Offsets of 90° or more are counted in full.",
+    "reason": "The limit is 90°."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "speed",
+    "field": "long_description",
+    "old": "Visibility only ever reduces how much of a small change is charged.",
+    "new": "Visibility reduces what a change costs, small changes the most.",
+    "reason": "Every change below the limit is reduced."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "speed",
+    "field": "long_description",
+    "old": "A fixed balancing factor also scales speed errors. Large changes are counted in full.",
+    "new": "A fixed balancing factor also scales speed errors. Changes as large as the average speed are counted in full.",
+    "reason": "The size at which it counts in full."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "drop_pitch_rate",
+    "field": "long_description",
+    "old": " A fixed balancing factor also scales the error.",
+    "new": "",
+    "reason": "The factor is 1 here and changes nothing."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "break_pitch_rate",
+    "field": "long_description",
+    "old": " A fixed balancing factor also scales the error.",
+    "new": "",
+    "reason": "The factor is 1 here and changes nothing."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "drop_pitch_rate",
+    "field": "long_description",
+    "old": " A fixed balancing factor also scales the error.",
+    "new": "",
+    "reason": "The factor is 1 here and changes nothing."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "pos_break_pr",
+    "field": "long_description",
+    "old": " A fixed balancing factor also scales the error.",
+    "new": "",
+    "reason": "The factor is 1 here and changes nothing."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "neg_break_pr",
+    "field": "long_description",
+    "old": " A fixed balancing factor also scales the error.",
+    "new": "",
+    "reason": "The factor is 1 here and changes nothing."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "spin_rotation_axis",
+    "field": "long_description",
+    "old": "The visibility factors are the aircraft's position in the box (errors are harder to judge high in the box or far to one side) and a fixed balancing factor.",
+    "new": "Errors are harder to judge high in the box or far to one side.",
+    "reason": "The fixed factor is 1 here and changes nothing."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "snap_rotation_axis",
+    "field": "long_description",
+    "old": "The visibility factors are the aircraft's position in the box (errors are harder to judge high in the box or far to one side) and a fixed balancing factor.",
+    "new": "Errors are harder to judge high in the box or far to one side.",
+    "reason": "The fixed factor is 1 here and changes nothing."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "tailslide_stop",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "A fixed balancing factor also scales the error. Speeds of 2 m/s or more are counted in full.",
+    "reason": "The fixed factor was not mentioned, and 2 m/s is the limit."
+  },
+  {
+    "disciplines": [
+      "CIVAGlider"
+    ],
+    "key": "spin_rotation_axis",
+    "field": "long_description",
+    "old": "The charge rises to about 4 points when the rotation never looks like an autorotation, the CIVA deduction for a spin that never stalls.",
+    "new": "The charge is four points for each 15° below the threshold, scaled by the share of the spin affected. A rotation about the fuselage itself throughout costs six to seven points.",
+    "reason": "4 points per 15°, over up to 25°, is 6.7 points, not 4."
+  },
+  {
+    "disciplines": [
+      "CIVA"
+    ],
+    "key": "inter.line_length",
+    "field": "long_description",
+    "old": "(one point at 2:1, two at 3:1, three at 4:1), which is close to the CIVA-P steps.",
+    "new": "(one point at 2:1, two at 3:1, three at 4:1), before the weighting for size below.",
+    "reason": "CIVA-P gives two points at 1:2."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC"
+    ],
+    "key": "inter.line_length",
+    "field": "long_description",
+    "old": "FCScore's scale is smooth rather than in the rulebook's steps.",
+    "new": "FCScore's scale is smooth rather than in the rulebook's steps: one point at 2:1, two at 3:1 and three at 4:1, before the weighting for size below.",
+    "reason": "The rules give two points at 2:1; the text did not say that FCScore gives one."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "inter.loop_radius",
+    "field": "long_description",
+    "old": "A pair that matches scores zero, whatever the size.",
+    "new": "A pair that matches scores zero, whatever the size. A loop twice the size of the other costs half a point, before the weighting for size below.",
+    "reason": "The rule asks for a point or more for a severe difference."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "inter.loop_radius",
+    "field": "long_description",
+    "old": "A pair that matches scores zero, whatever the size.",
+    "new": "A pair that matches scores zero, whatever the size. A loop twice the size of the other costs half a point, before the weighting for size below.",
+    "reason": "The text did not say how gentle the scale is."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "pause_short",
+    "field": "long_description",
+    "old": "In a hesitation (point) roll and between unlinked rolls the rotation must stop for a brief but perceptible pause.",
+    "new": "In a hesitation (point) roll and between unlinked rolls there is a short line between the part-rolls, long enough for the pause to be seen.",
+    "reason": "Says what the quoted rule says."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "pause_long",
+    "field": "long_description",
+    "old": "In a hesitation (point) roll and between unlinked rolls the pause must be brief.",
+    "new": "In a hesitation (point) roll and between unlinked rolls the line between the part-rolls must be short.",
+    "reason": "Says what the quoted rule says."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "CIVA"
+    ],
+    "key": "pause_short",
+    "field": "long_description",
+    "old": "0.3 s, scored once at the end of the pause: a pause",
+    "new": "0.3 s: a pause",
+    "reason": "Shorter."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "CIVA"
+    ],
+    "key": "pause_short",
+    "field": "long_description",
+    "old": "The check also keeps the analysis from handing a pause to the rolls on either side of it, which would otherwise hide a pause that was flown too short or not at all.",
+    "new": "The rules do not give a number for how short a pause may be. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.",
+    "reason": "Fills a gap in the rules."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "CIVA"
+    ],
+    "key": "pause_long",
+    "field": "long_description",
+    "old": "1 s, scored once at the end of the pause: one point",
+    "new": "1 s: one point",
+    "reason": "Shorter."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "CIVA"
+    ],
+    "key": "pause_long",
+    "field": "long_description",
+    "old": "The check also keeps the analysis from handing the slow ends of the rolls either side to the pause.",
+    "new": "The rules do not give a number for how long a pause may be. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.",
+    "reason": "Fills a gap in the rules."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "CIVA"
+    ],
+    "key": "snap_delay",
+    "field": "long_description",
+    "old": "The check also keeps the analysis from handing part of the line before the snap to the snap, which would otherwise let the snap's break checks take credit for pitching that happened on the line.",
+    "new": "The rules do not give a number for how quickly a snap must start to rotate. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.",
+    "reason": "Fills a gap in the rules."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "CIVA"
+    ],
+    "key": "spin_delay",
+    "field": "long_description",
+    "old": "The check also keeps the analysis from handing part of the line before the spin to the spin.",
+    "new": "The rules do not give a number for how quickly a spin must start to rotate. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.",
+    "reason": "Fills a gap in the rules."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "CIVA"
+    ],
+    "key": "pad_short",
+    "field": "long_description",
+    "old": "The check also keeps the analysis from handing these lines to the elements on either side of them.",
+    "new": "The rules do not give a number for how short these lines may be. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.",
+    "reason": "Fills a gap in the rules."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "CIVA"
+    ],
+    "key": "line_short",
+    "field": "long_description",
+    "old": "The entry and exit lines are not: they are the halves of the line between two figures, split wherever the sequence is split, and the line between figures has rows of its own.",
+    "new": "Entry and exit lines are not included.",
+    "reason": "Hard to follow."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "CIVA"
+    ],
+    "key": "line_short",
+    "field": "long_description",
+    "old": ", and the check keeps the analysis from handing a line that was flown to the elements on either side of it.",
+    "new": ". The rules do not give a number for how short a line may be. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.",
+    "reason": "Fills a gap in the rules."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "width",
+    "field": "short_description",
+    "old": "beyond an allowance is charged",
+    "new": "beyond 20 m is charged",
+    "reason": "The allowance is 20 m, much more than half a wingspan."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "width",
+    "field": "long_description",
+    "old": "The largest width beyond a fixed allowance is charged once. FCScore uses a fixed distance rather than your wingspan, so it approximates the wingspan-based rule, and it charges smoothly rather than in half-wingspan steps.",
+    "new": "The largest width beyond 20 m is charged once, at one point for every 5 m. FCScore uses a fixed distance rather than your wingspan.",
+    "reason": "As above."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "height",
+    "field": "short_description",
+    "old": "beyond an allowance, is charged",
+    "new": "beyond 20 m, is charged",
+    "reason": "The allowance is 20 m."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "height",
+    "field": "long_description",
+    "old": "charges any height lost beyond a fixed allowance.",
+    "new": "charges any height lost beyond 20 m, at one point for every 5 m.",
+    "reason": "The allowance is 20 m."
+  },
+  {
+    "disciplines": [
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "height",
+    "field": "long_description",
+    "old": "FCScore uses a fixed distance rather than your wingspan, so it approximates the wingspan-based rule, and it charges smoothly rather than in half-wingspan steps.",
+    "new": "FCScore uses a fixed distance rather than your wingspan.",
+    "reason": "The allowance is 20 m."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "tailslide_drop",
+    "field": "long_description",
+    "old": "charges a graded downgrade rather than the zero given in the rules.",
+    "new": "charges up to about one point rather than the zero given in the rules.",
+    "reason": "The most it can cost is a point."
+  },
+  {
+    "disciplines": [
+      "IAC"
+    ],
+    "key": "tailslide_drop",
+    "field": "long_description",
+    "old": "charges a graded downgrade rather than the hard zero given in the rules.",
+    "new": "charges up to about one point rather than the hard zero given in the rules.",
+    "reason": "The most it can cost is a point."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "radial_track",
+    "field": "short_description",
+    "old": "at the end of each loop points",
+    "new": "at the end of each part of a loop points",
+    "reason": "A loop is cut where a roll starts or stops, and each part is checked."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "radial_track",
+    "field": "short_description",
+    "old": "The full angle error at the end of the loop is charged once.",
+    "new": "The full angle error at that point is charged.",
+    "reason": "As above."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "radial_track",
+    "field": "long_description",
+    "old": "FCScore takes the last point of each loop and charges",
+    "new": "In a loop with rolls in it, each element of the loop has its own end point. FCScore takes the last point of each and charges",
+    "reason": "As above."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "radial_track",
+    "field": "long_description",
+    "old": "It is an absolute measure at the end of the loop, so an over-rotated or under-rotated arc is charged here once; the line that follows",
+    "new": "It is an absolute measure, so an over-rotated or under-rotated arc is charged here; the line that follows",
+    "reason": "As above."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "axial_track",
+    "field": "short_description",
+    "old": "without drifting towards or away from the judge.",
+    "new": "without drifting out of it.",
+    "reason": "Horizontal circles are checked too."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "radius",
+    "field": "short_description",
+    "old": "is charged once for the loop.",
+    "new": "is charged once for the loop. Parts of a loop with the same centre, such as a loop with rolls in it, are judged together as one.",
+    "reason": "The parts are joined."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "curvature",
+    "field": "short_description",
+    "old": "is charged once for the loop.",
+    "new": "is charged once for the loop. Parts of a loop with the same centre, such as a loop with rolls in it, are judged together as one.",
+    "reason": "The parts are joined."
+  },
+  {
+    "disciplines": [
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "radius",
+    "field": "long_description",
+    "old": "A perfectly round loop scores zero,",
+    "new": "Turns are not included. A perfectly round loop scores zero,",
+    "reason": "The check leaves out horizontal loops."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "track_z",
+    "field": "long_description",
+    "old": "Each increase in the absolute error is charged and each decrease is free",
+    "new": "A line with a roll in it is judged as one line from end to end. Each increase in the absolute error is charged and each decrease is free",
+    "reason": "The parts are joined."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "track_z",
+    "field": "long_description",
+    "old": "Each increase in the absolute error is charged and each decrease is free",
+    "new": "A line with a roll in it is judged as one line from end to end. Each increase in the absolute error is charged and each decrease is free",
+    "reason": "The parts are joined."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "track_y",
+    "field": "long_description",
+    "old": "Each increase in the absolute error is charged and each decrease is free",
+    "new": "A line with a roll in it is judged as one line from end to end. Each increase in the absolute error is charged and each decrease is free",
+    "reason": "The parts are joined."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": "track_y",
+    "field": "long_description",
+    "old": "Each increase in the absolute error is charged and each decrease is free",
+    "new": "A line with a roll in it is judged as one line from end to end. Each increase in the absolute error is charged and each decrease is free",
+    "reason": "The parts are joined."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "loop_snap_centre",
+    "field": "long_description",
+    "old": ", and this key is only used to join the snap into it.",
+    "new": ".",
+    "reason": "Hard to follow."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "loop_pause_centre",
+    "field": "long_description",
+    "old": ", and this key is only used to join the pause into it.",
+    "new": ".",
+    "reason": "Hard to follow."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC"
+    ],
+    "key": [
+      "track_z",
+      "track_y"
+    ],
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Errors of 90° or more are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": [
+      "entry_track_z",
+      "entry_window_track_z",
+      "entry_track_y",
+      "entry_window_track_y",
+      "exit_window_track_z",
+      "exit_window_track_y",
+      "prespin_initial_track_z",
+      "prespin_initial_track_y",
+      "prespin_track_y",
+      "prespin_upwind_track",
+      "prespin_downwind_yaw",
+      "entry_roll",
+      "entry_window_roll",
+      "exit_window_roll",
+      "roll",
+      "roll_amount",
+      "postspin_pitch",
+      "spin_exit_track_pitch",
+      "postspin_yaw",
+      "spin_exit_track_yaw",
+      "snap_exit_y_track",
+      "snap_exit_z_track",
+      "prestallturn_pitch",
+      "prestallturn_yaw",
+      "poststallturn_pitch",
+      "poststallturn_yaw",
+      "stallturn_exit_track_pitch",
+      "stallturn_exit_track_yaw"
+    ],
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Errors of 90° or more are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": [
+      "axial_track",
+      "radial_track",
+      "rebound",
+      "stallturn_exit_pitch"
+    ],
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Errors of 90° or more are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "prespin_excessive_yaw",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Errors of 90° or more are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "radius",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Distances from the centre that are 30% or more off the average are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC"
+    ],
+    "key": "spin_rotation_axis",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "A rotation about the fuselage itself is counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "drop_pitch_rate",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "A spin with no nose drop at all is counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "snap_rotation_axis",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "A rotation about the fuselage itself is counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "snap_rate",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Rates 180° a second or more below the limit are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": [
+      "width",
+      "height",
+      "exit_height"
+    ],
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Errors of 20 m or more beyond the allowance are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "exit_groundspeed",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Speeds of 10 m/s or more are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "stallturn_exit_yaw",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Errors of 90° or more are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "IMAC"
+    ],
+    "key": [
+      "line_roll_angle",
+      "loop_roll_angle",
+      "circle_pause_roll_angle",
+      "turn_roll_angle",
+      "roll_roll_angle",
+      "preturn_roll_angle",
+      "spin_exit_track_y",
+      "spin_exit_track_z",
+      "snap_exit_track_y",
+      "snap_exit_track_z",
+      "seqstart_entry_track_z",
+      "seqstart_track_z",
+      "seqstart_entry_track_y",
+      "seqstart_track_y",
+      "seqstart_entry_roll_angle",
+      "seqstart_roll_angle",
+      "seqend_exit_track_z",
+      "seqend_track_z",
+      "seqend_exit_track_y",
+      "seqend_track_y",
+      "seqend_exit_roll_angle",
+      "seqend_roll_angle"
+    ],
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Errors of 90° or more are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": [
+      "loop_roll_centre",
+      "loop_snap_centre",
+      "loop_pause_centre",
+      "tailslide_yaw",
+      "tailslide_exit_pitch"
+    ],
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Errors of 90° or more are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "radius",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Distances from the centre that are 40% or more off the average are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": [
+      "width",
+      "height"
+    ],
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Errors of 50 m or more beyond the allowance are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC"
+    ],
+    "key": "tailslide_drop",
+    "field": "long_description",
+    "old": " Large errors are counted in full.",
+    "new": "",
+    "reason": "With a shortfall of 1 m at most, this size is never reached."
+  },
+  {
+    "disciplines": [
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": [
+      "climb",
+      "heading",
+      "yaw",
+      "pitch",
+      "axial_attitude",
+      "radial_attitude",
+      "line_roll",
+      "loop_roll",
+      "circle_pause_roll",
+      "turn_roll",
+      "roll_roll",
+      "preturn_roll",
+      "spin_exit_pitch",
+      "spin_exit_yaw",
+      "snap_exit_pitch",
+      "snap_exit_yaw",
+      "snap_exit_climb",
+      "snap_exit_heading",
+      "seqstart_entry_climb",
+      "seqstart_climb",
+      "seqstart_entry_heading",
+      "seqstart_heading",
+      "seqstart_entry_roll",
+      "seqstart_roll",
+      "seqend_exit_climb",
+      "seqend_climb",
+      "seqend_exit_heading",
+      "seqend_heading",
+      "seqend_exit_roll",
+      "seqend_roll"
+    ],
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Errors of 90° or more are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "spin_rotation_axis",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "Angles 15° or more below the threshold are counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "tailslide_drop",
+    "field": "long_description",
+    "old": "Large errors are counted in full.",
+    "new": "A tail slide with no slide at all is counted in full.",
+    "reason": "Large errors do count in full. The text now says from what size."
+  },
+  {
+    "disciplines": [
+      "f3a",
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "*",
+    "field": "long_description",
+    "old": "Visibility only ever reduces how much of a small error is charged.",
+    "new": "Visibility reduces what an error costs, small errors the most.",
+    "reason": "Every error below the full size is reduced, not only the small ones."
+  },
+  {
+    "disciplines": [
+      "f3a"
+    ],
+    "key": "*",
+    "field": "long_description",
+    "old": "Visibility, taken at the changeover point, only ever reduces how much of a small error is charged.",
+    "new": "Visibility, taken at the changeover point, reduces what an error costs, small errors the most.",
+    "reason": "Every error below the full size is reduced, not only the small ones."
+  },
+  {
+    "disciplines": [
+      "IMAC",
+      "IAC",
+      "IACGlider",
+      "CIVA",
+      "CIVAGlider"
+    ],
+    "key": "*",
+    "field": "long_description",
+    "old": "The window length is a tuning setting (two seconds by default). ",
+    "new": "",
+    "reason": "Not for the reader, and the two seconds are already given."
   }
 ]

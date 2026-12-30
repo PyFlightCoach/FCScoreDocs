@@ -4,7 +4,7 @@
 
 What FCScore measures for each downgrade, generated from the rules it scores with. See the [downgrade reference](index.md) for how to read this page and what changed in this version.
 
-Describes FCScore scoring version **1.1** (rule data `76e44ad`).
+Describes FCScore scoring version **1.1** (rule data `600f87f`).
 
 ## Rulebook source
 
@@ -34,11 +34,11 @@ Checks that the flight path of each line stays on the template heading, with no 
 
     Lines are judged on flight path, so the path over the ground must stay straight on the correct heading and be wind corrected. Any drift observed on any line, horizontal, 45° or vertical, is downgraded at 0.5 point for each 5°, but the attitude changes needed to hold the path are ignored.
 
-    FCScore compares the direction of the aircraft's velocity with the template line and measures the sideways (heading) angle between them on each line. Each increase in the absolute error is charged and each decrease is free, so a drift that builds up costs points while correcting back does not, and an error already present when the line starts is not charged again because it was charged where it arose. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°. The line between two figures belongs to the next figure, so what is measured on the exit line of a figure is reported with the following figure, and the figure's own score keeps the rest.
+    FCScore compares the direction of the aircraft's velocity with the template line and measures the sideways (heading) angle between them on each line. A line with a roll in it is judged as one line from end to end. Each increase in the absolute error is charged and each decrease is free, so a drift that builds up costs points while correcting back does not, and an error already present when the line starts is not charged again because it was charged where it arose. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°. The line between two manoeuvres belongs to the next manoeuvre, so what is measured on the exit line of a manoeuvre is reported with the following manoeuvre, and the manoeuvre's own score keeps the rest.
 
     Because every separate increase is charged, small wobbles add up with time, so the same flying in a bigger manoeuvre, which takes longer at the same speed, would collect more of them. To keep the size of the manoeuvre from counting against the pilot, this downgrade is multiplied by (reference duration / flown duration) to the power 0.75, limited to between 0.7 and 1.4. The reference duration is the time the manoeuvre takes at the size in its definition, without the entry and exit lines, and the flown duration is the same span in the flight, so a manoeuvre flown about 10% bigger is charged about 7% less for each error.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All lines are judged in relation to the true horizon and the axes of the Aerobatic Airspace. Horizontal and Vertical lines are judged primarily on flight path (Ref Rule 5.3 for wind correction criteria).
 >
@@ -58,11 +58,11 @@ Checks that the flight path of each line stays at the template pitch, with no cl
 
     Lines are judged on flight path, so the path must stay at the correct angle to the horizon, level on a horizontal line and truly vertical on an up- or down-line, and be wind corrected. Any drift observed on any line, horizontal, 45° or vertical, is downgraded at 0.5 point for each 5°.
 
-    FCScore compares the direction of the aircraft's velocity with the template line and measures the angle between them in the pitch direction of the line (climbing or sinking on a horizontal line, leaning forwards or backwards on a vertical one). Each increase in the absolute error is charged and each decrease is free, and an error already present when the line starts is not charged again because it was charged where it arose. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°. The line between two figures belongs to the next figure, so what is measured on the exit line of a figure is reported with the following figure, and the figure's own score keeps the rest.
+    FCScore compares the direction of the aircraft's velocity with the template line and measures the angle between them in the pitch direction of the line (climbing or sinking on a horizontal line, leaning forwards or backwards on a vertical one). A line with a roll in it is judged as one line from end to end. Each increase in the absolute error is charged and each decrease is free, and an error already present when the line starts is not charged again because it was charged where it arose. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°. The line between two manoeuvres belongs to the next manoeuvre, so what is measured on the exit line of a manoeuvre is reported with the following manoeuvre, and the manoeuvre's own score keeps the rest.
 
     Because every separate increase is charged, small wobbles add up with time, so the same flying in a bigger manoeuvre, which takes longer at the same speed, would collect more of them. To keep the size of the manoeuvre from counting against the pilot, this downgrade is multiplied by (reference duration / flown duration) to the power 0.75, limited to between 0.7 and 1.4. The reference duration is the time the manoeuvre takes at the size in its definition, without the entry and exit lines, and the flown duration is the same span in the flight, so a manoeuvre flown about 10% bigger is charged about 7% less for each error.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All lines are judged in relation to the true horizon and the axes of the Aerobatic Airspace. Horizontal and Vertical lines are judged primarily on flight path (Ref Rule 5.3 for wind correction criteria).
 >
@@ -86,7 +86,7 @@ Checks that the flight path of each loop or turn stays in its plane. For a verti
 
     Because every separate increase is charged, small wobbles add up with time, so the same flying in a bigger manoeuvre, which takes longer at the same speed, would collect more of them. To keep the size of the manoeuvre from counting against the pilot, this downgrade is multiplied by (reference duration / flown duration) to the power 0.75, limited to between 0.7 and 1.4. The reference duration is the time the manoeuvre takes at the size in its definition, without the entry and exit lines, and the flown duration is the same span in the flight, so a manoeuvre flown about 10% bigger is charged about 7% less for each error.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, and when the aircraft is high in the box or far off to one side. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, and when the aircraft is high in the box or far off to one side. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > Therefore, a standard deduction of 0.5 points per five (5) degrees shall be applied if the finish point is displaced in a direction perpendicular to the plane of the loop (Fig. 34). In a heavy crosswind situation, a loop might be flown with visible crabbing and no deduction shall be applied in this case.
 >
@@ -104,11 +104,11 @@ Checks that the flight path at the end of each loop points in the intended direc
 
 ??? note "Details"
 
-    A loop or part-loop must finish on the line the figure requires, judged on flight path. If the aircraft does not return to the correct flight path, any deviation to the line of the next element is charged to the figure in progress.
+    A loop or part-loop must finish on the line the manoeuvre requires, judged on flight path. If the aircraft does not return to the correct flight path, any deviation to the line of the next element is charged to the manoeuvre in progress.
 
     FCScore takes the last point of the loop and charges the whole angle between the flight path and the template within the plane of the loop. It is an absolute measure at the end of the loop, so an over- or under-flown arc is charged here once and the line that follows is only charged for further change. It applies to loops that are not part of a continuous sequence of loops. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All lines are judged in relation to the true horizon and the axes of the Aerobatic Airspace. Horizontal and Vertical lines are judged primarily on flight path (Ref Rule 5.3 for wind correction criteria).
 >
@@ -128,11 +128,11 @@ Checks that the wings stay at the correct attitude on lines without a roll, and 
 
     Any bank angle of the wing in the roll axis is downgraded at 0.5 point for each 5°, and in a stall turn there must be no roll deviation during the pivot. In a tailslide the roll attitude must stay perpendicular to the plane of the main axis of flight, including during the fall-through.
 
-    FCScore measures the roll angle relative to the template on lines that contain no roll, and through stall turns and tailslides, and charges each increase in the absolute roll error; a decrease is free. An angle already present at the start of the element is not charged again because it was charged where it arose. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°. The line between two figures belongs to the next figure, so what is measured on the exit line of a figure is reported with the following figure, and the figure's own score keeps the rest.
+    FCScore measures the roll angle relative to the template on lines that contain no roll, and through stall turns and tailslides, and charges each increase in the absolute roll error; a decrease is free. An angle already present at the start of the element is not charged again because it was charged where it arose. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°. The line between two manoeuvres belongs to the next manoeuvre, so what is measured on the exit line of a manoeuvre is reported with the following manoeuvre, and the manoeuvre's own score keeps the rest.
 
     Because every separate increase is charged, small wobbles add up with time, so the same flying in a bigger manoeuvre, which takes longer at the same speed, would collect more of them. To keep the size of the manoeuvre from counting against the pilot, this downgrade is multiplied by (reference duration / flown duration) to the power 0.75, limited to between 0.7 and 1.4. The reference duration is the time the manoeuvre takes at the size in its definition, without the entry and exit lines, and the flown duration is the same span in the flight, so a manoeuvre flown about 10% bigger is charged about 7% less for each error.
 
-    Visibility only ever reduces how much of a small error is charged. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Errors of 90° or more are counted in full.
 
 > On the other hand, any bank angle of the wing in the roll axis should be downgraded using the standard rule of 0.5 point deduction per 5 degrees
 >
@@ -160,7 +160,7 @@ Checks that the wings stay in the plane of the loop when there is no roll. Only 
 
     Because every separate increase is charged, small wobbles add up with time, so the same flying in a bigger manoeuvre, which takes longer at the same speed, would collect more of them. To keep the size of the manoeuvre from counting against the pilot, this downgrade is multiplied by (reference duration / flown duration) to the power 0.75, limited to between 0.7 and 1.4. The reference duration is the time the manoeuvre takes at the size in its definition, without the entry and exit lines, and the flown duration is the same span in the flight, so a manoeuvre flown about 10% bigger is charged about 7% less for each error.
 
-    Visibility only ever reduces how much of a small error is charged. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Errors of 90° or more are counted in full.
 
 > Aircraft displaying any roll other than during a roll element on the loop, 0.5 point per five degrees of roll.
 >
@@ -180,7 +180,7 @@ Checks that the wings stay at the template attitude during a brief pause between
 
     Because every separate increase is charged, small wobbles add up with time, so the same flying in a bigger manoeuvre, which takes longer at the same speed, would collect more of them. To keep the size of the manoeuvre from counting against the pilot, this downgrade is multiplied by (reference duration / flown duration) to the power 0.75, limited to between 0.7 and 1.4. The reference duration is the time the manoeuvre takes at the size in its definition, without the entry and exit lines, and the flown duration is the same span in the flight, so a manoeuvre flown about 10% bigger is charged about 7% less for each error.
 
-    Visibility only ever reduces how much of a small error is charged. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Errors of 90° or more are counted in full.
 
 > On the other hand, any bank angle of the wing in the roll axis should be downgraded using the standard rule of 0.5 point deduction per 5 degrees
 >
@@ -200,7 +200,7 @@ Checks that the bank angle established for a turn is held. Only growth in the ba
 
     Because every separate increase is charged, small wobbles add up with time, so the same flying in a bigger manoeuvre, which takes longer at the same speed, would collect more of them. To keep the size of the manoeuvre from counting against the pilot, this downgrade is multiplied by (reference duration / flown duration) to the power 0.75, limited to between 0.7 and 1.4. The reference duration is the time the manoeuvre takes at the size in its definition, without the entry and exit lines, and the flown duration is the same span in the flight, so a manoeuvre flown about 10% bigger is charged about 7% less for each error.
 
-    Visibility only ever reduces how much of a small error is charged. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Errors of 90° or more are counted in full.
 
 > The angle of bank, once established, must remain constant. Any deviation is a 0.5 point deduction for every 5 degrees of deviation.
 >
@@ -218,7 +218,7 @@ Checks that a roll, snap or spin finishes at the planned attitude. At the point 
 
     FCScore finds the point of maximum rotation in each roll, snap or spin and compares the aircraft's roll attitude there with the planned attitude. It assesses the final attitude, not the total number of degrees rolled, although it tracks the rotation continuously (allowing for the angle wrapping round at 180°) so that a roll that overshoots by a full turn is not mistaken for a correct one. Over-rotation and under-rotation are charged equally, as a single absolute error at that point. Rolling back afterwards is charged separately. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Errors of 90° or more are counted in full.
 
 > The wing must stop precisely after the desired degree of rotation and not go past the stop point and then return. This is referred to as “bumping the point” and a deduction of 0.5 points per 5 degrees shall be given in this case.
 >
@@ -244,7 +244,7 @@ Checks that the roll into a turn establishes at least 60° of bank. Any shortfal
 
     FCScore takes the point of maximum rotation of the roll that precedes a turn, measures the bank angle from wings level, and charges any amount by which it is below 60°. A bank above 90° is not possible to measure this way, so only a shortfall is charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Errors of 90° or more are counted in full.
 
 > The angle of bank established by the initial rolling maneuver must be at least 60 degrees and not greater than 90 degrees. Any less or more is a 0.5 point deduction for every 5 degrees.
 >
@@ -262,7 +262,7 @@ Checks that a roll stays where it stopped. After the maximum rotation, any growt
 
     FCScore looks at each rotating element after the point of maximum rotation and charges each increase in the absolute roll error. An over-rotation is charged once, at its maximum, and the return is free, but rolling back past the target or rocking the wings creates a new increase that is charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Errors of 90° or more are counted in full.
 
 > The wing must stop precisely after the desired degree of rotation and not go past the stop point and then return. This is referred to as “bumping the point” and a deduction of 0.5 points per 5 degrees shall be given in this case.
 >
@@ -284,7 +284,7 @@ Checks that a roll, or roll combination, on a loop is centred on the apex or nad
 
     FCScore takes the whole rolling section of one loop as a single window: the rolls and snaps and the pauses between them, but not the loop flown either side of it. It reads the flight path elevation where the section starts and where it ends. The path falls through the top of a loop and rises through the bottom, so the average of the two elevations is zero when the section is centred about the apex or nadir, whatever the size and shape of the loop (round, P, Q or reversing) and however much of it the pilot uses. An error of 10° in where the roll sits on the loop is a 10° error in that average. FCScore charges its size once, at the end of the section, as an angle, so a roll centred early and one centred late cost the same. It is measured from the flown path, so a roll that misses the apex altogether is still charged for how far from it it was. Rolls and snaps on straight lines are not covered, and neither are loops whose roll fills the whole loop element, which have no apex to centre on. The extra deduction for flying part of a roll on a straight line is not measured here. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. Where a roll sits on a loop is easiest to judge when the loop is viewed face-on (the judge looking along the loop's axis) and hardest when it is seen edge-on, where the position along the loop is hidden. It is also harder to judge high in the box or far to one side. The weighting does not depend on how much of the loop the roll uses. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Where a roll sits on a loop is easiest to judge when the loop is viewed face-on (the judge looking along the loop's axis) and hardest when it is seen edge-on, where the position along the loop is hidden. It is also harder to judge high in the box or far to one side. The weighting does not depend on how much of the loop the roll uses. Errors of 90° or more are counted in full.
 
 > If there is a rolling element (roll, point rolls or snap roll) at the apex of the loop, it must be centered in the loop and flown on the arc of the loop itself (Fig. 38). Flying the roll on a line at the apex of the loop is at least a two (2) point downgrade. If the roll is not centered, it must be downgraded 0.5 points for every five degrees that it is off center.
 >
@@ -298,11 +298,11 @@ Checks that a snap roll on a loop is centred on the apex or nadir. The angle bet
 
 ??? note "Details"
 
-    A snap roll on a loop is part of the same rolling section as the rolls on that loop, and the whole section must be centred about the apex or nadir. The snap is not scored separately: FCScore scores the rolls, snaps and pauses of the loop together as one window, under the roll centring downgrade (loop_roll_centre), and this key is only used to join the snap into it. A loop whose only roll is a snap is scored in the same way, with the snap centred on the apex.
+    A snap roll on a loop is part of the same rolling section as the rolls on that loop, and the whole section must be centred about the apex or nadir. The snap is not scored separately: FCScore scores the rolls, snaps and pauses of the loop together as one window, under the roll centring downgrade (loop_roll_centre). A loop whose only roll is a snap is scored in the same way, with the snap centred on the apex.
 
     FCScore takes the whole rolling section of one loop as a single window: the rolls and snaps and the pauses between them, but not the loop flown either side of it. It reads the flight path elevation where the section starts and where it ends. The path falls through the top of a loop and rises through the bottom, so the average of the two elevations is zero when the section is centred about the apex or nadir, whatever the size and shape of the loop (round, P, Q or reversing) and however much of it the pilot uses. An error of 10° in where the roll sits on the loop is a 10° error in that average. FCScore charges its size once, at the end of the section, as an angle, so a roll centred early and one centred late cost the same. It is measured from the flown path, so a roll that misses the apex altogether is still charged for how far from it it was. Rolls and snaps on straight lines are not covered, and neither are loops whose roll fills the whole loop element, which have no apex to centre on. The extra deduction for flying part of a roll on a straight line is not measured here. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. Where a roll sits on a loop is easiest to judge when the loop is viewed face-on (the judge looking along the loop's axis) and hardest when it is seen edge-on, where the position along the loop is hidden. It is also harder to judge high in the box or far to one side. The weighting does not depend on how much of the loop the roll uses. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Where a roll sits on a loop is easiest to judge when the loop is viewed face-on (the judge looking along the loop's axis) and hardest when it is seen edge-on, where the position along the loop is hidden. It is also harder to judge high in the box or far to one side. The weighting does not depend on how much of the loop the roll uses. Errors of 90° or more are counted in full.
 
 > If there is a rolling element (roll, point rolls or snap roll) at the apex of the loop, it must be centered in the loop and flown on the arc of the loop itself (Fig. 38). Flying the roll on a line at the apex of the loop is at least a two (2) point downgrade. If the roll is not centered, it must be downgraded 0.5 points for every five degrees that it is off center.
 >
@@ -316,11 +316,11 @@ Checks that a pause between rolls on a loop is centred on the apex or nadir. The
 
 ??? note "Details"
 
-    A pause between two rolls or snaps on a loop is part of the same rolling section as the rolls on that loop, and the whole section must be centred about the apex or nadir. The pause is not scored separately: FCScore scores the rolls, snaps and pauses of the loop together as one window, under the roll centring downgrade (loop_roll_centre), and this key is only used to join the pause into it. The pads of the loop before and after the rolling section are not part of it.
+    A pause between two rolls or snaps on a loop is part of the same rolling section as the rolls on that loop, and the whole section must be centred about the apex or nadir. The pause is not scored separately: FCScore scores the rolls, snaps and pauses of the loop together as one window, under the roll centring downgrade (loop_roll_centre). The pads of the loop before and after the rolling section are not part of it.
 
     FCScore takes the whole rolling section of one loop as a single window: the rolls and snaps and the pauses between them, but not the loop flown either side of it. It reads the flight path elevation where the section starts and where it ends. The path falls through the top of a loop and rises through the bottom, so the average of the two elevations is zero when the section is centred about the apex or nadir, whatever the size and shape of the loop (round, P, Q or reversing) and however much of it the pilot uses. An error of 10° in where the roll sits on the loop is a 10° error in that average. FCScore charges its size once, at the end of the section, as an angle, so a roll centred early and one centred late cost the same. It is measured from the flown path, so a roll that misses the apex altogether is still charged for how far from it it was. Rolls and snaps on straight lines are not covered, and neither are loops whose roll fills the whole loop element, which have no apex to centre on. The extra deduction for flying part of a roll on a straight line is not measured here. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. Where a roll sits on a loop is easiest to judge when the loop is viewed face-on (the judge looking along the loop's axis) and hardest when it is seen edge-on, where the position along the loop is hidden. It is also harder to judge high in the box or far to one side. The weighting does not depend on how much of the loop the roll uses. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Where a roll sits on a loop is easiest to judge when the loop is viewed face-on (the judge looking along the loop's axis) and hardest when it is seen edge-on, where the position along the loop is hidden. It is also harder to judge high in the box or far to one side. The weighting does not depend on how much of the loop the roll uses. Errors of 90° or more are counted in full.
 
 > If there is a rolling element (roll, point rolls or snap roll) at the apex of the loop, it must be centered in the loop and flown on the arc of the loop itself (Fig. 38). Flying the roll on a line at the apex of the loop is at least a two (2) point downgrade. If the roll is not centered, it must be downgraded 0.5 points for every five degrees that it is off center.
 >
@@ -338,7 +338,7 @@ Checks that the roll rate is constant through each roll. The size of the variati
 
     FCScore measures the roll rate throughout each roll and calculates how much it varies as a fraction of its average. A steady roll scores zero, whatever its rate. The more the rate varies, the larger the downgrade, in proportion rather than in whole points per variation.
 
-    Visibility only ever reduces how much of a small error is charged. Roll rate is easier to see when the aircraft is viewed side-on than when you are looking at its top or underside, and easier in front of the judge than high in the box or far to one side. The weighting also grows with the amount of roll flown: a full roll or more counts fully, a half roll counts about half, because short rolls give the judge less to assess. A fixed balancing factor also scales these errors.
+    Visibility reduces what an error costs, small errors the most. Roll rate is easier to see when the aircraft is viewed side-on than when you are looking at its top or underside, and easier in front of the judge than high in the box or far to one side. The weighting also grows with the amount of roll flown: a full roll or more counts fully, a half roll counts about half, because short rolls give the judge less to assess. A fixed balancing factor also scales these errors.
 
 > In all cases, the same criteria apply: the rate of roll must be constant throughout the roll(s). The aircraft shall continue to project, during the rolling portion, the prescribed plane and direction of flight.
 >
@@ -356,9 +356,9 @@ The pause between the points of a roll must be perceptible. FCScore deducts for 
 
 ??? note "Details"
 
-    In a hesitation (point) roll and between unlinked rolls the rotation must stop for a brief but perceptible pause. FCScore measures the duration of each pause element, between the roll before it and the roll after it, and charges how far it falls short of 0.3 s, scored once at the end of the pause: a pause with no duration at all costs one point, and a 0.15 s pause half a point.
+    In a hesitation (point) roll and between unlinked rolls the rotation must stop for a brief but perceptible pause. FCScore measures the duration of each pause element, between the roll before it and the roll after it, and charges how far it falls short of 0.3 s: a pause with no duration at all costs one point, and a 0.15 s pause half a point.
 
-    The check also keeps the analysis from handing a pause to the rolls on either side of it, which would otherwise hide a pause that was flown too short or not at all.
+    The rules do not give a number for how short a pause may be. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.
 
 > Unlinked rolling elements must show a brief but perceptible pause between the elements that comprise the rolling combination. Absence of a perceptible pause between elements of the combination shall be downgraded by 1 point.
 >
@@ -376,9 +376,9 @@ The pause between the points of a roll must be brief. FCScore deducts for a paus
 
 ??? note "Details"
 
-    In a hesitation (point) roll and between unlinked rolls the pause must be brief. FCScore measures the duration of each pause element and charges how far it exceeds 1 s, scored once at the end of the pause: one point for each second beyond it.
+    In a hesitation (point) roll and between unlinked rolls the pause must be brief. FCScore measures the duration of each pause element and charges how far it exceeds 1 s: one point for each second beyond it.
 
-    The check also keeps the analysis from handing the slow ends of the rolls either side to the pause.
+    The rules do not give a number for how long a pause may be. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.
 
 > Unlinked rolling elements must show a brief but perceptible pause between the elements that comprise the rolling combination. Absence of a perceptible pause between elements of the combination shall be downgraded by 1 point.
 >
@@ -398,7 +398,7 @@ A roll on a line needs a line before it and a line after it. FCScore deducts for
 
     Whenever a roll is placed on a line there must be a line before and after it, of equal length. A line missing on one side is charged by the comparison of the two lengths; a line missing on both sides leaves nothing to compare, so this check covers it. FCScore measures the duration of the line before the roll and of the line after it, and charges how far each falls short of 0.3 s, scored once at its end: one point for a line that is missing altogether, so two points when both are.
 
-    The check also keeps the analysis from handing these lines to the elements on either side of them.
+    The rules do not give a number for how short these lines may be. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.
 
 > Whenever any kind of roll is placed on an interior line, the lengths of the two parts of the line before and after the roll must be equal.
 >
@@ -408,13 +408,13 @@ A roll on a line needs a line before it and a line after it. FCScore deducts for
 
 `line_short`
 
-Lines must be definite, of recognisable length. FCScore deducts for a line flown shorter than half its length in the figure's definition, up to one point for a line that is missing altogether.
+Lines must be definite, of recognisable length. FCScore deducts for a line flown shorter than half its length in the manoeuvre's definition, up to one point for a line that is missing altogether.
 
 ??? note "Details"
 
-    Figures begin and end on definite lines, and the lines within a figure must be flown and seen. For each line FCScore takes its duration in the figure as laid out in the schedule, and charges the share of half of that duration that the flown line falls short by, scored once at its end: a line flown at half its laid-out length or longer is not charged, and a line that is missing altogether costs one point. The entry and exit lines are not: they are the halves of the line between two figures, split wherever the sequence is split, and the line between figures has rows of its own. The lines either side of a roll, and the pauses between the points of a roll, have checks of their own.
+    Manoeuvres begin and end on definite lines, and the lines within a manoeuvre must be flown and seen. For each line FCScore takes its duration in the manoeuvre as laid out in the schedule, and charges the share of half of that duration that the flown line falls short by, scored once at its end: a line flown at half its laid-out length or longer is not charged, and a line that is missing altogether costs one point. Entry and exit lines are not included. The lines either side of a roll, and the pauses between the points of a roll, have checks of their own.
 
-    Because the minimum comes from the line's own length, a line that is short by design is not charged for being short, and the check keeps the analysis from handing a line that was flown to the elements on either side of it.
+    Because the minimum comes from the line's own length, a line that is short by design is not charged for being short. The rules do not give a number for how short a line may be. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -428,11 +428,11 @@ Checks that the roll does not stop partway. The share of the roll for which the 
 
 ??? note "Details"
 
-    A roll must not stop: a stoppage that could make it look like a point roll zeroes the figure, and in a rolling turn each stoppage of the rate of roll costs one point.
+    A roll must not stop: a stoppage that could make it look like a point roll zeroes the manoeuvre, and in a rolling turn each stoppage of the rate of roll costs one point.
 
     FCScore counts the time during each roll in which the roll rate is effectively zero or reversed. A rate below about 1.5° per second counts as fully stopped, a rate above about 3° per second counts as moving, and values in between count partly. The downgrade is based on the fraction of the roll's duration spent stopped, so a long hold costs more than a brief one.
 
-    Visibility only ever reduces how much of a small error is charged. A stop in the rotation is easier to see when the aircraft is viewed side-on than from above or below, and easier in front of the judge than high in the box or far to one side. The weighting is also scaled by the amount of rotation flown, so a short rotation counts for less than a full one.
+    Visibility reduces what an error costs, small errors the most. A stop in the rotation is easier to see when the aircraft is viewed side-on than from above or below, and easier in front of the judge than high in the box or far to one side. The weighting is also scaled by the amount of rotation flown, so a short rotation counts for less than a full one.
 
 > The penalty for varying the rate of roll is one (1) point per variation. Any stoppage in the roll that could result its being considered a point roll would zero (0) the figure.
 >
@@ -446,7 +446,7 @@ Checks that the roll does not stop partway. The share of the roll for which the 
 
 `radius`
 
-Checks that each loop is round, with a constant radius throughout. The variation of the radius within the loop, compared with its average, is charged once for the loop. Small errors are discounted when they are hard to see: loops viewed edge-on, high or wide in the box, and part-loops that show less of the shape.
+Checks that each loop is round, with a constant radius throughout. The variation of the radius within the loop, compared with its average, is charged once for the loop. Parts of a loop with the same centre, such as a loop with rolls in it, are judged together as one. Small errors are discounted when they are hard to see: loops viewed edge-on, high or wide in the box, and part-loops that show less of the shape.
 
 ??? note "Details"
 
@@ -454,7 +454,7 @@ Checks that each loop is round, with a constant radius throughout. The variation
 
     FCScore fits a circle to the flown path of the loop in the plane of the loop and measures how much the aircraft's distance from the fitted centre varies, as a fraction of the average radius. A perfectly round loop scores zero, whatever its size, and the more the radius varies the larger the downgrade, charged in proportion rather than in whole points per variation.
 
-    Visibility only ever reduces how much of a small error is charged. Shape errors are easiest to see when the loop is viewed face-on (the judge looking along the loop's axis) and hardest when it is seen edge-on, where distortions are hidden. They are also harder to judge high in the box or far to one side, and the weighting is scaled by how much of a full loop is flown: a complete loop counts fully, a quarter loop about a quarter. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Shape errors are easiest to see when the loop is viewed face-on (the judge looking along the loop's axis) and hardest when it is seen edge-on, where distortions are hidden. They are also harder to judge high in the box or far to one side, and the weighting is scaled by how much of a full loop is flown: a complete loop counts fully, a quarter loop about a quarter. Distances from the centre that are 40% or more off the average are counted in full.
 
 > All radii are to be constant. Each visible variation in the radii in a loop or part loop is to be downgraded by one (1) point. Flight path without any radius (straight line or “flat spot”), is deducted at one point per occurrence.
 >
@@ -476,7 +476,7 @@ Checks that the loop has no straight sections. The share of the loop for which t
 
     FCScore watches the curvature of the flight path through the loop and counts the time during which it is effectively straight, or curving the wrong way. A local radius of about 1000 m or more counts as fully flat and about 500 m or less counts as curved, with values in between counting partly. The downgrade is based on the fraction of the loop's duration that is flat.
 
-    Visibility only ever reduces how much of a small error is charged. These errors are easier to see when the direction from the aircraft towards the centre of the loop lies across the judge's line of sight, and harder when it lies along it. They are also harder to judge high in the box or far to one side, and the weighting is scaled by how much of a full loop is flown: a complete loop counts fully, a quarter loop about a quarter.
+    Visibility reduces what an error costs, small errors the most. These errors are easier to see when the direction from the aircraft towards the centre of the loop lies across the judge's line of sight, and harder when it lies along it. They are also harder to judge high in the box or far to one side, and the weighting is scaled by how much of a full loop is flown: a complete loop counts fully, a quarter loop about a quarter.
 
 > All radii are to be constant. Each visible variation in the radii in a loop or part loop is to be downgraded by one (1) point. Flight path without any radius (straight line or “flat spot”), is deducted at one point per occurrence.
 >
@@ -486,7 +486,7 @@ Checks that the loop has no straight sections. The share of the loop for which t
 
 `curvature`
 
-Checks that the loop keeps a steady rate of turn for its speed. The variation in the loop's curvature, compared with its average, is charged once for the loop. Small errors are discounted when they are hard to see: when the loop is high or wide in the box, when the direction towards the loop centre lies along the line of sight, and for part-loops that show less of the shape.
+Checks that the loop keeps a steady rate of turn for its speed. The variation in the loop's curvature, compared with its average, is charged once for the loop. Parts of a loop with the same centre, such as a loop with rolls in it, are judged together as one. Small errors are discounted when they are hard to see: when the loop is high or wide in the box, when the direction towards the loop centre lies along the line of sight, and for part-loops that show less of the shape.
 
 ??? note "Details"
 
@@ -494,7 +494,7 @@ Checks that the loop keeps a steady rate of turn for its speed. The variation in
 
     FCScore measures the rate of turn divided by the speed of travel (the curvature, which is one over the radius) throughout the loop and calculates how much it varies as a fraction of its average. Because it is based on how quickly the aircraft is turning for its speed, it picks up a tightening or opening of the loop early. The more the curvature varies, the larger the downgrade.
 
-    Visibility only ever reduces how much of a small error is charged. These errors are easier to see when the direction from the aircraft towards the centre of the loop lies across the judge's line of sight, and harder when it lies along it. They are also harder to judge high in the box or far to one side, and the weighting is scaled by how much of a full loop is flown: a complete loop counts fully, a quarter loop about a quarter.
+    Visibility reduces what an error costs, small errors the most. These errors are easier to see when the direction from the aircraft towards the centre of the loop lies across the judge's line of sight, and harder when it lies along it. They are also harder to judge high in the box or far to one side, and the weighting is scaled by how much of a full loop is flown: a complete loop counts fully, a quarter loop about a quarter.
 
 > All radii are to be constant. Each visible variation in the radii in a loop or part loop is to be downgraded by one (1) point. Flight path without any radius (straight line or “flat spot”), is deducted at one point per occurrence.
 >
@@ -508,11 +508,11 @@ Checks that the spin is a true autorotation rather than an aileron-type roll. Ti
 
 ??? note "Details"
 
-    A spin must be an autorotation, which has a visible yaw component. Without it the aircraft is probably in some kind of aileron roll, and if the judge is certain that no autorotation occurred the figure is zeroed.
+    A spin must be an autorotation, which has a visible yaw component. Without it the aircraft is probably in some kind of aileron roll, and if the judge is certain that no autorotation occurred the manoeuvre is zeroed.
 
     FCScore measures the angle between the fuselage axis and the axis the aircraft is rotating about, from 15° after the break to 45° before the end of the rotation. Any period in which it is below 20° looks like a roll about the fuselage rather than an autorotation and is charged, according to how far below the limit it is and how large a share of the spin it covers. The 20° threshold is an FCScore way of detecting autorotation, not a number given in the rules.
 
-    Visibility only ever reduces how much of a small error is charged. The visibility factors are the aircraft's position in the box (errors are harder to judge high in the box or far to one side) and a fixed balancing factor. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Errors are harder to judge high in the box or far to one side. A rotation about the fuselage itself is counted in full.
 
 > The rotation in a spin must be autorotation which can be difficult to discern. A clue to making the judgment on "autorotation or not" is that autorotation will have a visible yaw component to the rotation. Absent this yaw component, it is probable that the aircraft is in some kind of an aileron roll. If a judge is certain that no autorotation occurred, a zero (0) is to be given.
 >
@@ -530,7 +530,7 @@ Checks that the nose drops as the aircraft stalls into the spin. Time spent drop
 
     FCScore measures the nose-down pitch rate from the start of the spin until the first 15° of rotation is complete. Any period below 6° per second is charged, according to how far below it is and how large a share of that window it covers. The 6° per second figure is an FCScore threshold for a definite nose drop, not a number from the rules.
 
-    Visibility only ever reduces how much of a small error is charged. The nose drop is harder to see when the aircraft is directly above the judge, and when it is high in the box or far to one side. A fixed balancing factor also scales the error. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. The nose drop is harder to see when the aircraft is directly above the judge, and when it is high in the box or far to one side. A spin with no nose drop at all is counted in full.
 
 > When the aircraft stalls, the nose will fall and at the same time a wing tip will drop in the direction of the spin initiating autorotation. The fall of the nose and the drop of the wing are to occur simultaneously. Failure to achieve this is to be considered a “late entry” and is to be downgraded.
 >
@@ -548,7 +548,7 @@ Checks that the spin keeps rotating. The share of the spin for which the rotatio
 
     FCScore counts the time in each spin during which the rotation rate in the correct direction is close to zero or reversed. A rate below about 9° per second counts as fully stopped, a rate above about 17° per second counts as rotating, and values in between count partly. The downgrade is based on the fraction of the spin's duration spent stopped.
 
-    Visibility only ever reduces how much of a small error is charged. A stop in the rotation is easier to see when the aircraft is viewed side-on than from above or below, and easier in front of the judge than high in the box or far to one side. The weighting is also scaled by the amount of rotation flown, so a short rotation counts for less than a full one.
+    Visibility reduces what an error costs, small errors the most. A stop in the rotation is easier to see when the aircraft is viewed side-on than from above or below, and easier in front of the judge than high in the box or far to one side. The weighting is also scaled by the amount of rotation flown, so a short rotation counts for less than a full one.
 
 > Note that autorotation must carry to completion. It is common to see a pilot come out of autorotation early and aileron to the finish of the spin. If this occurs a penalty of 0.5 points per 5 degrees is to be applied for the amount of “aileroning” used to complete the required rotation.
 >
@@ -564,7 +564,7 @@ A spin must enter autorotation from the stall. FCScore deducts when a spin takes
 
     A spin begins with the stall break and enters autorotation. FCScore measures the time from the start of the spin to where it has turned 15 degrees about the vertical, and charges the time beyond 1.5 s, scored once at the end of the spin.
 
-    The check also keeps the analysis from handing part of the line before the spin to the spin.
+    The rules do not give a number for how quickly a spin must start to rotate. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.
 
 > When the aircraft stalls, the nose will fall and at the same time a wing tip will drop in the direction of the spin initiating autorotation. The fall of the nose and the drop of the wing are to occur simultaneously. Failure to achieve this is to be considered a “late entry” and is to be downgraded.
 >
@@ -582,7 +582,7 @@ Checks that the flight path is vertical down at the end of the spin. The full pi
 
     FCScore takes the last point of the spin and charges the whole angle between the direction the aircraft is travelling and the template downline in the pitch direction. It is an absolute measure at that point, based on the direction of travel (the flight path). FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > After completion of the prescribed number of turns, the aircraft must stop rotating precisely on the prescribed heading and then a wind corrected vertical down line must be shown.
 >
@@ -604,7 +604,7 @@ Checks that the flight path is not leaning sideways at the end of the spin. The 
 
     FCScore takes the last point of the spin and charges the whole angle between the direction the aircraft is travelling and the template downline in the sideways direction. It is an absolute measure at that point, based on the direction of travel (the flight path). FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, and when the aircraft is high in the box or far off to one side. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, and when the aircraft is high in the box or far off to one side. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > After completion of the prescribed number of turns, the aircraft must stop rotating precisely on the prescribed heading and then a wind corrected vertical down line must be shown.
 >
@@ -626,7 +626,7 @@ Checks that the snap is a true autorotation rather than an axial roll. Time spen
 
     FCScore measures the angle between the fuselage axis and the axis the aircraft is rotating about, from 15° after the start of the rotation to 90° before its end. Any period in which it is below 10° looks like an aileron roll and is charged, according to how far below the limit it is and how large a share of the snap it covers. The threshold is an FCScore way of detecting autorotation, not a number given in the rules.
 
-    Visibility only ever reduces how much of a small error is charged. The visibility factors are the aircraft's position in the box (errors are harder to judge high in the box or far to one side) and a fixed balancing factor. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Errors are harder to judge high in the box or far to one side. A rotation about the fuselage itself is counted in full.
 
 > Autorotation: State of flight in which the aircraft is rolling while also displaced from straight flight (or radius in loops and part loops) in both the pitch and yaw axes.
 >
@@ -648,7 +648,7 @@ Checks that the snap keeps rotating. The share of the snap for which the rotatio
 
     FCScore counts the time in each snap during which the rotation rate in the correct direction is low. A rate below about 30° per second counts as fully stopped, a rate above about 57° per second counts as rotating, and values in between count partly. The downgrade is based on the fraction of the snap's duration spent stopped.
 
-    Visibility only ever reduces how much of a small error is charged. A stop in the rotation is easier to see when the aircraft is viewed side-on than from above or below, and easier in front of the judge than high in the box or far to one side. The weighting is also scaled by the amount of rotation flown, so a short rotation counts for less than a full one.
+    Visibility reduces what an error costs, small errors the most. A stop in the rotation is easier to see when the aircraft is viewed side-on than from above or below, and easier in front of the judge than high in the box or far to one side. The weighting is also scaled by the amount of rotation flown, so a short rotation counts for less than a full one.
 
 > Autorotation, once initiated, must be maintained to the prescribed finish point of the snap roll. Exiting autorotation early and completing the snap with ailerons is a common error. In these cases, a downgrade of 0.5 points for each 5 degrees of rotation remaining at the point the autorotation ends shall apply.
 >
@@ -664,7 +664,7 @@ A snap must break into autorotation at once. FCScore deducts when a snap takes m
 
     A snap roll is a stalled, autorotating roll that begins with an abrupt pitch break. FCScore measures the time from the start of the snap to where it has rotated 15 degrees about the flight path, and charges the time beyond 0.5 s, scored once at the end of the snap.
 
-    The check also keeps the analysis from handing part of the line before the snap to the snap, which would otherwise let the snap's break checks take credit for pitching that happened on the line.
+    The rules do not give a number for how quickly a snap must start to rotate. A judge covers this with common sense, but it has to be described explicitly for a computer, so this check fills the gap.
 
 > Autorotation: State of flight in which the aircraft is rolling while also displaced from straight flight (or radius in loops and part loops) in both the pitch and yaw axes.
 >
@@ -678,11 +678,11 @@ Checks that a positive snap starts with a clear nose-up pitch break. If the nose
 
 ??? note "Details"
 
-    There must be an observable departure in the pitch axis in the required direction of the snap, toward the canopy for a positive snap. If a judge is certain a proper snap was not executed, the figure is zeroed.
+    There must be an observable departure in the pitch axis in the required direction of the snap, toward the canopy for a positive snap. If a judge is certain a proper snap was not executed, the manoeuvre is zeroed.
 
     FCScore looks at the pitch rate over the first 15° of the rotation, counted positive nose up (toward the canopy), and takes its largest value. If that peak never reaches 30° per second the shortfall is charged. A snap that pitches nose down instead has no nose-up peak, so it is charged at least the full shortfall, and more if it pitches nose down throughout. The 30° per second figure is an FCScore threshold for a clear break, not a number from the rules, and only the peak counts.
 
-    Visibility only ever reduces how much of a small error is charged. Pitch rate is easier to see when the aircraft is viewed side-on than when you are looking at its top or underside, and easier in front of the judge than high in the box or far to one side. A fixed balancing factor also scales the error.
+    Visibility reduces what an error costs, small errors the most. Pitch rate is easier to see when the aircraft is viewed side-on than when you are looking at its top or underside, and easier in front of the judge than high in the box or far to one side.
 
 > There must be an observable departure in the pitch axis in the required direction of the snap.
 >
@@ -700,7 +700,7 @@ Checks that a negative snap starts with a clear nose-down pitch break. If the no
 
     FCScore looks at the pitch rate over the first 15° of the rotation, counted positive nose down (toward the wheels), and takes its largest value. If that peak never reaches 30° per second the shortfall is charged, and a snap that pitches nose up instead is charged at least the full shortfall, more if it pitches nose up throughout. The threshold is an FCScore value for a clear break, not a number from the rules.
 
-    Visibility only ever reduces how much of a small error is charged. Pitch rate is easier to see when the aircraft is viewed side-on than when you are looking at its top or underside, and easier in front of the judge than high in the box or far to one side. A fixed balancing factor also scales the error.
+    Visibility reduces what an error costs, small errors the most. Pitch rate is easier to see when the aircraft is viewed side-on than when you are looking at its top or underside, and easier in front of the judge than high in the box or far to one side.
 
 > There must be an observable departure in the pitch axis in the required direction of the snap.
 >
@@ -718,7 +718,7 @@ Checks that the snap does not leave the flight path pointing differently in pitc
 
     FCScore compares the flight path direction with the template at the first and last points of the snap, in the pitch direction, and charges any increase in the absolute error between them. A snap that leaves the path closer to the template than it started is free, and an error present before the snap is not charged again. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > Immediately upon completion of autorotation, the aircraft must be realigned with the prescribed line of flight. … Any such misaligned flight path shall be downgraded at 0.5 for each 5 degrees of angular error from the prescribed line of flight in pitch, roll and yaw.
 >
@@ -736,7 +736,7 @@ Checks that the snap does not leave the flight path pointing differently sideway
 
     FCScore compares the flight path direction with the template at the first and last points of the snap, in the sideways direction, and charges any increase in the absolute error between them. A snap that leaves the path closer to the template than it started is free, and an error present before the snap is not charged again. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > Immediately upon completion of autorotation, the aircraft must be realigned with the prescribed line of flight. … Any such misaligned flight path shall be downgraded at 0.5 for each 5 degrees of angular error from the prescribed line of flight in pitch, roll and yaw.
 >
@@ -746,15 +746,15 @@ Checks that the snap does not leave the flight path pointing differently sideway
 
 `width`
 
-Checks that the aircraft pivots near its centre of gravity at the top of a stall turn. The sideways travel in the direction of the turn beyond an allowance is charged, ignoring downwind drift. Small errors are discounted when hard to see: along the judge's line of sight, or when the aircraft is high or wide in the box.
+Checks that the aircraft pivots near its centre of gravity at the top of a stall turn. The sideways travel in the direction of the turn beyond 20 m is charged, ignoring downwind drift. Small errors are discounted when hard to see: along the judge's line of sight, or when the aircraft is high or wide in the box.
 
 ??? note "Details"
 
     The aircraft must pivot around an axis no further from its centre of gravity than its wingtip, half a wingspan, and each additional half wingspan costs one point. No deduction is made for wind drift during the pivot, when the aircraft is stalled or nearly stalled.
 
-    FCScore measures how far the aircraft's centre of gravity moves sideways in the direction of the turn from the start of the stall turn, with movement from drifting downwind removed but upwind drift left in. The largest width beyond a fixed allowance is charged once. FCScore uses a fixed distance rather than your wingspan, so it approximates the wingspan-based rule, and it charges smoothly rather than in half-wingspan steps.
+    FCScore measures how far the aircraft's centre of gravity moves sideways in the direction of the turn from the start of the stall turn, with movement from drifting downwind removed but upwind drift left in. The largest width beyond 20 m is charged once, at one point for every 5 m. FCScore uses a fixed distance rather than your wingspan.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight than across it, and when the aircraft is high in the box or far off to one side. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight than across it, and when the aircraft is high in the box or far off to one side. Errors of 50 m or more beyond the allowance are counted in full.
 
     The results plot shows the sideways distance moved in metres with the allowance as a dashed line. The judged line follows the measurement up to the allowance and, beyond it, shows the visibility-reduced width that is charged.
 
@@ -770,15 +770,15 @@ Checks that the aircraft pivots near its centre of gravity at the top of a stall
 
 `height`
 
-Checks that the aircraft does not lose height through the pivot of a stall turn. How far below its highest point the aircraft is at the start and end of the stall turn, beyond an allowance, is charged. Small errors are discounted when hard to see: along the judge's line of sight, or when the aircraft is high or wide in the box.
+Checks that the aircraft does not lose height through the pivot of a stall turn. How far below its highest point the aircraft is at the start and end of the stall turn, beyond 20 m, is charged. Small errors are discounted when hard to see: along the judge's line of sight, or when the aircraft is high or wide in the box.
 
 ??? note "Details"
 
-    The aircraft should stop, then pivot, without a distinctive backward slide before the pivot starts, which zeroes the figure. A pivot away from the centre of gravity costs one point per half wingspan.
+    The aircraft should stop, then pivot, without a distinctive backward slide before the pivot starts, which zeroes the manoeuvre. A pivot away from the centre of gravity costs one point per half wingspan.
 
-    FCScore measures how far below the highest point of the stall turn the aircraft is at the first and last points of the stall turn element, and charges any height lost beyond a fixed allowance. A slide back before the pivot or a drop through it shows up here. FCScore uses a fixed distance and charges a graded downgrade rather than the hard zero given in the rules for a distinct backward slide.
+    FCScore measures how far below the highest point of the stall turn the aircraft is at the first and last points of the stall turn element, and charges any height lost beyond 20 m, at one point for every 5 m. A slide back before the pivot or a drop through it shows up here. FCScore uses a fixed distance and charges a graded downgrade rather than the hard zero given in the rules for a distinct backward slide.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight than across it, and when the aircraft is high in the box or far off to one side. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight than across it, and when the aircraft is high in the box or far off to one side. Errors of 50 m or more beyond the allowance are counted in full.
 
     The results plot shows how far the aircraft is below its highest point, in metres, with the allowance as dashed lines. The judged line follows the measurement inside the allowance and, beyond it, shows the visibility-reduced height loss that is charged.
 
@@ -802,7 +802,7 @@ Checks that the downline after a stall turn is truly vertical in pitch. The full
 
     FCScore takes the last point of the line that follows the stall turn and charges the whole pitch angle between the fuselage and the template. It is an absolute measure at the end of the line. The IMAC guide judges the lines on flight path, whereas this downgrade looks at the nose attitude. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > During the pivot, the wings must remain in the vertical geometric plane as dictated by the ARESTI. This alignment must be maintained throughout the pivot, and the aircraft’s attitude at the beginning and the ending of the pivot must be absolutely vertical. During the pivot there must be no deviation in pitch or roll. Any pitch and roll deviation observed during the pivot shall be downgraded at 0.5 points for each 5 degrees of deviation.
 >
@@ -826,7 +826,7 @@ Checks that the aircraft does not lean sideways during a tailslide. Only growth 
 
     Because every separate increase is charged, small wobbles add up with time, so the same flying in a bigger manoeuvre, which takes longer at the same speed, would collect more of them. To keep the size of the manoeuvre from counting against the pilot, this downgrade is multiplied by (reference duration / flown duration) to the power 0.75, limited to between 0.7 and 1.4. The reference duration is the time the manoeuvre takes at the size in its definition, without the entry and exit lines, and the flown duration is the same span in the flight, so a manoeuvre flown about 10% bigger is charged about 7% less for each error.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, and when the aircraft is high in the box or far off to one side. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, and when the aircraft is high in the box or far off to one side. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All lines and arcs flown in the maneuver are to be wind corrected and correctly aligned within the airspace as described in sections 5.3, 7.1 and 7.2. Observed alignment deviations receive a deduction of 0.5 points for each 5 degrees of deviation.
 >
@@ -844,7 +844,7 @@ Checks that the aircraft finishes the tailslide pointing vertically down in pitc
 
     FCScore takes the last point of the tailslide and charges the whole pitch angle between the fuselage and the template. It is an absolute measure at that point, so a swing past the vertical that has settled by then is not charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > After performing the Tail Slide at the peak of the maneuver, the aircraft must establish a visible vertical down line. If this line is omitted, a downgrade of one (1) point is to be applied.
 >
@@ -866,7 +866,7 @@ Checks that the aircraft comes to a stop at the top of the vertical line before 
 
     FCScore takes the last point of the line before the tailslide and charges the absolute vertical speed there. A larger speed means the aircraft was still climbing, or already falling, instead of being stopped. The downgrade scale is an FCScore value; the rules do not set a speed limit.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight than across it, and when the aircraft is high in the box or far off to one side. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight than across it, and when the aircraft is high in the box or far off to one side. A fixed balancing factor also scales the error. Speeds of 2 m/s or more are counted in full.
 
 > In summary, the aircraft shall make a smooth and steady transition up to vertical flight, and the aircraft shall come to a complete stop in this attitude.
 >
@@ -880,11 +880,11 @@ Checks that the aircraft slides backwards a visible distance. A slide shorter th
 
 ??? note "Details"
 
-    At the point when the aircraft stops climbing it must slide backwards a visible amount in the vertical plane; if there is no visible backward slide the whole figure is zeroed.
+    At the point when the aircraft stops climbing it must slide backwards a visible amount in the vertical plane; if there is no visible backward slide the whole manoeuvre is zeroed.
 
-    FCScore adds up the distance travelled backwards through the tailslide and charges any shortfall below 1 m. FCScore uses a fixed distance for 'visible' and charges a graded downgrade rather than the zero given in the rules.
+    FCScore adds up the distance travelled backwards through the tailslide and charges any shortfall below 1 m. FCScore uses a fixed distance for 'visible' and charges up to about one point rather than the zero given in the rules.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight than across it, and when the aircraft is high in the box or far off to one side. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight than across it, and when the aircraft is high in the box or far off to one side.
 
 > At the point when the aircraft stops climbing, it must slide backwards a visible amount in the vertical plane.
 >
@@ -898,15 +898,15 @@ Checks that the aircraft slides backwards a visible distance. A slide shorter th
 
 `seqstart_entry_track_z`
 
-Checks the heading before the first figure. The error at the start of the window, just before the figure, is charged in full. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
+Checks the heading before the first manoeuvre. The error at the start of the window, just before the manoeuvre, is charged in full. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
 
 ??? note "Details"
 
-    The first figure of a sequence begins as the aircraft leaves wings-level horizontal flight, and every figure begins on a definite horizontal line. Nothing is judged before the first figure, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the figure on a level, aligned path and does not dive, climb or bank into it.
+    The first manoeuvre of a sequence begins as the aircraft leaves wings-level horizontal flight, and every manoeuvre begins on a definite horizontal line. Nothing is judged before the first manoeuvre, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the manoeuvre on a level, aligned path and does not dive, climb or bank into it.
 
-    FCScore takes the sample two seconds before the start of the first element of the figure and charges the whole heading (yaw) angle between the direction of travel and the template. It is an absolute measure because nothing earlier has been charged. The window length is a tuning setting (two seconds by default). FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore takes the sample two seconds before the start of the first element of the manoeuvre and charges the whole heading (yaw) angle between the direction of travel and the template. It is an absolute measure because nothing earlier has been charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -920,15 +920,15 @@ Checks the heading before the first figure. The error at the start of the window
 
 `seqstart_track_z`
 
-Checks the heading stays correct before the first figure. Only growth in the error over the window next to the figure is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
+Checks the heading stays correct before the first manoeuvre. Only growth in the error over the window next to the manoeuvre is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
 
 ??? note "Details"
 
-    The first figure of a sequence begins as the aircraft leaves wings-level horizontal flight, and every figure begins on a definite horizontal line. Nothing is judged before the first figure, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the figure on a level, aligned path and does not dive, climb or bank into it.
+    The first manoeuvre of a sequence begins as the aircraft leaves wings-level horizontal flight, and every manoeuvre begins on a definite horizontal line. Nothing is judged before the first manoeuvre, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the manoeuvre on a level, aligned path and does not dive, climb or bank into it.
 
-    FCScore measures the heading (yaw) angle between the direction of travel and the template over the last two seconds of the line before the figure and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at that point, not again here. The window ends where the figure starts and moves with it, so the error cannot be moved out of the score by placing the start of the figure later. The window length is a tuning setting (two seconds by default). FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore measures the heading (yaw) angle between the direction of travel and the template over the last two seconds of the line before the manoeuvre and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at that point, not again here. The window ends where the manoeuvre starts and moves with it, so the error cannot be moved out of the score by placing the start of the manoeuvre later. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -942,15 +942,15 @@ Checks the heading stays correct before the first figure. Only growth in the err
 
 `seqstart_entry_track_y`
 
-Checks the pitch before the first figure. The error at the start of the window, just before the figure, is charged in full. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
+Checks the pitch before the first manoeuvre. The error at the start of the window, just before the manoeuvre, is charged in full. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
 
 ??? note "Details"
 
-    The first figure of a sequence begins as the aircraft leaves wings-level horizontal flight, and every figure begins on a definite horizontal line. Nothing is judged before the first figure, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the figure on a level, aligned path and does not dive, climb or bank into it.
+    The first manoeuvre of a sequence begins as the aircraft leaves wings-level horizontal flight, and every manoeuvre begins on a definite horizontal line. Nothing is judged before the first manoeuvre, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the manoeuvre on a level, aligned path and does not dive, climb or bank into it.
 
-    FCScore takes the sample two seconds before the start of the first element of the figure and charges the whole pitch angle between the direction of travel and the template. It is an absolute measure because nothing earlier has been charged. The window length is a tuning setting (two seconds by default). FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore takes the sample two seconds before the start of the first element of the manoeuvre and charges the whole pitch angle between the direction of travel and the template. It is an absolute measure because nothing earlier has been charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -964,15 +964,15 @@ Checks the pitch before the first figure. The error at the start of the window, 
 
 `seqstart_track_y`
 
-Checks the pitch stays correct before the first figure. Only growth in the error over the window next to the figure is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
+Checks the pitch stays correct before the first manoeuvre. Only growth in the error over the window next to the manoeuvre is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
 
 ??? note "Details"
 
-    The first figure of a sequence begins as the aircraft leaves wings-level horizontal flight, and every figure begins on a definite horizontal line. Nothing is judged before the first figure, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the figure on a level, aligned path and does not dive, climb or bank into it.
+    The first manoeuvre of a sequence begins as the aircraft leaves wings-level horizontal flight, and every manoeuvre begins on a definite horizontal line. Nothing is judged before the first manoeuvre, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the manoeuvre on a level, aligned path and does not dive, climb or bank into it.
 
-    FCScore measures the pitch angle between the direction of travel and the template over the last two seconds of the line before the figure and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at that point, not again here. The window ends where the figure starts and moves with it, so the error cannot be moved out of the score by placing the start of the figure later. The window length is a tuning setting (two seconds by default). FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore measures the pitch angle between the direction of travel and the template over the last two seconds of the line before the manoeuvre and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at that point, not again here. The window ends where the manoeuvre starts and moves with it, so the error cannot be moved out of the score by placing the start of the manoeuvre later. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -986,15 +986,15 @@ Checks the pitch stays correct before the first figure. Only growth in the error
 
 `seqstart_entry_roll_angle`
 
-Checks the roll angle before the first figure. The error at the start of the window, just before the figure, is charged in full. Small errors are discounted when they are hard to see: when you are looking at the top or underside of the aircraft, when it is high or wide in the box, or at awkward bank angles.
+Checks the roll angle before the first manoeuvre. The error at the start of the window, just before the manoeuvre, is charged in full. Small errors are discounted when they are hard to see: when you are looking at the top or underside of the aircraft, when it is high or wide in the box, or at awkward bank angles.
 
 ??? note "Details"
 
-    The first figure of a sequence begins as the aircraft leaves wings-level horizontal flight, and every figure begins on a definite horizontal line. Nothing is judged before the first figure, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the figure on a level, aligned path and does not dive, climb or bank into it.
+    The first manoeuvre of a sequence begins as the aircraft leaves wings-level horizontal flight, and every manoeuvre begins on a definite horizontal line. Nothing is judged before the first manoeuvre, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the manoeuvre on a level, aligned path and does not dive, climb or bank into it.
 
-    FCScore takes the sample two seconds before the start of the first element of the figure and charges the whole difference between the aircraft's roll angle and the template attitude. It is an absolute measure because nothing earlier has been charged. The window length is a tuning setting (two seconds by default). FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore takes the sample two seconds before the start of the first element of the manoeuvre and charges the whole difference between the aircraft's roll angle and the template attitude. It is an absolute measure because nothing earlier has been charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -1012,15 +1012,15 @@ Checks the roll angle before the first figure. The error at the start of the win
 
 `seqstart_roll_angle`
 
-Checks the roll angle stays correct before the first figure. Only growth in the error over the window next to the figure is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: when you are looking at the top or underside of the aircraft, when it is high or wide in the box, or at awkward bank angles.
+Checks the roll angle stays correct before the first manoeuvre. Only growth in the error over the window next to the manoeuvre is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: when you are looking at the top or underside of the aircraft, when it is high or wide in the box, or at awkward bank angles.
 
 ??? note "Details"
 
-    The first figure of a sequence begins as the aircraft leaves wings-level horizontal flight, and every figure begins on a definite horizontal line. Nothing is judged before the first figure, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the figure on a level, aligned path and does not dive, climb or bank into it.
+    The first manoeuvre of a sequence begins as the aircraft leaves wings-level horizontal flight, and every manoeuvre begins on a definite horizontal line. Nothing is judged before the first manoeuvre, so FCScore looks at the last two seconds of the line before it, to make sure the aircraft enters the manoeuvre on a level, aligned path and does not dive, climb or bank into it.
 
-    FCScore measures the difference between the aircraft's roll angle and the template attitude over the last two seconds of the line before the figure and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at that point, not again here. The window ends where the figure starts and moves with it, so the error cannot be moved out of the score by placing the start of the figure later. The window length is a tuning setting (two seconds by default). FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore measures the difference between the aircraft's roll angle and the template attitude over the last two seconds of the line before the manoeuvre and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at that point, not again here. The window ends where the manoeuvre starts and moves with it, so the error cannot be moved out of the score by placing the start of the manoeuvre later. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -1038,15 +1038,15 @@ Checks the roll angle stays correct before the first figure. Only growth in the 
 
 `seqend_exit_track_z`
 
-Checks the heading after the last figure. The error at the end of the figure is charged in full. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
+Checks the heading after the last manoeuvre. The error at the end of the manoeuvre is charged in full. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
 
 ??? note "Details"
 
-    The last figure of a sequence ends when the aircraft returns to wings-level horizontal flight, and every figure ends on a definite horizontal line. Nothing is judged after the last figure, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the figure level and aligned and does not overshoot, dive, climb or bank away from it.
+    The last manoeuvre of a sequence ends when the aircraft returns to wings-level horizontal flight, and every manoeuvre ends on a definite horizontal line. Nothing is judged after the last manoeuvre, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the manoeuvre level and aligned and does not overshoot, dive, climb or bank away from it.
 
-    FCScore takes the last point of the figure, the start of the exit line, and charges the whole heading (yaw) angle between the direction of travel and the template. It is an absolute measure because nothing earlier has been charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore takes the last point of the manoeuvre, the start of the exit line, and charges the whole heading (yaw) angle between the direction of travel and the template. It is an absolute measure because nothing earlier has been charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -1060,15 +1060,15 @@ Checks the heading after the last figure. The error at the end of the figure is 
 
 `seqend_track_z`
 
-Checks the heading stays correct after the last figure. Only growth in the error over the window next to the figure is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
+Checks the heading stays correct after the last manoeuvre. Only growth in the error over the window next to the manoeuvre is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
 
 ??? note "Details"
 
-    The last figure of a sequence ends when the aircraft returns to wings-level horizontal flight, and every figure ends on a definite horizontal line. Nothing is judged after the last figure, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the figure level and aligned and does not overshoot, dive, climb or bank away from it.
+    The last manoeuvre of a sequence ends when the aircraft returns to wings-level horizontal flight, and every manoeuvre ends on a definite horizontal line. Nothing is judged after the last manoeuvre, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the manoeuvre level and aligned and does not overshoot, dive, climb or bank away from it.
 
-    FCScore measures the heading (yaw) angle between the direction of travel and the template over the first two seconds of the line after the figure and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at the end of the figure, not again here. The window starts where the figure ends and moves with it, so an overshoot cannot be moved out of the score by ending the figure earlier. The window length is a tuning setting (two seconds by default). FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore measures the heading (yaw) angle between the direction of travel and the template over the first two seconds of the line after the manoeuvre and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at the end of the manoeuvre, not again here. The window starts where the manoeuvre ends and moves with it, so an overshoot cannot be moved out of the score by ending the manoeuvre earlier. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -1082,15 +1082,15 @@ Checks the heading stays correct after the last figure. Only growth in the error
 
 `seqend_exit_track_y`
 
-Checks the pitch after the last figure. The error at the end of the figure is charged in full. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
+Checks the pitch after the last manoeuvre. The error at the end of the manoeuvre is charged in full. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
 
 ??? note "Details"
 
-    The last figure of a sequence ends when the aircraft returns to wings-level horizontal flight, and every figure ends on a definite horizontal line. Nothing is judged after the last figure, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the figure level and aligned and does not overshoot, dive, climb or bank away from it.
+    The last manoeuvre of a sequence ends when the aircraft returns to wings-level horizontal flight, and every manoeuvre ends on a definite horizontal line. Nothing is judged after the last manoeuvre, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the manoeuvre level and aligned and does not overshoot, dive, climb or bank away from it.
 
-    FCScore takes the last point of the figure, the start of the exit line, and charges the whole pitch angle between the direction of travel and the template. It is an absolute measure because nothing earlier has been charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore takes the last point of the manoeuvre, the start of the exit line, and charges the whole pitch angle between the direction of travel and the template. It is an absolute measure because nothing earlier has been charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -1104,15 +1104,15 @@ Checks the pitch after the last figure. The error at the end of the figure is ch
 
 `seqend_track_y`
 
-Checks the pitch stays correct after the last figure. Only growth in the error over the window next to the figure is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
+Checks the pitch stays correct after the last manoeuvre. Only growth in the error over the window next to the manoeuvre is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: along the judge's line of sight, high or wide in the box, or on awkward line angles.
 
 ??? note "Details"
 
-    The last figure of a sequence ends when the aircraft returns to wings-level horizontal flight, and every figure ends on a definite horizontal line. Nothing is judged after the last figure, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the figure level and aligned and does not overshoot, dive, climb or bank away from it.
+    The last manoeuvre of a sequence ends when the aircraft returns to wings-level horizontal flight, and every manoeuvre ends on a definite horizontal line. Nothing is judged after the last manoeuvre, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the manoeuvre level and aligned and does not overshoot, dive, climb or bank away from it.
 
-    FCScore measures the pitch angle between the direction of travel and the template over the first two seconds of the line after the figure and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at the end of the figure, not again here. The window starts where the figure ends and moves with it, so an overshoot cannot be moved out of the score by ending the figure earlier. The window length is a tuning setting (two seconds by default). FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore measures the pitch angle between the direction of travel and the template over the first two seconds of the line after the manoeuvre and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at the end of the manoeuvre, not again here. The window starts where the manoeuvre ends and moves with it, so an overshoot cannot be moved out of the score by ending the manoeuvre earlier. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. An error is harder to see when it lies along the judge's line of sight (the aircraft moving or pointing towards or away from the judge) than when it lies across it, when the aircraft is high in the box or far off to one side, and when the correct line is at an angle that is hard to picture: horizontal and vertical lines are the easiest to judge, 45° lines are harder and the angles in between are hardest. A fixed balancing factor also scales these errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -1126,15 +1126,15 @@ Checks the pitch stays correct after the last figure. Only growth in the error o
 
 `seqend_exit_roll_angle`
 
-Checks the roll angle after the last figure. The error at the end of the figure is charged in full. Small errors are discounted when they are hard to see: when you are looking at the top or underside of the aircraft, when it is high or wide in the box, or at awkward bank angles.
+Checks the roll angle after the last manoeuvre. The error at the end of the manoeuvre is charged in full. Small errors are discounted when they are hard to see: when you are looking at the top or underside of the aircraft, when it is high or wide in the box, or at awkward bank angles.
 
 ??? note "Details"
 
-    The last figure of a sequence ends when the aircraft returns to wings-level horizontal flight, and every figure ends on a definite horizontal line. Nothing is judged after the last figure, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the figure level and aligned and does not overshoot, dive, climb or bank away from it.
+    The last manoeuvre of a sequence ends when the aircraft returns to wings-level horizontal flight, and every manoeuvre ends on a definite horizontal line. Nothing is judged after the last manoeuvre, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the manoeuvre level and aligned and does not overshoot, dive, climb or bank away from it.
 
-    FCScore takes the last point of the figure, the start of the exit line, and charges the whole difference between the aircraft's roll angle and the template attitude. It is an absolute measure because nothing earlier has been charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore takes the last point of the manoeuvre, the start of the exit line, and charges the whole difference between the aircraft's roll angle and the template attitude. It is an absolute measure because nothing earlier has been charged. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -1152,15 +1152,15 @@ Checks the roll angle after the last figure. The error at the end of the figure 
 
 `seqend_roll_angle`
 
-Checks the roll angle stays correct after the last figure. Only growth in the error over the window next to the figure is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: when you are looking at the top or underside of the aircraft, when it is high or wide in the box, or at awkward bank angles.
+Checks the roll angle stays correct after the last manoeuvre. Only growth in the error over the window next to the manoeuvre is charged, so a correction back towards the template is free. Small errors are discounted when they are hard to see: when you are looking at the top or underside of the aircraft, when it is high or wide in the box, or at awkward bank angles.
 
 ??? note "Details"
 
-    The last figure of a sequence ends when the aircraft returns to wings-level horizontal flight, and every figure ends on a definite horizontal line. Nothing is judged after the last figure, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the figure level and aligned and does not overshoot, dive, climb or bank away from it.
+    The last manoeuvre of a sequence ends when the aircraft returns to wings-level horizontal flight, and every manoeuvre ends on a definite horizontal line. Nothing is judged after the last manoeuvre, so FCScore looks at the first two seconds of the line after it, to make sure the aircraft leaves the manoeuvre level and aligned and does not overshoot, dive, climb or bank away from it.
 
-    FCScore measures the difference between the aircraft's roll angle and the template attitude over the first two seconds of the line after the figure and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at the end of the figure, not again here. The window starts where the figure ends and moves with it, so an overshoot cannot be moved out of the score by ending the figure earlier. The window length is a tuning setting (two seconds by default). FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.
+    FCScore measures the difference between the aircraft's roll angle and the template attitude over the first two seconds of the line after the manoeuvre and charges each increase in the absolute error; a decrease is free. An error already present at the start of the window is charged by the matching check at the end of the manoeuvre, not again here. The window starts where the manoeuvre ends and moves with it, so an overshoot cannot be moved out of the score by ending the manoeuvre earlier. FCScore's scale is calibrated to roughly one point per 10° of error, in line with the IMAC rule of 0.5 point for each 5°.
 
-    Visibility only ever reduces how much of a small error is charged. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Large errors are counted in full.
+    Visibility reduces what an error costs, small errors the most. Roll errors are easiest to see when the aircraft is viewed side-on and hardest when you are looking at its top or underside. They are also harder to judge when the aircraft is high in the box or far to one side, and when the bank angle or the line is awkward to picture: wings level, knife-edge and inverted are the easiest references, with the angles in between the hardest. A fixed balancing factor, smaller than for flight path errors, further reduces small roll errors. Errors of 90° or more are counted in full.
 
 > All figures begin and end on definite horizontal lines, and both must be present in order to earn a good grade.
 >
@@ -1180,15 +1180,15 @@ Checks the roll angle stays correct after the last figure. Only growth in the er
 
 `top`
 
-Checks that the figure stays inside the top of the box. The distance outside, averaged over the duration of the figure, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this figure: it is added to the sequence's Airspace Control score.
+Checks that the manoeuvre stays inside the top of the box. The distance outside, averaged over the duration of the manoeuvre, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this manoeuvre: it is added to the sequence's Airspace Control score.
 
 ??? note "Details"
 
-    Judges give an overall Airspace Control score for placing the figures so that they can be optimally judged at all times, with a tight footprint. Flying so far away that the aircraft is difficult to judge scores poorly.
+    Judges give an overall Airspace Control score for placing the manoeuvres so that they can be optimally judged at all times, with a tight footprint. Flying so far away that the aircraft is difficult to judge scores poorly.
 
-    FCScore measures how far the aircraft is outside the top of the box over the whole figure. Each stretch outside is charged in proportion to how far out it is and for how much of the figure's duration; the floor is charged on a steeper scale. The IMAC guide does not define the dimensions of the box or give a per-figure downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this figure's score. FCScore adds up the box deductions of all the figures of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the figure instead.
+    FCScore measures how far the aircraft is outside the top of the box over the whole manoeuvre. Each stretch outside is charged in proportion to how far out it is and for how much of the manoeuvre's duration; the floor is charged on a steeper scale. The IMAC guide does not define the dimensions of the box or give a per-manoeuvre downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this manoeuvre's score. FCScore adds up the box deductions of all the manoeuvres of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the manoeuvre instead.
 
-    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Large excursions are counted in full.
+    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Excursions of 300 m or more are counted in full.
 
 > The highest standard for Airspace Control will be the pilot that exhibits a significant ability to control the location of the aircraft inside the airspace, relative to the judges, which results in a tight footprint and has the aircraft such that it can be optimally judged at all times.
 >
@@ -1198,15 +1198,15 @@ Checks that the figure stays inside the top of the box. The distance outside, av
 
 `right`
 
-Checks that the figure stays inside the right boundary of the box. The distance outside, averaged over the duration of the figure, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this figure: it is added to the sequence's Airspace Control score.
+Checks that the manoeuvre stays inside the right boundary of the box. The distance outside, averaged over the duration of the manoeuvre, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this manoeuvre: it is added to the sequence's Airspace Control score.
 
 ??? note "Details"
 
-    Judges give an overall Airspace Control score for placing the figures so that they can be optimally judged at all times, with a tight footprint. Flying so far away that the aircraft is difficult to judge scores poorly.
+    Judges give an overall Airspace Control score for placing the manoeuvres so that they can be optimally judged at all times, with a tight footprint. Flying so far away that the aircraft is difficult to judge scores poorly.
 
-    FCScore measures how far the aircraft is outside the right boundary of the box over the whole figure. Each stretch outside is charged in proportion to how far out it is and for how much of the figure's duration; the floor is charged on a steeper scale. The IMAC guide does not define the dimensions of the box or give a per-figure downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this figure's score. FCScore adds up the box deductions of all the figures of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the figure instead.
+    FCScore measures how far the aircraft is outside the right boundary of the box over the whole manoeuvre. Each stretch outside is charged in proportion to how far out it is and for how much of the manoeuvre's duration; the floor is charged on a steeper scale. The IMAC guide does not define the dimensions of the box or give a per-manoeuvre downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this manoeuvre's score. FCScore adds up the box deductions of all the manoeuvres of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the manoeuvre instead.
 
-    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Large excursions are counted in full.
+    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Excursions of 300 m or more are counted in full.
 
 > The highest standard for Airspace Control will be the pilot that exhibits a significant ability to control the location of the aircraft inside the airspace, relative to the judges, which results in a tight footprint and has the aircraft such that it can be optimally judged at all times.
 >
@@ -1216,15 +1216,15 @@ Checks that the figure stays inside the right boundary of the box. The distance 
 
 `left`
 
-Checks that the figure stays inside the left boundary of the box. The distance outside, averaged over the duration of the figure, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this figure: it is added to the sequence's Airspace Control score.
+Checks that the manoeuvre stays inside the left boundary of the box. The distance outside, averaged over the duration of the manoeuvre, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this manoeuvre: it is added to the sequence's Airspace Control score.
 
 ??? note "Details"
 
-    Judges give an overall Airspace Control score for placing the figures so that they can be optimally judged at all times, with a tight footprint. Flying so far away that the aircraft is difficult to judge scores poorly.
+    Judges give an overall Airspace Control score for placing the manoeuvres so that they can be optimally judged at all times, with a tight footprint. Flying so far away that the aircraft is difficult to judge scores poorly.
 
-    FCScore measures how far the aircraft is outside the left boundary of the box over the whole figure. Each stretch outside is charged in proportion to how far out it is and for how much of the figure's duration; the floor is charged on a steeper scale. The IMAC guide does not define the dimensions of the box or give a per-figure downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this figure's score. FCScore adds up the box deductions of all the figures of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the figure instead.
+    FCScore measures how far the aircraft is outside the left boundary of the box over the whole manoeuvre. Each stretch outside is charged in proportion to how far out it is and for how much of the manoeuvre's duration; the floor is charged on a steeper scale. The IMAC guide does not define the dimensions of the box or give a per-manoeuvre downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this manoeuvre's score. FCScore adds up the box deductions of all the manoeuvres of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the manoeuvre instead.
 
-    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Large excursions are counted in full.
+    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Excursions of 300 m or more are counted in full.
 
 > The highest standard for Airspace Control will be the pilot that exhibits a significant ability to control the location of the aircraft inside the airspace, relative to the judges, which results in a tight footprint and has the aircraft such that it can be optimally judged at all times.
 >
@@ -1234,15 +1234,15 @@ Checks that the figure stays inside the left boundary of the box. The distance o
 
 `back`
 
-Checks that the figure stays inside the back boundary of the box. The distance outside, averaged over the duration of the figure, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this figure: it is added to the sequence's Airspace Control score.
+Checks that the manoeuvre stays inside the back boundary of the box. The distance outside, averaged over the duration of the manoeuvre, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this manoeuvre: it is added to the sequence's Airspace Control score.
 
 ??? note "Details"
 
-    Judges give an overall Airspace Control score for placing the figures so that they can be optimally judged at all times, with a tight footprint. Flying so far away that the aircraft is difficult to judge scores poorly.
+    Judges give an overall Airspace Control score for placing the manoeuvres so that they can be optimally judged at all times, with a tight footprint. Flying so far away that the aircraft is difficult to judge scores poorly.
 
-    FCScore measures how far the aircraft is outside the back boundary of the box over the whole figure. Each stretch outside is charged in proportion to how far out it is and for how much of the figure's duration; the floor is charged on a steeper scale. The IMAC guide does not define the dimensions of the box or give a per-figure downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this figure's score. FCScore adds up the box deductions of all the figures of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the figure instead.
+    FCScore measures how far the aircraft is outside the back boundary of the box over the whole manoeuvre. Each stretch outside is charged in proportion to how far out it is and for how much of the manoeuvre's duration; the floor is charged on a steeper scale. The IMAC guide does not define the dimensions of the box or give a per-manoeuvre downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this manoeuvre's score. FCScore adds up the box deductions of all the manoeuvres of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the manoeuvre instead.
 
-    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Large excursions are counted in full.
+    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Excursions of 300 m or more are counted in full.
 
     The results plot shows the distance from the judge with the back boundary as a dashed line. The judged line follows the measurement inside the boundary and, beyond it, shows the visibility-reduced distance that is charged.
 
@@ -1254,15 +1254,15 @@ Checks that the figure stays inside the back boundary of the box. The distance o
 
 `front`
 
-Checks that the figure stays behind the front boundary of the box, which is placed at the deadline. The distance in front of the boundary, averaged over the duration of the figure, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this figure: it is added to the sequence's Airspace Control score.
+Checks that the manoeuvre stays behind the front boundary of the box, which is placed at the deadline. The distance in front of the boundary, averaged over the duration of the manoeuvre, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this manoeuvre: it is added to the sequence's Airspace Control score.
 
 ??? note "Details"
 
     The deadline is 100 feet (30.5 m) in front of the contestant, and any maneuver where the aircraft completely or partially crosses it is zeroed for safety reasons.
 
-    FCScore measures how far the aircraft is in front of the front boundary of the box over the whole figure. Each stretch in front is charged in proportion to how far in front it is and for how much of the figure's duration. The rules zero a figure that crosses the deadline, whereas FCScore charges a graded downgrade, so it is only an estimate of the severity. The IMAC guide does not define the dimensions of the box or give a per-figure downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this figure's score. FCScore adds up the box deductions of all the figures of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the figure instead.
+    FCScore measures how far the aircraft is in front of the front boundary of the box over the whole manoeuvre. Each stretch in front is charged in proportion to how far in front it is and for how much of the manoeuvre's duration. The rules zero a manoeuvre that crosses the deadline, whereas FCScore charges a graded downgrade, so it is only an estimate of the severity. The IMAC guide does not define the dimensions of the box or give a per-manoeuvre downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this manoeuvre's score. FCScore adds up the box deductions of all the manoeuvres of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the manoeuvre instead.
 
-    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Large excursions are counted in full.
+    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Excursions of 300 m or more are counted in full.
 
     The results plot shows the distance from the judge with the front boundary as a dashed line. The judged line follows the measurement inside the boundary and, beyond it, shows the visibility-reduced distance that is charged.
 
@@ -1278,15 +1278,15 @@ Checks that the figure stays behind the front boundary of the box, which is plac
 
 `btm`
 
-Checks that the figure stays inside the floor of the box. The distance outside, averaged over the duration of the figure, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this figure: it is added to the sequence's Airspace Control score.
+Checks that the manoeuvre stays inside the floor of the box. The distance outside, averaged over the duration of the manoeuvre, is charged, so a small or brief excursion costs little. Small excursions that are hard to see are discounted. The deduction is not taken off this manoeuvre: it is added to the sequence's Airspace Control score.
 
 ??? note "Details"
 
-    Judges give an overall Airspace Control score for placing the figures so that they can be optimally judged at all times, with a tight footprint. Flying so far away that the aircraft is difficult to judge scores poorly.
+    Judges give an overall Airspace Control score for placing the manoeuvres so that they can be optimally judged at all times, with a tight footprint. Flying so far away that the aircraft is difficult to judge scores poorly.
 
-    FCScore measures how far the aircraft is outside the floor of the box over the whole figure. Each stretch outside is charged in proportion to how far out it is and for how much of the figure's duration; the floor is charged on a steeper scale. The IMAC guide does not define the dimensions of the box or give a per-figure downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this figure's score. FCScore adds up the box deductions of all the figures of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the figure instead.
+    FCScore measures how far the aircraft is outside the floor of the box over the whole manoeuvre. Each stretch outside is charged in proportion to how far out it is and for how much of the manoeuvre's duration; the floor is charged on a steeper scale. The IMAC guide does not define the dimensions of the box or give a per-manoeuvre downgrade for leaving it, so the box used here, which is smaller for the lower classes, and the amount charged are FCScore's own estimate of airspace control. The deduction does not reduce this manoeuvre's score. FCScore adds up the box deductions of all the manoeuvres of the sequence into one sequence-level Airspace Control mark, from 10 down to 0, and weights it with the schedule's Airspace Control K factor, as the judges' mark is weighted. The mark is continuous: FCScore does not round it to the steps the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, keeps the deduction on the manoeuvre instead.
 
-    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Large excursions are counted in full.
+    Visibility is based on the direction of the error compared with the direction of view: an error that lies along the line of sight is hard to see, one across it is easier, so small excursions are discounted when they are hard to see. Excursions of 100 m or more are counted in full.
 
 > The highest standard for Airspace Control will be the pilot that exhibits a significant ability to control the location of the aircraft inside the airspace, relative to the judges, which results in a tight footprint and has the aircraft such that it can be optimally judged at all times.
 >
@@ -1298,13 +1298,13 @@ Checks that the figure stays inside the floor of the box. The distance outside, 
 
 `inter.loop_radius`
 
-Checks that the loops and part-loops in a figure that must have the same radius do match. Each radius is compared with the first one flown and the percentage difference is charged. Differences are discounted for small elements, which are harder to compare: visibility rises with the distance flown relative to the height of the box.
+Checks that the loops and part-loops in a manoeuvre that must have the same radius do match. Each radius is compared with the first one flown and the percentage difference is charged. Differences are discounted for small elements, which are harder to compare: visibility rises with the distance flown relative to the height of the box.
 
 ??? note "Details"
 
-    Where the radii of part-loops are required to be the same and they are not, one point is deducted for each mismatch, with the first part-loop flown as the standard. The size of a loop is not a criterion, only whether the radii match where the figure requires it.
+    Where the radii of part-loops are required to be the same and they are not, one point is deducted for each mismatch, with the first part-loop flown as the standard. The size of a loop is not a criterion, only whether the radii match where the manoeuvre requires it.
 
-    In a figure read from OLAN, FCScore matches the part-loops OpenAero draws as round elements; in Family 3 and the square, diamond and octagonal loops it matches every part-loop, corners included, and in the double humpty-bumps (Family 8.8) none. Other corners, such as the 1/8 loops of the eights, are free. FCScore takes the radius of each loop the figure requires to match and compares each with the first one flown, as the rules do, charging in proportion to how many times larger one is than the other. A pair that matches scores zero, whatever the size. Whether each loop is round is judged by Loop Roundness.
+    In a manoeuvre read from OLAN, FCScore matches the part-loops OpenAero draws as round elements; in Family 3 and the square, diamond and octagonal loops it matches every part-loop, corners included, and in the double humpty-bumps (Family 8.8) none. Other corners, such as the 1/8 loops of the eights, are free. FCScore takes the radius of each loop the manoeuvre requires to match and compares each with the first one flown, as the rules do, charging in proportion to how many times larger one is than the other. A pair that matches scores zero, whatever the size. A loop twice the size of the other costs half a point, before the weighting for size below. Whether each loop is round is judged by Loop Roundness.
 
     Visibility scales the whole downgrade, not only small differences. Each comparison is weighted by how large the elements are compared with the height of the aerobatic box, taking the more visible of the element and the first one it is compared with: an element that fills the box is fully visible, while a small one is proportionally harder to judge against the first.
 
@@ -1316,13 +1316,13 @@ Checks that the loops and part-loops in a figure that must have the same radius 
 
 `inter.line_length`
 
-Checks that lines that must be of equal length in a figure are. Each length is compared with the first one flown and the percentage difference is charged. Differences are discounted for small elements, which are harder to compare: visibility rises with the distance flown relative to the height of the box.
+Checks that lines that must be of equal length in a manoeuvre are. Each length is compared with the first one flown and the percentage difference is charged. Differences are discounted for small elements, which are harder to compare: visibility rises with the distance flown relative to the height of the box.
 
 ??? note "Details"
 
-    Interior lines do not have to be equal unless the figure says so, as in Family 3 and the square and octagon loops. Where equal lengths are required, a visible variation costs one point, a 1:2 difference two points, and so on up to three, with the first line flown as the basis.
+    Interior lines do not have to be equal unless the manoeuvre says so, as in Family 3 and the square and octagon loops. Where equal lengths are required, a visible variation costs one point, a 1:2 difference two points, and so on up to three, with the first line flown as the basis.
 
-    In a figure read from OLAN, FCScore compares the interior lines of Family 3 and of the square, diamond and octagonal loops, and the two 45 degree lines of the horizontal eights (7.8.1-7.8.8, 8.7.8a). The final horizontal line of a square or octagonal loop is not compared. FCScore takes the length of each line the figure requires to match and compares each with the first one flown, as the rules do, charging in proportion to how many times longer one is than the other. A pair that matches scores zero, whatever the length. FCScore's scale is smooth rather than in the rulebook's steps.
+    In a manoeuvre read from OLAN, FCScore compares the interior lines of Family 3 and of the square, diamond and octagonal loops, and the two 45 degree lines of the horizontal eights (7.8.1-7.8.8, 8.7.8a). The final horizontal line of a square or octagonal loop is not compared. FCScore takes the length of each line the manoeuvre requires to match and compares each with the first one flown, as the rules do, charging in proportion to how many times longer one is than the other. A pair that matches scores zero, whatever the length. FCScore's scale is smooth rather than in the rulebook's steps: one point at 2:1, two at 3:1 and three at 4:1, before the weighting for size below.
 
     Visibility scales the whole downgrade, not only small differences. Each comparison is weighted by how large the elements are compared with the height of the aerobatic box, taking the more visible of the element and the first one it is compared with: an element that fills the box is fully visible, while a small one is proportionally harder to judge against the first.
 
@@ -1366,7 +1366,7 @@ Checks that the rolls within one roll combination are flown at the same roll rat
 
     In point rolls the roll rate of each segment must match the preceding segment, and any visible deviation from one segment to the next costs one point per occurrence.
 
-    FCScore takes the roll rate of each roll within a roll combination on the same line and compares each with the previous one, charging in proportion to how many times faster one is than the other. A pair that matches scores zero, whatever the rate. FCScore groups rolls by the figure definition rather than by the rule, so check the rulebook for your figure. Whether the rate is steady within one roll is judged by Roll Rate Consistency.
+    FCScore takes the roll rate of each roll within a roll combination on the same line and compares each with the previous one, charging in proportion to how many times faster one is than the other. A pair that matches scores zero, whatever the rate. FCScore groups rolls by the manoeuvre definition rather than by the rule, so check the rulebook for your manoeuvre. Whether the rate is steady within one roll is judged by Roll Rate Consistency.
 
     Visibility scales the whole downgrade, not only small differences. Each comparison is weighted by how large the elements are compared with the height of the aerobatic box, taking the more visible of the two elements being compared: an element that fills the box is fully visible, while a small one is proportionally harder to judge against its neighbour.
 
@@ -1402,15 +1402,15 @@ Checks that a roll is centred on its line, with equal lengths of line before and
 
 `presentation`
 
-The Airspace Control score for the whole sequence. FCScore estimates it from the box deductions of all the figures, added up and taken off 10.
+The Airspace Control score for the whole sequence. FCScore estimates it from the box deductions of all the manoeuvres, added up and taken off 10.
 
 ??? note "Details"
 
-    In IMAC each Known and Unknown sequence has one extra 'figure' added to the end of the score sheet, the Airspace Control Score. The judge gives it for control and awareness of the aerobatic airspace and for placing the figures so that they can be optimally judged: ten for a tight footprint, zero for a footprint so large that the aircraft is consistently difficult to judge, in whole points. It has a K factor for the class: Basic 3K, Sportsman 6K, Intermediate 9K, Advanced 12K and Unlimited 15K.
+    In IMAC each Known and Unknown sequence has one extra 'figure' added to the end of the score sheet, the Airspace Control Score. The judge gives it for control and awareness of the aerobatic airspace and for placing the manoeuvres so that they can be optimally judged: ten for a tight footprint, zero for a footprint so large that the aircraft is consistently difficult to judge, in whole points. It has a K factor for the class: Basic 3K, Sportsman 6K, Intermediate 9K, Advanced 12K and Unlimited 15K.
 
-    FCScore adds up the box deductions of every figure (how far each figure strays outside the box, measured as the box downgrades describe, with the front boundary at the deadline) and takes the total off 10. The size of the footprint inside the box is not measured separately, so a real judge's mark can differ.
+    FCScore adds up the box deductions of every manoeuvre (how far each manoeuvre strays outside the box, measured as the box downgrades describe, with the front boundary at the deadline) and takes the total off 10. The size of the footprint inside the box is not measured separately, so a real judge's mark can differ.
 
-    The score is 10 minus the total of the figures' box deductions, with a lowest score of 0, and it is weighted by the schedule's Airspace Control K factor like an extra figure. A missing or failed figure adds nothing, because it already scores 0. The score is continuous, not rounded to the whole points the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, has no Airspace Control score and its figures keep their own box deductions.
+    The score is 10 minus the total of the manoeuvres' box deductions, with a lowest score of 0, and it is weighted by the schedule's Airspace Control K factor like an extra manoeuvre. A missing or failed manoeuvre adds nothing, because it already scores 0. The score is continuous, not rounded to the whole points the judges use. A schedule with no Airspace Control K factor, such as a Freestyle programme, has no Airspace Control score and its manoeuvres keep their own box deductions.
 
 > Each judged Known and Unknown sequence, shall have one “figure” added to the end of the score sheet, after individually judged maneuvers. This figure shall be known as the Airspace Control Score and will be assigned by each judge.
 >

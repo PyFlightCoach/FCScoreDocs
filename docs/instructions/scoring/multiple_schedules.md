@@ -32,7 +32,7 @@ When a recording is analysed with several schedules, repeats appear as separate 
 
 ## Uploading
 
-Only one sequence from a recording can currently be uploaded to the database. If one has already been shared, the upload window says so. Select the sequence you want to share before clicking **Upload**.
+Every sequence of a recording can be uploaded. The upload window has a column for each one, with its own settings, and **Upload all** shares those that are ready. A sequence that is already in the database is marked and cannot be uploaded again.
 
 ## Progress while a sequence is analysed
 
