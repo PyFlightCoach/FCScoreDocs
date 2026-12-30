@@ -2,7 +2,7 @@
 
 A manoeuvre is flown as a series of principal elements: lines, loops, snaps, spins, stall turns and tail slides. Element splitting finds where each element starts and stops in your flight data. A human judge does this without thinking. For the software it is one of the hardest steps in scoring a flight.
 
-It matters because almost every downgrade is measured on a particular element or on the join between two elements. If a split is in the wrong place, a line can pick up part of the loop before it, or a roll can be measured over the wrong stretch of flight. The score then changes even though your flying did not.
+It matters because the splits decide what each downgrade is measured on, whether that is one element, several neighbouring elements judged as one, or a comparison between elements. If a split is in the wrong place, a line can pick up part of the loop before it, or a roll can be measured over the wrong stretch of flight. The score then changes even though your flying did not.
 
 ## Two levels of splitting
 
