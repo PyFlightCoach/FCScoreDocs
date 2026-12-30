@@ -8,7 +8,7 @@ These pages explain how FCScore turns a flight log into a score, in the order th
 
 [Element Splitting](segmentation.md) explains how the flown data of each manoeuvre is divided into its principal elements.
 
-[Intra Element Assessment](intra.md) explains how errors within a single element are measured, selected and converted to downgrades, and how the downgrades make up the manoeuvre score.
+[Intra Element Assessment](intra.md) explains how errors in an element, or in several neighbouring elements judged as one, are measured, selected and converted to downgrades, and how the downgrades make up the manoeuvre score.
 
 [Inter Element Assessment](inter.md) explains how parameters that should be the same in different elements, such as loop radii and roll rates, are compared.
 
