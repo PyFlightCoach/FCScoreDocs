@@ -45,11 +45,18 @@ Many intra downgrades run across several neighbouring elements:
 The intra (within element) downgrades are worked out in four steps. Take a level line that slowly starts to sink, until the aircraft is flying 10 degrees below the direction it should.
 
 1. **Measure.** How big is the error at each moment? Here it grows from 0 to 10 degrees. What is measured follows the rule book. F3A and IMAC judge the flight path of a line. IAC and CIVA judge the flight path for climbing or sinking on a level line, but on vertical and 45 degree lines they judge where the aircraft points.
-2. **What can a judge see?** Judges are human, so not all of them would notice every error. FCScore estimates what share of good judges would notice this one, and reduces the error to match (see [the average of 100 judges](#the-average-of-100-judges)). We call this the **visibility**. It depends on:
+2. **What can a judge see?** Judges are human, so not all of them would notice every error. FCScore estimates what share of good judges would notice this one, and reduces the error to match (see [the average of 100 judges](#the-average-of-100-judges)). We call this the **visibility**. A judge has to do two things, and each can be easy or hard.
+
+    The first is to **picture the correct manoeuvre**, because nothing in the sky shows it:
+
+    - **The angle of the line.** Horizontal and vertical lines are easy to picture. 45 degree lines are harder.
+    - **The angle of the wings.** Wings level, knife edge and inverted are easy to picture. Angles in between are harder.
+
+    The second is to **see the error**:
+
     - **The direction of the error.** Drift across the judge's view is easy to see. Drift towards or away from the judge is hard to see.
-    - **The attitude of the aircraft.** A roll error is easiest to see when the aircraft is side-on, and hardest when the judge is looking at its top or bottom.
+    - **The attitude of the aircraft.** In a roll the wing tips move up and down. That is easiest to see when the aircraft is side-on, and hardest when the judge is looking at its top or bottom.
     - **The position in the box.** Errors are harder to see when the aircraft is high, or far to one side.
-    - **The angle of the line.** Horizontal and vertical lines are easy to judge. 45 degree lines are harder.
     - **The view of a loop.** Its shape is easiest to see face-on, and a full loop shows more than a quarter of one.
 
     The bigger the error, the more judges notice it, however hard it is to see. A drift of 90 degrees or more counts in full wherever it is.
