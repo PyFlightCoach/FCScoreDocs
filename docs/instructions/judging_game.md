@@ -1,6 +1,6 @@
 # Judging Game
 
-Watch a figure from the judge's seat, downgrade it as you see it, then compare your downgrades with FCScore's. You need to be signed in. Start it with **Play the judging game** on the home page.
+Watch a figure from the judge's seat, downgrade it as you see it, then compare your downgrades with FCScore's. You need to be signed in. Start it with **Play the judging game** on the home page. To prepare for judging a competition, see [FCScore for Judges](judges.md).
 
 ## Before you start
 
