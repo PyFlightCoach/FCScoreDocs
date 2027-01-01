@@ -15,6 +15,7 @@ Further topics:
 
 - [Repairing a log](log_repair.md), when the logger lost track of the aircraft.
 - [Scoring one flight against several schedules](multiple_schedules.md), for recordings that contain more than one sequence or repeats of the same sequence.
+- [Scoring without internet](offline.md), at the field, with an FCScore subscription.
 - [Understanding the results](../manoeuvre_analysis/index.md), for reading the manoeuvre detail view.
 - [Wind, gusts and the calm-air estimate](wind_and_gusts.md), for the conditions shown beside each flight.
 
