@@ -49,7 +49,7 @@ requests. We issue it to you, together with the *scopes* it may use:
 | `schedules` | Creating schedules from OLAN |
 | `flights` | Storing flights |
 
-Rules, the public schedules and the version need no particular scope. Send the key with every
+Rules, the public schedules, the flying sites and the version need no particular scope. Send the key with every
 request as `Authorization: Bearer <key>` (or `X-API-Key: <key>`). Keep it on your server, and
 tell us at once if it may have leaked: we can issue a new one and withdraw the old. A wrong key is
 refused; it is not treated as no key.
@@ -108,7 +108,27 @@ curl -H "Authorization: Bearer $KEY" "https://flightcoach.org/api_dev/v1/schedul
 Each schedule has an `id`, `name`, `rules`, `organisation`, `type`, the number of manoeuvres and
 the total K. `GET /v1/schedules/{id}` adds the manoeuvres and, where stored, the OLAN.
 
-**2. Start a job** with the flight file.
+**2. Find the flying site**, if you do not have the box yourself (`.bin` logs only; an AcroWRX file holds
+its box).
+
+```sh
+curl -H "Authorization: Bearer $KEY" "https://flightcoach.org/api_dev/v1/sites?lat=52.83&lng=-0.71"
+curl -H "Authorization: Bearer $KEY" "https://flightcoach.org/api_dev/v1/sites?name=buckminster"
+```
+
+This searches the shared Flight Coach site list by position (the nearest first, within `radius_m`, 5000 metres
+unless you say otherwise), by the words in its `name`, or both. The answer has at most 20 sites, each with an
+`id`, `country`, `region`, `name`, `box` and the box itself as `origin`. One place can have several boxes that
+face different ways, so let the pilot choose.
+
+Start the job with the site's `id` as `site_id`. The box then stands at the height of the ground in the log
+itself, as on the web site. You can send the `origin` from the answer instead, for example to adjust it, but its
+`alt` comes from a map and can be some metres off the log's own height, which moves the box up or down.
+
+The site data belongs to Flight Coach. Use it to score flights through this API; do not copy the list or pass
+it on.
+
+**3. Start a job** with the flight file.
 
 ```sh
 curl -H "Authorization: Bearer $KEY" \
@@ -117,18 +137,21 @@ curl -H "Authorization: Bearer $KEY" \
   https://flightcoach.org/api_dev/v1/jobs
 ```
 
+For a flying site from the list, send `-F site_id=<id>` instead of the `origin`.
+
 | Field | Meaning |
 | --- | --- |
 | `file` | The flight: an ArduPilot `.bin` log or an AcroWRX file |
 | `format` | `bin` or `acrowrx` |
 | `schedule_id` | The schedule it was flown to. Optional for AcroWRX files (see [AcroWRX files](#acrowrx-files)) |
-| `origin` | `bin` only: where the box is, as JSON. `lat` and `lng` of the pilot's position at the box origin in degrees, `alt` its height above sea level in metres, `heading` the direction the box points (away from the pilot) in degrees from north, and optionally `move_north`, `move_east`, `move_down` in metres |
+| `site_id` | `bin` only, instead of `origin`: a flying site's `id` from `GET /v1/sites`. A log that ends more than 5 km from the site is refused |
+| `origin` | `bin` only, unless you send `site_id`: where the box is, as JSON. `lat` and `lng` of the pilot's position at the box origin in degrees, `alt` its height above sea level in metres, `heading` the direction the box points (away from the pilot) in degrees from north, and optionally `move_north`, `move_east`, `move_down` in metres |
 | `elevation` | `acrowrx` only: the ground height at the box in metres (the file holds the box itself) |
 | `mode` | `score` (the default) or `split` |
 
 The answer is `202` with a `job` handle and `poll_after_seconds`.
 
-**3. Poll the job** at the interval it gives (2 seconds while it runs).
+**4. Poll the job** at the interval it gives (2 seconds while it runs).
 
 ```sh
 curl -H "Authorization: Bearer $KEY" https://flightcoach.org/api_dev/v1/jobs/<job>
@@ -145,7 +168,7 @@ The answer has a `phase` (`preparing`, `segmenting`, `analysing`, `complete`, `f
 cancelled, so that abandoned work stops. A P27 flight takes about two minutes to score. To stop a
 job yourself, `DELETE /v1/jobs/<job>`.
 
-**4. Fetch each scored manoeuvre.**
+**5. Fetch each scored manoeuvre.**
 
 ```sh
 curl -H "Authorization: Bearer $KEY" https://flightcoach.org/api_dev/v1/jobs/<job>/manoeuvres/1
@@ -168,7 +191,7 @@ box deduction is given as `presentation` and is not in its `total`; for F3A it i
 The API gives the scores, not the detail of where points were lost. To see that, open the flight in
 Flight Coach Score once it is stored.
 
-**5. Store the flight** as the user.
+**6. Store the flight** as the user.
 
 ```sh
 curl -H "Authorization: Bearer $KEY" -H "X-User-Token: $TOKEN" \
@@ -199,7 +222,7 @@ A flight that is already stored is refused (409).
 
 If your application reads ArduPilot logs itself, it can send the parsed log instead of the file:
 `POST /v1/jobs/data` takes the log's columns (`flight`, as the Flight Coach Score parser produces
-them), the box `origin`, the `schedule_id` and, if you have them, the log's `boot_time` and
+them), the box (`origin` or `site_id`), the `schedule_id` and, if you have them, the log's `boot_time` and
 `flying_seconds`, as JSON (gzipped with `Content-Encoding: gzip` if you can). The flight is scored
 from these columns exactly as the web site scores it. The job then works as above. As the log file
 stayed with you, store the flight with `POST /v1/flights/file`: the same JSON as `POST /v1/flights`,
