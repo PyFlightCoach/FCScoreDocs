@@ -1,7 +1,3 @@
----
-status: coming-soon
----
-
 <a href="/fcsdocsbase/instructions/judging_game/" target="_blank" rel="noopener noreferrer">Full instructions</a>
 
 # Judging game

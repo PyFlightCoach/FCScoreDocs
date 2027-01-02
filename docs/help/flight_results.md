@@ -4,7 +4,7 @@
 
 This page serves the whole sequence and each manoeuvre.
 
-## Views {coming-soon}
+## Views
 The buttons at the bottom right of the 3D view choose **Playback** (close up), **Analysis** (the whole flight from a still camera) or **Spectator** (a big screen with the scores).
 
 ## Sequence view
@@ -18,7 +18,7 @@ The buttons at the bottom right of the 3D view choose **Playback** (close up), *
 ## Manoeuvre view
 - **Back to sequence** returns; the previous/next buttons step through manoeuvres.
 - **By type** groups the downgrades by fault, such as rolls or loop shape. Click a type for its 3D view and charts.
-- **All downgrades** lists every downgrade under the intra, inter and box scores, with menus to show one kind or one element. Click a downgrade to see its description and plot. {coming-soon} Until then, use the **Intra**, **Inter** and **Box** buttons.
+- **All downgrades** lists every downgrade under the intra, inter and box scores, with menus to show one kind or one element. Click a downgrade to see its description and plot.
 - The downgrade panel shows the judging description first, then a plot of the measurement, or a table for centring.
 - The gear menu has **Auto-advance to the next manoeuvre**, **Show active element downgrades**, **Show template** and **Show comparison flight**.
 - **Adjust segmentation** opens the **Element Segmentation** menu: drag a plane to move the boundary between elements, then **Score current boundaries**, **Optimise from current boundaries** or **Reset boundary changes**. Only needed if segmentation has gone wrong.

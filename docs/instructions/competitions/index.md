@@ -32,7 +32,7 @@ A CD decides whether only they can add competitors and flights (typical for an i
 - **Online payment.** Pilots pay by card, straight into the organiser's own payment account. See [Payments](payments.md).
 - **Printed results.** The **PDF** button prints the results or the running order as a sheet.
 
-Some of these features are being switched on in stages. If you cannot see one in your client, it is not available to you yet.
+Online payment is not available yet. The others are.
 
 ### This Guide
 
@@ -70,7 +70,7 @@ When you open a competition, the top navigation bar offers **Competitions** (bac
 
 A competition opens on **Info** while its entries are open, or while its information page is published and no round has started. Otherwise it opens on **Results**.
 
-## Changing the pilot of a flight {coming-soon} { #change-pilot }
+## Changing the pilot of a flight { #change-pilot }
 
 If a flight was uploaded for the wrong pilot, a CD can move it while the round is open. Open the menu of the score and choose **Change pilot**, then pick the pilot who flew it. If that pilot already has a flight in the round, the two flights change places. The flight is taken out of any other competition it is in.
 

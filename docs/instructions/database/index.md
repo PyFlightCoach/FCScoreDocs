@@ -4,7 +4,7 @@ The flight database holds flights that pilots have chosen to share, with their s
 
 ## Getting flights in
 
-You need an account with a verified email address ([User Management](../users/index.md)). Score the flight as normal, wait for the analysis to finish, then use **Upload** on the results page. You choose a privacy level (basic, view flown or view analysis) and may add a comment. See [Results](../scoring/results.md#uploading). Only one sequence per recording can currently be shared. Flights can also be linked to competition rounds; see [Competitions](../competitions/index.md).
+You need an account with a verified email address ([User Management](../users/index.md)). Score the flight as normal, wait for the analysis to finish, then use **Upload** on the results page. You choose a privacy level (basic, view flown or view analysis) and may add a comment. See [Results](../scoring/results.md#uploading). If a recording holds several sequences you can [share each of them](../scoring/multiple_schedules.md#uploading). Flights can also be linked to competition rounds; see [Competitions](../competitions/index.md).
 
 ## Leaderboards
 
@@ -14,7 +14,7 @@ You need an account with a verified email address ([User Management](../users/in
 - Order flights by **Date flown** or **Date uploaded**.
 - Settings such as the analysis **Version**, **Difficulty** (Hard, Moderate, Easy), a manoeuvre number, a date range, and how many days or flights to include can be changed, then click **Apply**. **Reset to defaults** restores the standard view.
 
-The table shows pilot, country, date and score, and the settings include options to add your own best or latest flight. A flight whose log was repaired is tagged **Repaired log**. {coming-soon} Click a row to show details of that flight. Pilot names link to the pilot's [user page](../users/index.md#user-pages).
+The table shows pilot, country, date and score, and the settings include options to add your own best or latest flight. A flight whose log was repaired is tagged **Repaired log**. Click a row to show details of that flight. Pilot names link to the pilot's [user page](../users/index.md#user-pages).
 
 ## Map
 

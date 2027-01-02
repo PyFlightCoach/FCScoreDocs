@@ -4,7 +4,7 @@ A schedule is the sequence a pilot flies, for example F3A P27 or IMAC Unlimited 
 
 These pages explain what a schedule is made of, how to find and read one, and how to create and edit one.
 
-- [Creating a Schedule](create.md): start a schedule and fill it with figures from OLAN, an Aresti file, the F3A catalogue or by hand.
+- [Creating a Schedule](create.md): start a schedule and fill it with manoeuvres from an OpenAero file, OLAN, the F3A catalogue or a generator, or by hand.
 - [How a Manoeuvre is Defined](definitions.md): elements, parameters, combinations, options, entry and exit. Read this before editing figures.
 - [Editing a Schedule](manage.md): the editor, saving, drawings and deleting.
 - [Figure Heights and Sequence Layout](layout.md): fit the figures together and into the box.
@@ -84,8 +84,6 @@ A schedule's page shows a 3D view of the whole sequence, with a **Schedule** men
 | **Aresti** | The sequence's Aresti sheet (the drawing of the whole sequence) for flying left to right and right to left, with downloads as an image or a PDF. | Everyone, when there is a drawing; editors can add one. |
 | **Figures** | Each figure with its catalogue drawing. | Everyone, when the figures come from the F3A catalogue. |
 
-The **Layout**, **Aresti** and **Figures** tabs and some of the buttons described in these pages are being switched on in stages and may not appear for your account yet.
-
 If you can edit the schedule you start on the **Edit** tab, otherwise on the **Aresti** tab when there is a drawing. **Back to schedules** in the top bar returns to the list.
 
 **Chain manoeuvres in view** (on by default) draws each manoeuvre starting where the previous one ends, as they are flown. Turn it off to see each figure from its own default starting point.
@@ -105,7 +103,7 @@ Click a manoeuvre in the table, or in the 3D view, to open it. The left menu bec
 
 The owner can also save or delete a single manoeuvre from the manoeuvre editor. Everyone who can see a schedule can open its figures and look at the settings; for anyone who may not edit, the fields are read only.
 
-### Who may create a known schedule {coming-soon} { #who-may-create-a-known-schedule }
+### Who may create a known schedule { #who-may-create-a-known-schedule }
 
 Only admins and users they allow can create a **known** schedule, or change another schedule's type to **known**. This keeps one official copy of each known sequence, so that everyone's flights of it are on the same leaderboard. Everyone else can create the other types: **unknown**, **free_known** and **free_unknown**. The same goes for a sequence you load to score a flight, for example from an AcroWRX file: it is saved as **unknown**, and is scored the same way.
 

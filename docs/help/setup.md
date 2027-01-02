@@ -8,7 +8,7 @@ The Aircraft setup pages, and the setup on a flight's results, are for subscribe
 
 From the stick inputs in your logs, FCScore works out what your aircraft needs: where its CG is, how its thrust line behaves, what your knife-edge mixes should be and how its wing lifts. Over several flights of the same aircraft its **usual** setup builds up, setup changes show, and each new flight is compared with the usual.
 
-The setup has six pages, in the menu at the top of the site: **Planes** (this one), **Trim**, **KE Mixing**, **Thrust Line**, **Aerodynamics** and **Linkages**. The other five show the aircraft chosen in the bar at their top. Each page's help (the **?** at the top of the site) says what its numbers and charts mean.
+The setup has seven pages, in the menu at the top of the site: **Planes** (this one), **Trim**, **KE Mixing**, **Thrust Line**, **Aerodynamics**, **Linkages** and **Rates**. The other six show the aircraft chosen in the bar at their top. Each page's help (the **?** at the top of the site) says what its numbers and charts mean.
 
 ## Getting started
 1. **Add an aircraft** with a name you will recognise, and choose its **Trimming method** (see **Trim styles** below). Give its **flying mass** (kg) and **wing area** (dm²) if you know them: they only set the scale of the lift and side-force plots under Aerodynamics.
@@ -16,7 +16,7 @@ The setup has six pages, in the menu at the top of the site: **Planes** (this on
 3. **Calculate the setups.** New uploads get their setup calculated as they are uploaded. Older flights need it once, and again when FCScore changes how it is calculated: **Calculate setup for n flights** downloads each flight's log in turn (several MB each, a few seconds a flight) and saves its setup with the flight. Keep the Setup pages open until it finishes; the other Setup pages can be visited meanwhile.
 
 ## Your aircraft
-Each aircraft's card shows its flights, how many have a setup, and its wing loading when the mass and area are given. Click a card to choose the aircraft the other pages show.
+Each aircraft's card shows its flights, how many have a setup, and its wing loading when the mass and area are given. Click a card to choose the aircraft the other pages show. The pen on a card opens the aircraft's settings, with its **Radio file**: your radio's model file, for the flight modes, rates and mixes (see the help of **Rates**).
 
 ## Trim styles
 Pilots trim the elevator one of two ways. The **Trimming method** on each aircraft's card sets which one the Trim, KE Mixing and Thrust Line pages measure from:
@@ -40,4 +40,4 @@ Things you swap between flights without changing the setup: battery packs of dif
 
 The usual then fits an offset for each choice against the one flown most, so a flight is compared with the aircraft on its own pack, swapping packs is not taken for a setup change, and the table shows what each pack does to the checks (± one standard deviation; bold when the offset is more than twice that). It firms up as each choice is flown more.
 
-Only flights with an ArduPilot log that records the receiver inputs (RCIN) have a setup. AcroWRX flights have none.
+Only flights with an ArduPilot log that records the receiver inputs (RCIN) have a setup. With ArduPilot's black box firmware, [switch the black box off](../instructions/scoring/logger_setup.md#arming) first: it turns the receiver input off when it arms the board, so those flights have none. AcroWRX flights have none.

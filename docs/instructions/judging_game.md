@@ -1,10 +1,6 @@
----
-status: coming-soon
----
-
 # Judging Game
 
-Watch a figure from the judge's seat, downgrade it as you see it, then compare your downgrades with FCScore's. You need to be signed in. Start it with **Play the judging game** on the home page.
+Watch a figure from the judge's seat, downgrade it as you see it, then compare your downgrades with FCScore's. You need to be signed in. Start it with **Play the judging game** on the home page. To prepare for judging a competition, see [FCScore for Judges](judges.md).
 
 ## Before you start
 
@@ -13,6 +9,7 @@ Watch a figure from the judge's seat, downgrade it as you see it, then compare y
 Choose a **Category** (F3A, IMAC, IAC or CIVA) and **Your experience** (Spectator, Pilot, Judge or Pilot & judge, which is picked for you to begin with). Then pick how to play:
 
 - **Practise**: 3 random figures, each with two or three faults.
+- **Spot the faults 1**, **2** and **3**: contests of manoeuvres with one fault at most in each, the same for everyone. Their leaderboards rank the faults you spotted, less those you named that were not flown.
 - **Contest 1**, **Contest 2** and **Contest 3**: each is a made-up sequence of 10 figures. It is the same for everyone in every category, judged by the rules of the category you chose. Each contest has its own leaderboard in each category.
 - **Custom**: you choose what to fly.
 
@@ -59,7 +56,7 @@ A figure of a real flight has no known faults, so FCScore's downgrades are only 
 
 A table compares you with FCScore, figure by figure, with FCScore's scores both in full and with visibility. **Download your rounds** saves a copy.
 
-After a **Contest** you can **Enter the leaderboard**, which ranks you by how close your downgrades came to FCScore's in full, before the visibility allowance. It is optional. Others see your first name and the first letter of your last name. Your best round stays on the board, and **Take me off the board** removes it.
+After a **Contest** you can **Enter the leaderboard**, which ranks you by how close your downgrades came to FCScore's in full, before the visibility allowance, or in **Spot the faults** by the faults you found. It is optional. Others see your first name and the first letter of your last name. Your best round stays on the board, and **Take me off the board** removes it.
 
 ## Your answers are private
 

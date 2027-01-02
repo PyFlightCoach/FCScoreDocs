@@ -11,7 +11,7 @@ The flown manoeuvre is drawn in 3D. The **Manoeuvre Results** panel on the left 
 - A gear menu with preferences: **Auto-advance to the next manoeuvre** (moves on when playback reaches the end), **Show active element downgrades**, **Show template** (the ideal manoeuvre drawn for comparison) and, when a comparison flight is loaded, **Show comparison flight**.
 - The manoeuvre **Total**, with the comparison flight's beside it when one is loaded.
 - **By type**, the list of faults that cost points.
-- **All downgrades**, one list of every downgrade. {coming-soon} Until then there are three score buttons instead: **intra**, **inter** and **Box** (positioning).
+- **All downgrades**, one list of every downgrade.
 
 While the analysis is running the panel shows its stage ("Analysis running: Aligning 3/6"), or "Waiting for analysis" if it is queued.
 
@@ -21,21 +21,19 @@ While the analysis is running the panel shows its stage ("Analysis running: Alig
 
 The list shown first. It groups the downgrades by the fault they describe, such as rolls or loop shape, and each type has its own 3D view and charts. See [Downgrade types](types.md).
 
-## All downgrades {coming-soon} { #all-downgrades }
+## All downgrades { #all-downgrades }
 
 ![All downgrades of a manoeuvre](../images/manoeuvre_all_downgrades.png)
 
 Every downgrade of the manoeuvre, with the points lost for each, under the three scores that make up the total:
 
-- [Intra downgrades](intra.md): how well each element was flown.
+- [Intra downgrades](intra.md): how well the elements were flown, each by itself or several neighbours judged as one.
 - [Inter downgrades](inter.md): how well the manoeuvre compares with the schedule, for example sizes and angles between elements.
 - [Positioning downgrades](positioning.md): where the manoeuvre was flown in the box.
 
 Each heading shows the points that score takes off. Narrow the list with the two menus above it, by kind and by element.
 
-In IMAC and IAC the line between two figures is judged with the later one. When points move between figures, rows under **Intra** show what was handed on to the next figure and what came from the one before. Where box placement is scored once for the whole sequence, the **Box** heading says which score it counts in.
-
-This list replaces the separate **intra**, **inter** and **Box** buttons. Where you still see those buttons, click one to list the downgrades that make up that score.
+In IMAC and IAC the line between two manoeuvres is judged with the later one. When points move between manoeuvres, rows under **Intra** show what was handed on to the next manoeuvre and what came from the one before. Where box placement is scored once for the whole sequence, the **Box** heading says which score it counts in.
 
 ## Inspecting a downgrade
 
